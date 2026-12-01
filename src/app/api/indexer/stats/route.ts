@@ -84,12 +84,16 @@ export async function GET(req: Request) {
             DO UPDATE SET "count" = "count" + excluded."count"
           `);
 
-          // Purge raw logs, keeping only the 5,000 most recent entries
+          // Keep the newest rows of these domains only. A global cap used to wipe other sites.
           await prisma.$executeRawUnsafe(`
             DELETE FROM "IndexerLog"
-            WHERE "id" NOT IN (
-              SELECT "id" FROM "IndexerLog" ORDER BY "timestamp" DESC LIMIT 5000
-            )
+            WHERE "domainId" IN (${quotedIds})
+              AND "id" NOT IN (
+                SELECT "id" FROM "IndexerLog"
+                WHERE "domainId" IN (${quotedIds})
+                ORDER BY "timestamp" DESC
+                LIMIT 5000
+              )
           `);
 
           // Re-fetch daily stats after rollup
