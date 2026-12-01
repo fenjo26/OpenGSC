@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { rawExec } from "@/lib/db/raw";
 import { parseWebhookBody } from "@/lib/indexer/webhookInput";
-import { countDeltas, domainLogRetentionSql, hostOf } from "@/lib/indexer/webhookStats";
+import { countDeltas, domainLogRetentionSql, hostOf, hostUrlPrefixes, urlHasHost } from "@/lib/indexer/webhookStats";
 
 // Valid bot types the doorway may report directly (kept in sync with the doorway script).
 const VALID_BOT_TYPES = ["google", "bing", "yandex", "mailru", "ai", "other"];
@@ -83,12 +83,21 @@ export async function POST(req: Request) {
       select: { id: true },
     }));
     const host = hostOf(url);
-    const hostSeen = host
-      ? !!(await prisma.indexerLog.findFirst({
-          where: { domainId: domain.id, url: { contains: `://${host}` } },
-          select: { id: true },
-        }))
-      : false;
+    let hostSeen = false;
+    if (host) {
+      const { equals, startsWith } = hostUrlPrefixes(host);
+      const candidates = await prisma.indexerLog.findMany({
+        where: {
+          domainId: domain.id,
+          OR: [
+            ...equals.map((value) => ({ url: value })),
+            ...startsWith.map((value) => ({ url: { startsWith: value } })),
+          ],
+        },
+        select: { url: true },
+      });
+      hostSeen = candidates.some((row) => urlHasHost(row.url, host));
+    }
     const deltas = countDeltas({
       url,
       domainName: domain.domain,
