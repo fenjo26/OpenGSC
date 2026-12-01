@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { rawExec } from "@/lib/db/raw";
 import { parseWebhookBody } from "@/lib/indexer/webhookInput";
+import { countDeltas, domainLogRetentionSql, hostOf, hostUrlPrefixes, urlHasHost } from "@/lib/indexer/webhookStats";
 
 // Valid bot types the doorway may report directly (kept in sync with the doorway script).
 const VALID_BOT_TYPES = ["google", "bing", "yandex", "mailru", "ai", "other"];
@@ -76,6 +77,34 @@ export async function POST(req: Request) {
       code
     );
 
+    // Count before the new row exists, so a repeat of the same address adds nothing.
+    const urlSeen = !!(await prisma.indexerLog.findFirst({
+      where: { domainId: domain.id, url },
+      select: { id: true },
+    }));
+    const host = hostOf(url);
+    let hostSeen = false;
+    if (host) {
+      const { equals, startsWith } = hostUrlPrefixes(host);
+      const candidates = await prisma.indexerLog.findMany({
+        where: {
+          domainId: domain.id,
+          OR: [
+            ...equals.map((value) => ({ url: value })),
+            ...startsWith.map((value) => ({ url: { startsWith: value } })),
+          ],
+        },
+        select: { url: true },
+      });
+      hostSeen = candidates.some((row) => urlHasHost(row.url, host));
+    }
+    const deltas = countDeltas({
+      url,
+      domainName: domain.domain,
+      urlSeen,
+      hostSeen,
+    });
+
     // 2. Create raw log entry (for 7-day live inspection window)
     await prisma.indexerLog.create({
       data: {
@@ -89,21 +118,16 @@ export async function POST(req: Request) {
       },
     });
 
-    // 3. Periodic log retention purge (~1% of requests) to keep raw logs clean (capped at 5,000 rows)
+    // 3. Occasionally drop this domain's old rows. Other domains stay put.
     if (Math.random() < 0.01) {
-      rawExec(`DELETE FROM "IndexerLog" WHERE "id" NOT IN (SELECT "id" FROM "IndexerLog" ORDER BY "timestamp" DESC LIMIT 5000)`).catch(() => {});
+      rawExec(domainLogRetentionSql(), domain.id, domain.id).catch(() => {});
     }
-
-    // Update pages and subdomains counts on the domain dynamically
-    // A page is logged, let's simulate the page counts growth
-    const isNewPage = Math.random() > 0.7; // Simulate page growth
-    const isNewSubdomain = url.includes(".") && Math.random() > 0.85;
 
     await prisma.indexerDomain.update({
       where: { id: domain.id },
       data: {
-        pagesCount: { increment: isNewPage ? 1 : 0 },
-        subdomainsCount: { increment: isNewSubdomain ? 1 : 0 },
+        pagesCount: { increment: deltas.pages },
+        subdomainsCount: { increment: deltas.subdomains },
       },
     });
 
