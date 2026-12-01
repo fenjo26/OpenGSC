@@ -239,6 +239,14 @@ const PARTNERS = [
     tileBg: "#ffffff",
     imgStyle: { maxHeight: "40px" } as CSSProperties,
   },
+  {
+    id: "Cliproxy",
+    name: "CliProxy",
+    href: "https://cliproxy.com/?kwd=ty-Opengsc",
+    logo: "/partners/cliproxy-logo.png",
+    tileBg: "#ffffff",
+    imgStyle: { maxHeight: "40px" } as CSSProperties,
+  },
 ] as const satisfies readonly PartnerEntry[];
 
 export type PartnerId = (typeof PARTNERS)[number]["id"];
