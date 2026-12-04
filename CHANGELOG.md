@@ -3,7 +3,9 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
-## [Unreleased]
+## [1.15.0] — 2026-12-04
+
+**Database:** new tables `SerpCheckRun` / `SerpCheckItem` (index check) and `SiteMove`, and three new columns on `Annotation` — run `npx prisma db push` (`update.sh` and the in-app update do it). Until then the index-check page, the site-chain modal and typed annotations say so and refuse to write; everything else in this release works without it.
 
 ### Security — nginx 1.30.7 / 1.31.9 (CVE-2026-123007, HTTP/2 remote code execution)
 
@@ -11,6 +13,7 @@ All notable changes to OpenGSC. Dates are release dates; the version shown in
 - **An existing nginx is never replaced** — swapping packages would change the config layout under other sites on the same server. The installer only applies its pending security updates, keeping your config files.
 - **A read-only nginx check** runs at the end of the install and on every update (it appears in the update log in Settings): it says whether the installed nginx has the fixes — by version for nginx.org builds, by the package changelog for Debian/Ubuntu builds, which keep the old version number — and warns if HTTP/2 or HTTP/3 is enabled on a build without them, with the exact fix. It does not touch nginx or its config.
 - **If you installed before this release:** run `nginx -v` and `grep -rn http2 /etc/nginx/`. See [Installation → Nginx](wiki/Installation.md#nginx-which-package-and-security-updates).
+- **Next.js 16.4.3 → 16.4.6** — npm advisories GHSA-mfr8-8qww-v76h and GHSA-vc7v-qv4w-wrv8 affect 16.4.4 and older. The build-time advisory gate (`SecurityFatalError`) had been aborting the update on a VPS.
 
 ### Added — AI Readiness: access, Common Crawl presence, web-graph authority
 
@@ -22,6 +25,74 @@ All notable changes to OpenGSC. Dates are release dates; the version shown in
 - **`sidecar/ccrank`** — the directory service itself: a dependency-free Node build script and HTTP server that turn the monthly 2.2 GB ranks file into a sorted file with a sparse index. Instance owners do not need it; it is there for anyone who wants their own copy.
 - MCP: `get_ai_readiness` (free, read-only). Wiki: Site Audit, Health and Uptime → AI Readiness.
 - **Database:** no changes — the report is stored in the existing metrics cache. No `prisma db push` needed.
+
+### Added — Index check: is this URL in Google's index, at scale
+
+- **A queue for mass index checks** (`/index-check`, also a tab on each site page): check hundreds or thousands of URLs and get a verdict per URL plus the not-indexed list to copy or download. Sources: your own sites' sitemaps (never checked, or everything Google reports as not indexed), a pasted list, or the donor pages you bought for links.
+- **Two providers behind one interface.** XML River's direct `indexed?` check (usually the cheaper one), or a `site:` query on your SERP provider. A failed paid call is an error verdict and is never retried; ten consecutive errors pause the run and send one alert. Every run shows an estimate before it starts and needs a confirm — on your own XML River price if you fill the optional per-check price in Settings.
+- **One active run per user**, pause / resume / cancel (cancel lets the call already in flight land), live progress, a per-site breakdown, and one-click push of the not-indexed URLs into NeuralIndexer, 2index or the doorway farm.
+- The site picker searches by host and has *Select found (n)* — it was unusable at 300+ sites.
+- MCP: `index_check_queue` (paid, confirm-gated) and `index_check_queue_status` (free). Wiki: Indexing.
+
+### Added — Annotations and site moves on the dashboard
+
+- **Typed events.** An annotation is now a note, content update, title/meta change, redesign, redirect, folder move, subdomain move, domain move, links or tech event — coloured per type on both charts, with type chips in the dialog and a type filter in the tab.
+- **Operator notes on the dashboard chart**, the one people actually read — a dashed line with a hover dot, the list behind a toolbar button that is always present so the chart geometry is the same on every site.
+- **Automatic events** from what OpenGSC did to the site: published posts, content operations that went live, PBN links placed to it, indexer submits. Read-only, derived on read, nothing copied.
+- **Moves inside one property** (a folder or subdomain) are scored by URL prefix: before vs after, the share already on the new address, a two-line mini chart.
+- **Moves to another property** — a new domain after a block, a subdomain that is its own property — link two sites into a chain (`SiteMove`; A → B → C reads as one brand). The chain view shows a stacked per-day clicks series per domain and each move's recovery: days until the new domain's 7-day median reaches 50% and 80% of the old domain's pre-move baseline. OpenGSC suggests moves it can see — a traffic collapse on one site with a new one starting within two weeks, or a 301 from the homepage to another of your sites — and links them in one click.
+- Before/after scoring and the chain series count **web-search rollup rows only** — they used to sum Discover, News, Image and Video clicks as search clicks.
+
+### Added — AI and scraping providers you can self-host
+
+- **Ollama is a first-class AI provider**: a keyless local daemon, a remote one by base URL, or Ollama Cloud with a key. It rides the OpenAI-compatible wire format and has its own card in Settings (Save works with an empty key; model discovery needs no key locally), and a keyless local daemon passes every generation gate — outline, text, landing, analysis, rewrite, fact-checking, images aside. An Ollama Cloud key parked in the old `custom` slot is adopted automatically, in the browser and in background jobs. The app-wide default stays Anthropic; Ollama is one line away for an install that runs on it.
+- **SearXNG is a SERP provider**: keyless aggregated search from your own instance (`SEARXNG_BASE_URL` on the server, never from a request), with a TTL cache, bounded retries and a status probe that runs a real search. It serves outlines, clusters, landing pages and analyses. The rank tracker and the local grid keep refusing it on purpose — it has no depth, country or city control, so a position from it would be a different measurement.
+- **Crawl4AI as a scraping fallback**: `scrapePage` now tries direct fetch → Crawl4AI (`/md`, real Chromium) → Firecrawl, so a JavaScript-rendered page no longer has to fall through to the paid provider. `CRAWL4AI_URL` / `CRAWL4AI_TOKEN` on the server; a status card in Settings → SERP and scraping.
+- Provider fallbacks are no longer twenty-eight separate `?? "anthropic"`: one constant decides which provider runs when nobody expressed a preference, on the server and in the browser alike.
+
+### Added — Browser extension 1.2.0 → 1.2.4
+
+- **SERP overlay rework**: position numbers in the gutter of every organic result; DR and domain age fetched from free sources (at most 40 hosts a page, each host retried at most every three days); a query card with related searches and *people also ask* that collects into a list; **hide ads** (Google, Bing and Yandex ad units, sponsored product carousels); the overlay is on by default on every Google domain, Bing and Yandex, with one switch to turn it off.
+- **Bing and Yandex** parsers, checked live. **Eight languages** (uk, de, fr, es, nl, zh_CN beside en and ru), a language picker in options.
+- **Redirects sub-tab** in the side panel, Redirect Path-style: status, IP and redirect type per hop, meta and JS redirects stitched in, copy as table.
+- **One-click download**: Settings → Browser extension zips this instance's own `extension/` folder and shows the five install steps and the update steps.
+- Fixes along the way: the service worker no longer crashes on load; GETs from the extension are no longer refused with `403 origin_not_allowed` (Chrome omits `Origin` when the extension holds a host permission — it now sends its id in a header, and a real `Origin` is never overridden by it); the side-panel tabs that rendered blank (three scripts were never loaded); "DR —" everywhere (the enrich call ran without a user); the card no longer covers Google's own right-side content (an AI overview's sources, maps, images).
+
+### Changed — MCP: `get_search_performance` and `compare_periods` answer from the right rows
+
+Both tools mixed several grains of stored data, and every number they returned could be wrong in a different way. They now read one grain per question (`src/lib/gsc/performance.ts`, 25 tests on a scratch database):
+
+- **Site totals are web search only.** The daily rollup exists once per search type (web, Discover, News, Image, Video) and was summed across all five — Discover traffic counted as search. Totals also summed per-page and query×page rows on top of the rollup.
+- **A `page` argument now scopes the query rows.** "The queries of this page" used to return the site's queries with the page filter silently ignored (and totals of 0 next to rows worth 40 clicks). One page's queries come from the query×page rows: day by day for the last 28 days, and from the stored 90-day summary when the window is longer or the day rows do not span it.
+- **A page means that page.** A full URL or a path matches one page (query string, trailing slash, case and the www/apex pair ignored; fragment variants folded); a page that is not there matches nothing instead of every URL containing it. A bare fragment (`pricing`) still matches every page that contains it.
+- **Queries come from the per-day query history**, where a query is stored once per day — not from the query×page rows, where it is stored once per ranking page.
+- **Windows are whole days ending two days back**, where Search Console's numbers are final (the dashboard's convention). A window ending today put a half-empty day into every total, and into `compare_periods` two of them into the current period and none into the previous one. Every answer carries its `window` (`from`, `to`, `days`).
+- **A period the day rows do not cover is not answered as if they did.** While the query history is backfilling, or for a window longer than a page's day rows keep, the answer is the stored 90-day summary and a `note` says so; `compare_periods` returns `available: false` with the reason instead of reading missing days as a drop. An instance whose tables are not created yet (`prisma db push` pending) gets the same honesty instead of an error.
+- **Average position is the impression-weighted one Search Console shows**, not a plain average of daily positions; CTR comes from summed clicks and impressions.
+- `compare_periods`: totals are the site's rollup for both periods (with deltas and average position), lists carry weighted positions, and the window names all four dates.
+- In the spirit of [PR #44](https://github.com/fenjo26/OpenGSC/pull/44) by @Yaoqingpu, which found the page-filter bug; that PR was written against a commit 98 behind `main` and no longer merged cleanly, so the fix was rebuilt on `main`.
+
+### Fixed — Google Search Console, sync and rank tracker
+
+- **A revoked Google authorization is shown, not hidden.** `invalid_grant` was counted as an ordinary account error and the dashboard looked finished. It now stays on screen with a re-authorize button; each site records its last successful sync separately from GSC's lagged dates; one Telegram alert after two consecutive scheduled failures.
+- **Sync visibility on a large portfolio.** A run that synced some sites is not a failure: the hard banner fires only when nothing synced, a partial run gets a soft note naming how many sites missed, and the per-card badge shows only when a site's sync is stale (48 h) or never happened — not on every fresh card. The banner filters the wall down to exactly the failed sites, with a removable chip.
+- **The same page is one row.** Search Console stores URL labels, so one page split across `#toc-N` fragment variants and the www/apex pair. Every page-dimension read (striking distance, cannibalization, MCP top pages, diff, keywords) folds them; the pair folds toward the site's registered host, so a www-canonical site keeps its www form.
+- **`/site/<uuid>` no longer answers 401** when opened directly: sites resolve by UUID or by domain, for sessions and share tokens alike; the GA4 link had the same strict match.
+- **Rank tracker keeps a known position when the SERP comes back empty.** A provider error or a page with no organic results used to be stored as "not found" and wiped `lastPosition`. Quota and empty answers are errors now; a miss clears a rank only after a full-depth scan with a real result set. The Positions UI shows when a rank was last found (yellow after 72 h) and, on a failed check, the last result with a grey note. An idempotent backfill fills `lastSuccessfulCheckAt` for existing rows after `prisma db push` (`update.sh` and the Docker entry point run it).
+- **Badges show the server's own clock.** The sync and rank timestamp badges hardcoded Asia/Shanghai and the copy said "(UTC+8)"; they now show the server's wall clock in all eight languages (Dutch had been missing 21 keys), and the client report's "last found" badge uses the report's own templates instead of a hardcoded Chinese string.
+
+### Fixed — MCP, leads, indexing, site memory
+
+- **`execute_sql_query` refusals point at the real fix.** For the `manage*` capabilities no connector link can help, so the answer now names the only one that works — the main token in an `Authorization` header — instead of offering a link that would still be refused.
+- **New-address alerts compare subnets, not exact addresses.** claude.ai's connector egresses from published ranges whose host bits rotate on every call, so nearly every call was "a new address" — alerts many times a day. One known slot per subnet (IPv4 /24, IPv6 /64), 32 slots: a rotating pool goes quiet after a couple of alerts while a genuinely different network still fires.
+- **Big home pages are audited, not "unreachable"** (audit widget): the first hop was fetched under a 64 KB cap, so a typical WordPress home page answered 422. An oversized body gets one retry at the full page limit.
+- **The audit widget's origin allow-list works in an iframe.** The widget is served by the instance, so its requests never name the embedding site; the embed page now passes it along, and the config GET is public (it ships to every visitor's browser anyway). The lead row stores the embedder's URL.
+- **XML River "check all" no longer stops at 50 URLs**: the Indexing tab sends batches of 50 with a running count. The Serper price estimate was about three times low ($1.00 per 1,000 on the common starter pack, not $0.30).
+- **In the index-check queue a `site:` query with zero results is the verdict — not indexed** — not an error; a rank check still treats an empty SERP as an error.
+- **Indexer stats and log retention are per domain.** Webhook log cleanup deleted rows across all domains under one global cap; page and subdomain counts grew from a coin flip and now count each URL and host the first time it is seen (#43).
+- **Project Memory's 4,000-character section cap is visible**: a per-section counter turns red before saving, and the server names the sections it had to cut (the UI and `update_site_context` both report it). Long text used to lose its tail silently.
+- **A 404 on site delete clears the card** — the requested end state already holds.
+- **Partners**: the `/partners` cards are one height again (descriptions cut back to the one-liner style in all eight languages); new partners — Rolaproxy, EveryInfra, Telegram Expert, Huoxing Shop, ProxyLane, deiter-shop.ru, Portproof, CliProxy.
 
 ## [1.14.0] — 2026-11-10
 
