@@ -117,37 +117,115 @@ const CORE_TOOLS: McpTool[] = [
       const dim = args.dimension === "page" ? "url" : "query";
       const take = lim(args.limit, 50, 500);
       const pageFilter = String(args.page ?? "").trim();
-      const where: { siteId: string; date: { gte: Date }; url?: { contains: string } } = { siteId: site.id, date: { gte: since } };
-      if (pageFilter) where.url = { contains: pageFilter };
+      // Totals are site-level (or one page's) rollup rows only — `query: ""` is what keeps the
+      // per-page and per-query rows from being summed on top of the rollup.
+      const totalWhere = {
+        siteId: site.id,
+        date: { gte: since },
+        query: "",
+        url: pageFilter ? { contains: pageFilter } : "",
+      };
 
       const totals = await prisma.dailyMetric.aggregate({
-        where,
+        where: totalWhere,
         _sum: { clicks: true, impressions: true },
         _avg: { position: true },
       });
-      const rows = await prisma.dailyMetric.groupBy({
-        by: [dim],
-        // The computed `[dim]` key widens the literal to a string index signature, which no longer
-        // matches the aggregate's own where type — the object itself is exactly `where` plus the
-        // group-by column filter, so the cast only narrows the widened literal back.
-        where: { ...where, [dim]: { not: "" } } as typeof where,
-        _sum: { clicks: true, impressions: true },
-        _avg: { ctr: true, position: true },
-        orderBy: { _sum: { clicks: "desc" } },
-        take,
-      });
-      const clicks = totals._sum.clicks ?? 0;
-      const impressions = totals._sum.impressions ?? 0;
+
+      // `page` + `dimension=query` means "this page's queries". QueryDaily has no URL dimension,
+      // so read the page×query rows in DailyMetric; without this the tool silently answered with
+      // site-wide queries (and totals=0 whenever the page's rollup row was missing).
+      const pageQueryRows =
+        pageFilter && dim === "query"
+          ? (await prisma.dailyMetric.groupBy({
+              by: ["query"],
+              where: { siteId: site.id, date: { gte: since }, query: { not: "" }, url: { contains: pageFilter } },
+              _sum: { clicks: true, impressions: true, position: true },
+              orderBy: { _sum: { clicks: "desc" } },
+              take,
+            })).map(r => {
+              const impressions = r._sum.impressions ?? 0;
+              const clicks = r._sum.clicks ?? 0;
+              return {
+                key: r.query,
+                clicks,
+                impressions,
+                ctrPercent: impressions ? pct(clicks / impressions) : 0,
+                avgPosition: r1(r._sum.position ?? 0),
+              };
+            })
+          : null;
+
+      // Each dimension has its OWN table: pages come from the per-page day rows, queries from
+      // QueryDaily (one row per site × day × query — the only place a query's impressions are
+      // counted once instead of once per ranking page).
+      const rows: { key: string; clicks: number; impressions: number; ctrPercent: number; avgPosition: number }[] =
+        pageQueryRows ??
+        (dim === "url"
+          ? (await prisma.dailyMetric.groupBy({
+              by: ["url"],
+              where: { siteId: site.id, date: { gte: since }, query: "", url: { not: "" } },
+              _sum: { clicks: true, impressions: true },
+              _avg: { ctr: true, position: true },
+              orderBy: { _sum: { clicks: "desc" } },
+              take,
+            })).map(r => ({
+              key: r.url,
+              clicks: r._sum.clicks ?? 0,
+              impressions: r._sum.impressions ?? 0,
+              ctrPercent: pct(r._avg.ctr ?? 0),
+              avgPosition: r1(r._avg.position ?? 0),
+            }))
+          : (await prisma.queryDaily.groupBy({
+              by: ["query"],
+              where: { siteId: site.id, date: { gte: since } },
+              _sum: { clicks: true, impressions: true, posWeighted: true },
+              orderBy: { _sum: { clicks: "desc" } },
+              take,
+            })).map(r => {
+              const impressions = r._sum.impressions ?? 0;
+              const clicks = r._sum.clicks ?? 0;
+              return {
+                key: r.query,
+                clicks,
+                impressions,
+                ctrPercent: impressions ? pct(clicks / impressions) : 0,
+                // Σ position × impressions ÷ Σ impressions — the period position GSC shows.
+                avgPosition: r1(impressions ? (r._sum.posWeighted ?? 0) / impressions : 0),
+              };
+            }));
+      let clicks = totals._sum.clicks ?? 0;
+      let impressions = totals._sum.impressions ?? 0;
+      let avgPosition = totals._avg.position ?? 0;
+      // A page whose rollup row is absent (some sites only carry page×query rows) would otherwise
+      // report an all-zero total next to a non-empty row list. Fall back to the row sums.
+      if (pageFilter && clicks === 0 && impressions === 0 && rows.length > 0) {
+        const sumClicks = rows.reduce((a, r) => a + r.clicks, 0);
+        const sumImpr = rows.reduce((a, r) => a + r.impressions, 0);
+        const posWeighted = rows.reduce((a, r) => a + r.avgPosition * r.impressions, 0);
+        clicks = sumClicks;
+        impressions = sumImpr;
+        avgPosition = sumImpr ? posWeighted / sumImpr : 0;
+      }
       return {
         site: site.url,
         days: Math.round((Date.now() - since.getTime()) / 86_400_000),
-        totals: { clicks, impressions, ctrPercent: impressions ? pct(clicks / impressions) : 0, avgPosition: r1(totals._avg.position ?? 0) },
+        ...(pageFilter && dim === "query" && rows.length === 0
+          ? {
+              note:
+                `No page×query rows exist for "${pageFilter}" in this store (the sync keeps ` +
+                `site-level queries in QueryDaily and page rollups in DailyMetric). Totals below ` +
+                `ARE this page's: use dimension=page for per-page numbers, and query rows without ` +
+                `a page filter for site-level keyword detail.`,
+            }
+          : {}),
+        totals: { clicks, impressions, ctrPercent: impressions ? pct(clicks / impressions) : 0, avgPosition: r1(avgPosition) },
         rows: rows.map(r => ({
-          [dim === "url" ? "page" : "query"]: r[dim],
-          clicks: r._sum.clicks ?? 0,
-          impressions: r._sum.impressions ?? 0,
-          ctrPercent: pct(r._avg.ctr ?? 0),
-          avgPosition: r1(r._avg.position ?? 0),
+          [dim === "url" ? "page" : "query"]: r.key,
+          clicks: r.clicks,
+          impressions: r.impressions,
+          ctrPercent: r.ctrPercent,
+          avgPosition: r.avgPosition,
         })),
       };
     },
@@ -491,20 +569,37 @@ const CORE_TOOLS: McpTool[] = [
       const curStart = new Date(now); curStart.setDate(curStart.getDate() - days);
       const prevStart = new Date(now); prevStart.setDate(prevStart.getDate() - days * 2);
 
-      const agg = (gte: Date, lt: Date) => prisma.dailyMetric.groupBy({
-        by: [dim],
-        // Same computed-key widening as get_search_performance — cast only narrows the literal back.
-        where: { siteId: site.id, date: { gte, lt }, [dim]: { not: "" } } as { siteId: string; date: { gte: Date; lt: Date } },
-        _sum: { clicks: true, impressions: true },
-        _avg: { position: true },
-      });
+      // Same grain rule as get_search_performance: pages from the per-page day rows, queries
+      // from QueryDaily. Mixing them in one groupBy double-counted both.
+      const agg = async (gte: Date, lt: Date): Promise<{ key: string; clicks: number; impressions: number; position: number }[]> => {
+        if (dim === "url") {
+          const rows = await prisma.dailyMetric.groupBy({
+            by: ["url"],
+            where: { siteId: site.id, date: { gte, lt }, query: "", url: { not: "" } },
+            _sum: { clicks: true, impressions: true },
+            _avg: { position: true },
+          });
+          return rows.map(r => ({ key: r.url, clicks: r._sum.clicks ?? 0, impressions: r._sum.impressions ?? 0, position: r1(r._avg.position ?? 0) }));
+        }
+        const rows = await prisma.queryDaily.groupBy({
+          by: ["query"],
+          where: { siteId: site.id, date: { gte, lt } },
+          _sum: { clicks: true, impressions: true, posWeighted: true },
+        });
+        return rows.map(r => {
+          const impressions = r._sum.impressions ?? 0;
+          return {
+            key: r.query,
+            clicks: r._sum.clicks ?? 0,
+            impressions,
+            position: r1(impressions ? (r._sum.posWeighted ?? 0) / impressions : 0),
+          };
+        });
+      };
       const [cur, prev] = await Promise.all([agg(curStart, now), agg(prevStart, curStart)]);
 
       type Row = { key: string; clicks: number; impressions: number; position: number };
-      type AggRow = Awaited<ReturnType<typeof agg>>[number];
-      const toMap = (rows: AggRow[]): Map<string, Row> => new Map(rows.map(r => [r[dim], {
-        key: r[dim], clicks: r._sum.clicks ?? 0, impressions: r._sum.impressions ?? 0, position: r1(r._avg.position ?? 0),
-      }]));
+      const toMap = (rows: Row[]): Map<string, Row> => new Map(rows.map(r => [r.key, r]));
       const curMap = toMap(cur), prevMap = toMap(prev);
 
       const joined: { key: string; clicksDelta: number; cur?: Row; prev?: Row }[] = [];
