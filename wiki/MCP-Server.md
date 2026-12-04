@@ -94,6 +94,14 @@ Paid tools include `start_rewrite_job`, `start_generation_job`, `research_keywor
 
 The full list with descriptions: [docs/MCP-SETUP.md](https://github.com/fenjo26/OpenGSC/blob/main/docs/MCP-SETUP.md), or `GET /api/mcp/tools` with your token.
 
+### Windows and where the numbers come from
+
+`get_search_performance` and `compare_periods` count **web search only** and read whole calendar days that end two days back — the same window the dashboard uses, because Search Console's numbers are final there. Every answer carries the window it was computed over (`from`, `to`, `days`), so a number is never read as "today".
+
+- **Site totals** come from the daily rollup; **pages** from the per-page day rows; **queries** from the per-day query history, where a query is stored once per day.
+- **`page`** with `dimension=query` returns that page's queries. A full URL or a path (`/pricing`) matches the one page; a bare fragment (`pricing`) matches every page containing it. The day-by-day rows for a page's queries cover the last 28 days — a longer window, or a page the day rows do not span yet, is answered from the stored 90-day summary, and the `note` says so.
+- **A period the day rows do not cover is not answered as if they did.** While the query history is still backfilling, `get_search_performance` falls back to the 90-day summary with a `note`, and `compare_periods` answers `available: false` with the reason — missing days would otherwise read as a drop. Narrow the window or come back after a sync.
+
 ## Optimizing a page for free
 
 Your agent is already a language model, so it doesn't need to pay a second one to write.

@@ -25,7 +25,6 @@
 // awkward: paid tools refuse to run without `confirm: true`, and their descriptions
 // point at the free path first. See toolsOptimize.ts for the reasoning in full.
 
-import { normalizePageUrl } from "@/lib/url-normalize";
 import { prisma } from "@/lib/prisma";
 import { google } from "googleapis";
 // Same version the UI shows in Settings → System, rather than a second copy that has to be
@@ -36,7 +35,7 @@ import pkg from "../../../package.json";
 import { getUserGoogleAccounts, makeOAuth2, queryGsc, isoDaysAgo } from "@/lib/gscQuery";
 import {
   type McpTool, type ToolCost,
-  sinceDate, lim, pct, r1, resolveSite, resolveSites, siteArg, siteOrAllArg,
+  lim, pct, r1, resolveSite, resolveSites, siteArg, siteOrAllArg,
 } from "./shared";
 import { DATA_TOOLS, dataModuleCounts } from "./toolsData";
 import { checkSqlitePlan, screenSqlText, stripSecretKeys } from "./sqlGuard";
@@ -74,6 +73,14 @@ import { rawQuery } from "@/lib/db/raw";
 import { findStriking } from "@/lib/striking/query";
 import { findCannibalization } from "@/lib/cannibalization/query";
 import { findRelatedIntent } from "@/lib/cannibalization/related";
+import {
+  type DayWindow, type MetricSum, type PageSum, type QuerySum,
+  lastDaysWindow, previousDayWindow, clampDays, byClicks, foldPages, scopeToPage, sumOf,
+  toMetrics, avgPosition, pageQuerySource, summaryNote, noPageNote, noQueryRowsNote, storedFromNote,
+  readRollup, readPages, readQueries, readPageQueriesDaily, readSummaryQueries,
+  pageQueryHistoryBounds, queryHistoryCovers, firstStoredDay,
+} from "@/lib/gsc/performance";
+import { QUERY_PAGE_DAILY_DAYS } from "@/lib/gsc/reportData";
 
 export type { McpTool, ToolCost };
 
@@ -103,82 +110,95 @@ const CORE_TOOLS: McpTool[] = [
     name: "get_search_performance",
     cost: "local",
     description:
-      "Google Search Console performance for one site from the local metrics store: totals (clicks, impressions, CTR, avg position) plus the top rows grouped by query or page over a date window. Use dimension=query for keyword analysis, dimension=page to find top/weak pages. Pass `page` to see which queries drive traffic to ONE specific page.",
+      "Google Search Console web-search performance for one site from the local metrics store: totals (clicks, impressions, CTR, avg position) plus the top rows grouped by query or page over a window of whole days. Use dimension=query for keyword analysis, dimension=page to find top/weak pages. Pass `page` to see the queries that drive ONE specific page. Every answer carries the window it was computed over (`window`): normally the last `days` days ending two days back, where Search Console's numbers are final. Where the day-by-day rows for a site or a page do not reach that far back, the answer is the stored 90-day summary instead and `note` says so.",
     inputSchema: {
       type: "object",
       properties: {
         site: siteArg,
-        days: { type: "number", description: "Lookback window in days (default 28, max 480)" },
+        days: { type: "number", description: "Window length in whole days (default 28, max 480). The window ends two days back, where Search Console's data is final." },
         dimension: { type: "string", enum: ["query", "page"], description: "Group rows by search query (default) or by page URL" },
-        page: { type: "string", description: "Optional: restrict to one page — full URL or path substring (e.g. /pricing). Combine with dimension=query to see that page's queries." },
+        page: { type: "string", description: "Optional: one page. A full URL or a path (e.g. /pricing) matches that page alone; a fragment matches every page containing it. With dimension=query (the default) returns the queries that drive this page; with dimension=page returns the matching page(s). Day-by-day rows for a page's queries cover 28 days; a longer window is answered from the stored 90-day summary." },
         limit: { type: "number", description: "Max rows to return (default 50, max 500)" },
       },
       required: ["site"],
     },
     handler: async (userId, args) => {
       const site = await resolveSite(userId, args.site);
-      const since = sinceDate(args.days, 28);
-      const dim = args.dimension === "page" ? "url" : "query";
+      const days = clampDays(args.days, 28, 480);
+      const byPage = args.dimension === "page";
       const take = lim(args.limit, 50, 500);
-      const pageFilter = String(args.page ?? "").trim();
-      const where: { siteId: string; date: { gte: Date }; url?: { contains: string } } = { siteId: site.id, date: { gte: since } };
-      if (pageFilter) where.url = { contains: pageFilter };
+      const wanted = String(args.page ?? "").trim();
+      const notes: string[] = [];
+      let w = lastDaysWindow(days);
 
-      const totals = await prisma.dailyMetric.aggregate({
-        where,
-        _sum: { clicks: true, impressions: true },
-        _avg: { position: true },
-      });
-      const rows = await prisma.dailyMetric.groupBy({
-        by: [dim],
-        // The computed `[dim]` key widens the literal to a string index signature, which no longer
-        // matches the aggregate's own where type — the object itself is exactly `where` plus the
-        // group-by column filter, so the cast only narrows the widened literal back.
-        where: { ...where, [dim]: { not: "" } } as typeof where,
-        _sum: { clicks: true, impressions: true },
-        _avg: { ctr: true, position: true },
-        orderBy: { _sum: { clicks: "desc" } },
-        take,
-      });
-      const clicks = totals._sum.clicks ?? 0;
-      const impressions = totals._sum.impressions ?? 0;
-      // Fragment variants of the same page (#toc-N, ...) are separate URL labels in the
-      // store — fold them into the parent URL before reporting so the page's data is whole.
-      const srcRows = dim === "url" ? (() => {
-        const m = new Map();
-        for (const r of rows) {
-          const key = normalizePageUrl(r[dim], site.url);
-          const e = m.get(key) ?? { key, clicks: 0, impressions: 0, ctrW: 0, posW: 0 };
-          const c = r._sum.clicks ?? 0;
-          const i = r._sum.impressions ?? 0;
-          e.clicks += c; e.impressions += i;
-          e.ctrW += (r._avg.ctr ?? 0) * i;
-          e.posW += (r._avg.position ?? 0) * Math.max(i, 1);
-          m.set(key, e);
+      // Pages and totals always come from the per-page day rows; a `page` argument first
+      // narrows them to that page.
+      const readScopedPages = async (): Promise<PageSum[]> =>
+        byClicks(foldPages(scopeToPage(await readPages(site.id, w, wanted || undefined), wanted), site.url));
+
+      // One page's queries live in the query×page rows: day by day for 28 days, and as one
+      // 90-day summary beyond that — which answers only for its own window.
+      let pageQueries: QuerySum[] = [];
+      if (wanted && !byPage) {
+        const source = pageQuerySource(w, days <= QUERY_PAGE_DAILY_DAYS ? await pageQueryHistoryBounds(site.id) : null);
+        if (source === "daily") {
+          pageQueries = await readPageQueriesDaily(site.id, w, wanted);
+        } else {
+          // Only a summary that has the page answers in its window; a page the summary has
+          // never seen keeps the window that was asked for and is reported as empty there.
+          const summary = await readSummaryQueries(site.id, wanted);
+          if (summary?.rows.length) {
+            w = summary.window;
+            pageQueries = summary.rows;
+            notes.push(summaryNote(`the queries of "${wanted}"`, w, days));
+          }
         }
-        return [...m.values()]
-          .sort((a, b) => b.clicks - a.clicks)
-          .slice(0, take)
-          .map(e => ({ key: e.key, clicks: e.clicks, impressions: e.impressions, ctr: e.impressions ? e.ctrW / e.impressions : 0, position: e.impressions ? e.posW / e.impressions : 0 }));
-      })() : rows.map(r => ({
-        key: r[dim], clicks: r._sum.clicks ?? 0, impressions: r._sum.impressions ?? 0,
-        ctr: r._avg.ctr ?? 0, position: r._avg.position ?? 0,
+      }
+
+      let pages: PageSum[] = [];
+      let queries: QuerySum[] = pageQueries;
+      let totals: MetricSum;
+      if (wanted) {
+        pages = await readScopedPages();
+        totals = sumOf(pages);
+        if (!pages.length) notes.push(noPageNote(wanted, w));
+      } else if (byPage) {
+        pages = await readScopedPages();
+        totals = await readRollup(site.id, w);
+      } else {
+        // The site's queries come from the per-day query history when it covers the window,
+        // and from the 90-day summary when it does not (see queryHistoryCovers).
+        if (await queryHistoryCovers(site.id, site.queryHistoryFrom, w)) queries = await readQueries(site.id, w);
+        if (!queries.length) {
+          const summary = await readSummaryQueries(site.id);
+          if (summary) {
+            w = summary.window;
+            queries = summary.rows;
+            notes.push(summaryNote("this site's queries", w, days));
+          } else {
+            notes.push(noQueryRowsNote());
+          }
+        }
+        totals = await readRollup(site.id, w);
+      }
+
+      notes.push(...storedFromNote(await firstStoredDay(site.id), w));
+
+      const key = byPage ? "page" : "query";
+      const rows = (byPage ? pages : queries).slice(0, take).map((r) => ({
+        [key]: byPage ? (r as PageSum).url : (r as QuerySum).query,
+        ...toMetrics(r),
       }));
       return {
         site: site.url,
-        days: Math.round((Date.now() - since.getTime()) / 86_400_000),
-        totals: { clicks, impressions, ctrPercent: impressions ? pct(clicks / impressions) : 0, avgPosition: r1(totals._avg.position ?? 0) },
-        rows: srcRows.map(r => ({
-          [dim === "url" ? "page" : "query"]: r.key,
-          clicks: r.clicks,
-          impressions: r.impressions,
-          ctrPercent: pct(r.ctr),
-          avgPosition: r1(r.position),
-        })),
+        window: w,
+        days: w.days,
+        totals: toMetrics(totals),
+        rows,
+        ...(notes.length ? { note: notes.join(" ") } : {}),
       };
     },
   },
-
   {
     name: "get_striking_distance",
     cost: "local",
@@ -497,12 +517,12 @@ const CORE_TOOLS: McpTool[] = [
     name: "compare_periods",
     cost: "local",
     description:
-      "Period-over-period comparison from the local metrics store: current window vs the equally-sized previous window, grouped by query or page. Returns overall deltas plus the biggest winners, losers, new entries, and lost entries — answers \"which queries improved/declined vs last month?\" without any external API call.",
+      "Period-over-period comparison from the local metrics store: the last N days vs the equally long period right before it, grouped by query or page — both windows whole days, ending two days back where Search Console's numbers are final. Returns the site's totals for both periods plus the biggest winners, losers, new entries, and lost entries — answers which queries or pages improved or declined against the previous period, without any external API call. Queries are compared from the per-day query history; when it does not reach back over both periods yet, the answer says so (`available: false`) instead of reading missing days as a drop.",
     inputSchema: {
       type: "object",
       properties: {
         site: siteArg,
-        days: { type: "number", description: "Window length in days; compares the last N days vs the N days before that (default 28, max 240)" },
+        days: { type: "number", description: "Length of each period in whole days; the last N days vs the N days before that (default 28, max 240). The current period ends two days back." },
         dimension: { type: "string", enum: ["query", "page"], description: "Compare by search query (default) or by page URL" },
         limit: { type: "number", description: "Max rows per list — winners/losers/new/lost (default 15, max 50)" },
       },
@@ -510,70 +530,70 @@ const CORE_TOOLS: McpTool[] = [
     },
     handler: async (userId, args) => {
       const site = await resolveSite(userId, args.site);
-      const days = Math.min(240, Math.max(1, parseInt(String(args.days ?? 28), 10) || 28));
-      const dim = args.dimension === "page" ? "url" : "query";
+      const days = clampDays(args.days, 28, 240);
+      const byPage = args.dimension === "page";
       const take = lim(args.limit, 15, 50);
-      const now = new Date();
-      const curStart = new Date(now); curStart.setDate(curStart.getDate() - days);
-      const prevStart = new Date(now); prevStart.setDate(prevStart.getDate() - days * 2);
+      const curr = lastDaysWindow(days);
+      const prev = previousDayWindow(curr);
+      const notes: string[] = [];
 
-      const agg = (gte: Date, lt: Date) => prisma.dailyMetric.groupBy({
-        by: [dim],
-        // Same computed-key widening as get_search_performance — cast only narrows the literal back.
-        where: { siteId: site.id, date: { gte, lt }, [dim]: { not: "" } } as { siteId: string; date: { gte: Date; lt: Date } },
-        _sum: { clicks: true, impressions: true },
-        _avg: { position: true },
-      });
-      const [cur, prev] = await Promise.all([agg(curStart, now), agg(prevStart, curStart)]);
+      // Pages come from the per-page day rows, queries from the per-day query history. A
+      // window the history does not cover is not compared: a missing day would read as a drop.
+      const covered = byPage ? true : await queryHistoryCovers(site.id, site.queryHistoryFrom, prev) && await queryHistoryCovers(site.id, site.queryHistoryFrom, curr);
+      if (!byPage && !covered) {
+        notes.push(`The per-day query history for this site does not cover ${prev.from} to ${curr.to} yet (it is still backfilling, the sync has not run since, or the table is not created yet — an update runs \u0060npx prisma db push\u0060). Compare fewer days, or use dimension=page.`);
+      }
 
-      type Row = { key: string; clicks: number; impressions: number; position: number };
-      type AggRow = Awaited<ReturnType<typeof agg>>[number];
-      const toMap = (rows: AggRow[]): Map<string, Row> => {
-        // Fold fragment URL variants into their parent page (dim === "url").
-        const m = new Map<string, Row>();
-        for (const r of rows) {
-          const key = dim === "url" ? normalizePageUrl(r[dim], site.url) : r[dim];
-          const c = r._sum.clicks ?? 0;
-          const i = r._sum.impressions ?? 0;
-          const p = r1(r._avg.position ?? 0);
-          const prev = m.get(key);
-          if (!prev) { m.set(key, { key, clicks: c, impressions: i, position: p }); continue; }
-          const imp = prev.impressions + i;
-          prev.position = imp ? (prev.position * prev.impressions + p * i) / imp : prev.position;
-          prev.clicks += c;
-          prev.impressions = imp;
-        }
-        return m;
+      type Row = MetricSum & { key: string };
+      const read = async (w: DayWindow): Promise<Map<string, Row>> => {
+        const rows: Row[] = byPage
+          ? foldPages(await readPages(site.id, w), site.url).map((r) => ({ ...r, key: r.url }))
+          : covered
+            ? (await readQueries(site.id, w)).map((r) => ({ ...r, key: r.query }))
+            : [];
+        return new Map(rows.map((r) => [r.key, r]));
       };
-      const curMap = toMap(cur), prevMap = toMap(prev);
+      const [curMap, prevMap] = await Promise.all([read(curr), read(prev)]);
 
       const joined: { key: string; clicksDelta: number; cur?: Row; prev?: Row }[] = [];
       for (const [key, c] of curMap) joined.push({ key, cur: c, prev: prevMap.get(key), clicksDelta: c.clicks - (prevMap.get(key)?.clicks ?? 0) });
       for (const [key, p] of prevMap) if (!curMap.has(key)) joined.push({ key, prev: p, clicksDelta: -p.clicks });
 
-      const fmt = (j: typeof joined[number]) => ({
-        [dim === "url" ? "page" : "query"]: j.key,
+      const fmt = (j: (typeof joined)[number]) => ({
+        [byPage ? "page" : "query"]: j.key,
         clicks: { current: j.cur?.clicks ?? 0, previous: j.prev?.clicks ?? 0, delta: j.clicksDelta },
         impressions: { current: j.cur?.impressions ?? 0, previous: j.prev?.impressions ?? 0 },
-        avgPosition: { current: j.cur?.position ?? null, previous: j.prev?.position ?? null },
+        avgPosition: { current: j.cur ? avgPosition(j.cur) : null, previous: j.prev ? avgPosition(j.prev) : null },
       });
+      const list = (pick: (j: (typeof joined)[number]) => boolean, dir: "desc" | "asc") =>
+        joined.filter(pick).sort((a, b) => dir === "desc" ? b.clicksDelta - a.clicksDelta : a.clicksDelta - b.clicksDelta).slice(0, take).map(fmt);
 
-      const sum = (m: Map<string, Row>, f: keyof Row) => [...m.values()].reduce((s, r) => s + (r[f] as number), 0);
+      const [curTotals, prevTotals] = await Promise.all([readRollup(site.id, curr), readRollup(site.id, prev)]);
+      notes.push(...storedFromNote(await firstStoredDay(site.id), prev, "previous period"));
+
       return {
         site: site.url,
-        window: { days, currentFrom: curStart.toISOString().slice(0, 10), previousFrom: prevStart.toISOString().slice(0, 10) },
-        totals: {
-          clicks: { current: sum(curMap, "clicks"), previous: sum(prevMap, "clicks") },
-          impressions: { current: sum(curMap, "impressions"), previous: sum(prevMap, "impressions") },
+        window: {
+          days,
+          currentFrom: curr.from,
+          currentTo: curr.to,
+          previousFrom: prev.from,
+          previousTo: prev.to,
         },
-        winners: joined.filter(j => j.cur && j.prev && j.clicksDelta > 0).sort((a, b) => b.clicksDelta - a.clicksDelta).slice(0, take).map(fmt),
-        losers: joined.filter(j => j.cur && j.prev && j.clicksDelta < 0).sort((a, b) => a.clicksDelta - b.clicksDelta).slice(0, take).map(fmt),
-        new: joined.filter(j => j.cur && !j.prev).sort((a, b) => b.clicksDelta - a.clicksDelta).slice(0, take).map(fmt),
-        lost: joined.filter(j => !j.cur && j.prev).sort((a, b) => a.clicksDelta - b.clicksDelta).slice(0, take).map(fmt),
+        available: byPage || covered,
+        totals: {
+          clicks: { current: curTotals.clicks, previous: prevTotals.clicks, delta: curTotals.clicks - prevTotals.clicks },
+          impressions: { current: curTotals.impressions, previous: prevTotals.impressions, delta: curTotals.impressions - prevTotals.impressions },
+          avgPosition: { current: avgPosition(curTotals), previous: avgPosition(prevTotals) },
+        },
+        winners: list((j) => Boolean(j.cur && j.prev) && j.clicksDelta > 0, "desc"),
+        losers: list((j) => Boolean(j.cur && j.prev) && j.clicksDelta < 0, "asc"),
+        new: list((j) => Boolean(j.cur) && !j.prev, "desc"),
+        lost: list((j) => !j.cur && Boolean(j.prev), "asc"),
+        ...(notes.length ? { note: notes.join(" ") } : {}),
       };
     },
   },
-
   {
     name: "query_gsc_live",
     cost: "quota",

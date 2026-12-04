@@ -127,8 +127,8 @@ paid tools. A suspended member's token stops working on the next call.
 |---|---|
 | `get_capabilities` | Instance overview: tool list by cost tier, data freshness, which modules have data — call first |
 | `list_sites` | Every connected site across all Google accounts |
-| `get_search_performance` | GSC totals + top queries/pages for a date window; `page` param scopes to one page |
-| `compare_periods` | Period-over-period deltas: winners, losers, new & lost queries/pages |
+| `get_search_performance` | Web-search totals + top queries/pages over a window of whole days ending two days back (where Search Console is final); `page` scopes to one page — its queries, or the matching pages. Every answer carries its `window`; when the day-by-day rows do not reach that far back, the answer is the stored 90-day summary and `note` says so |
+| `compare_periods` | The last N days vs the N days before, both ending two days back: site totals with deltas, plus winners, losers, new & lost queries/pages. Queries come from the per-day history; when it does not cover both periods yet the answer is `available: false` with the reason |
 | `get_striking_distance` | Query + page pairs at positions 4–20 with impressions, for one site or `all`, sorted by estimated extra clicks at #3 — fastest wins |
 | `get_cannibalization` | Exact-query conflicts by default (one site or `all`); `mode=related` adds deterministic related-intent clusters, page roles, winner changes from the last 28 days of per-day data, and review-only actions |
 | `get_content_decay` | Every page trending down over two equal complete windows (56 or 14 days); Lost = traffic gone to zero, Critical past −25%, Warning past −5% |
