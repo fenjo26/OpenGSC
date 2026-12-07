@@ -40,6 +40,7 @@ This wiki is the user manual. It explains how to install OpenGSC, what each scre
 | [SERP Providers and A-Parser](SERP-Providers-and-A-Parser) | Serper, DataForSEO, ScrapingRobot, XMLRiver, Firecrawl, A-Parser |
 | [SERP Monitor](SERP-Monitor) | Whole top-100 snapshots, storms, newcomer domains |
 | [Drops](Drops) | The expired-domain funnel and reviving bought domains |
+| [Chains](Chains) | The network's slots by the hour: which domain carries the traffic, switches and drops (Rybbit), the same chains from Search Console |
 | [Local SEO](Local-SEO) | Business profile, NAP, LocalBusiness schema, GBP, geo-grid scans |
 | [Notifications, Alerts and Digests](Notifications) | Telegram, Slack, Discord, Teams, e-mail, webhooks, web push |
 | [Client Reports, Leads and Sharing](Reports-Leads-Sharing) | White-label reports, the audit widget, read-only share links |

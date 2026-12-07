@@ -31,6 +31,7 @@
 - [SEO Tools](SEO-Tools)
 - [SERP Monitor](SERP-Monitor)
 - [Drops](Drops)
+- [Chains](Chains)
 - [Local SEO](Local-SEO)
 - [Publishing and Magic Links](Publishing-and-Magic-Links)
 - [Indexer Network](Indexer-Network)

@@ -25,6 +25,7 @@ How to read the tables:
 | Sitemap inventory and diff | Site → Indexing | Free |
 | URL Inspection, manual and automatic (2,000 per property per day) | Site → Indexing | Google quota |
 | Alerts and digests | Settings → Notifications, Digest | Free (you bring the channel) |
+| Chains from Search Console data (daily) | Top menu → Network → Chains | Free |
 | Trend radar (rising GSC queries + Google autocomplete) | SEO Tools → Demand | Free / Google quota |
 | Brand mentions (Google News, Wikipedia, Wikidata) | Site → Visibility → Mentions | Free |
 | Footprints report, hreflang generator | SEO Tools | Free |
@@ -54,6 +55,7 @@ How to read the tables:
 | Telegram / Slack / Discord / Teams / e-mail / webhook | The channel's bot, webhook or SMTP | [Notifications](Notifications) |
 | Google Business Profile reviews and posts | GBP API access (granted by Google on request) | [Local SEO](Local-SEO#google-business-profile) |
 | Publishing to WordPress | WordPress application password | [Publishing](Publishing-and-Magic-Links) |
+| Chains by the hour, switch detection | Your own Rybbit (self-hosted: free; Rybbit Cloud: Standard/Pro plan, one request per domain per hour) | [Chains](Chains#connecting-rybbit) |
 
 ## Needs a paid key (yours)
 

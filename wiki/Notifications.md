@@ -43,7 +43,8 @@ Checked hourly; each event fires once (deduplicated). Thresholds are set per rul
 - a site audit came back with a **low health score**;
 - a referring domain above a DR threshold was **lost**;
 - a page with traffic **left Google's index** (from [automatic index checks](Indexing#automatic-index-checks-free));
-- uptime transitions (see [Uptime](Site-Audit-Health-Uptime#uptime-monitor)).
+- uptime transitions (see [Uptime](Site-Audit-Health-Uptime#uptime-monitor));
+- a chain domain **lost its traffic** and another picked it up, or nobody did (needs Rybbit, off by default; see [Chains](Chains#notifications)).
 
 Alerts and digests are sent in the language set in **Settings → Preferences**.
 
