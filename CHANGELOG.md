@@ -3,6 +3,15 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [Unreleased]
+
+### Added — Chains: every domain chain on one page
+
+- **A new page, Chains** (Analytics menu, `/chains`), shows every chain of linked site moves at once: how many chains there are, the live sites still without a chain (hidden and archived ones are counted apart), moves in the period, and web-search clicks across the chains against the previous period. A chain opens into a stacked per-day chart by domain with the moves marked, a table of all its sites and each move's recovery figures. The sites without a chain open the same way; their chart shows the top 12 (or 30, or all) and sums the rest as “Other”, while the table always lists every site.
+- **Moves recognised from the shape of the traffic** across the whole portfolio — at most three candidate targets per drop, labelled as a guess, each linked with one click.
+- **MCP: `list_chains` and `get_chain`** return the same numbers as the page, through the same code.
+- No database change: the page reads the `SiteMove` table from 1.15.0.
+
 ## [1.15.0] — 2026-12-04
 
 **Database:** new tables `SerpCheckRun` / `SerpCheckItem` (index check) and `SiteMove`, and three new columns on `Annotation` — run `npx prisma db push` (`update.sh` and the in-app update do it). Until then the index-check page, the site-chain modal and typed annotations say so and refuse to write; everything else in this release works without it.

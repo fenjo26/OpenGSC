@@ -95,6 +95,10 @@ export const isSearchType = (v: unknown): boolean =>
 export const isReportDays = (v: unknown): boolean =>
   typeof v === "number" && [30, 60, 90, 180].includes(v);
 
+/** /chains period presets (src/lib/chains/store.ts CHAINS_PERIODS). */
+export const isChainsPeriod = (v: unknown): boolean =>
+  v === "7d" || v === "28d" || v === "90d";
+
 // Standalone report pages accept the window as a query param (?days=90, ?period=week) so a
 // report can be shared at the exact window it was read at. The same components embedded on
 // the site page take the value as a prop instead — there the URL's ?period= means the GSC

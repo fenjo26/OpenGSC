@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid, ReferenceLine } from "recharts";
 import { X, Trash2, ArrowRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
+import { CHAIN_PALETTE } from "@/lib/chains/palette";
 
 type Recovery = { baseline: number; daysTo50: number | null; daysTo80: number | null; nowPct: number | null; daysObserved: number };
 type Move = {
@@ -28,7 +29,6 @@ type Data = {
 };
 
 const REASONS = ["block_regulator", "block_isp", "google_penalty", "rebrand", "other"] as const;
-const PALETTE = ["#94A3B8", "#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EF4444", "#0EA5E9"];
 const host = (u: string) => u.replace(/^sc-domain:/, "").replace(/^https?:\/\//, "").replace(/\/$/, "");
 const ERR_KEYS: Record<string, string> = {
   has_outgoing: "chainErrHasOutgoing", has_incoming: "chainErrHasIncoming", cycle: "chainErrCycle",
@@ -64,7 +64,7 @@ export default function SiteChainModal({ siteId, onClose, onChanged }: { siteId:
 
   const chain = useMemo(() => data?.chain ?? [], [data]);
   const moves = useMemo(() => data?.moves ?? [], [data]);
-  const colorOf = useMemo(() => new Map(chain.map((s, i) => [s.id, PALETTE[i % PALETTE.length]])), [chain]);
+  const colorOf = useMemo(() => new Map(chain.map((s, i) => [s.id, CHAIN_PALETTE[i % CHAIN_PALETTE.length]])), [chain]);
   const candidates = (data?.userSites ?? []).filter(s => s.id !== siteId);
 
   const save = async (body: Record<string, unknown>) => {

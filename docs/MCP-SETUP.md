@@ -212,6 +212,8 @@ refuse to run without `confirm: true`, price stated up front.
 |---|---|
 | `get_site_health` | SSL / Safe Browsing / VirusTotal / Core Web Vitals snapshot |
 | `get_uptime` | Uptime status of every site, or one site's full summary (latency, incidents, uptime %) |
+| `list_chains` | Domain chains (sites linked by recorded moves): every chain with its moves and web-search metrics for the window and the one before, live sites with no chain, and traffic-shaped move suggestions (a guess, not linked yet) |
+| `get_chain` | One chain by any of its sites (or `unchained`): per-site metrics with Δ%, a stacked per-day series, move markers, and each move's recovery (baseline, days to 50 % / 80 %, now) |
 | `get_server_logs` | Imported server access logs: verified search-engine and AI crawler activity, Googlebot per day, most crawled paths and errors |
 | `get_indexing_status` | Sitemap index-status counts + recent URL inspections (cached) |
 | `get_index_coverage` | Index coverage by day, not-indexed reasons, recent traffic losses and the Google URL Inspection quota state |
