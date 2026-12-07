@@ -21,10 +21,11 @@ export default function SuggestionsCard({ suggestions, onLinked }: { suggestions
     const key = `${s.fromSiteId}>${s.toSiteId}`;
     setBusy(key); setError(false);
     try {
-      const res = await fetch("/api/site-moves", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fromSiteId: s.fromSiteId, toSiteId: s.toSiteId, date: s.date, reason: "other", redirect301: false }),
-      });
+      // The new site joins the old one's chain; two sites without a chain become one.
+      const body = s.fromChainId
+        ? { action: "add", id: s.fromChainId, host: hostOf(s.toUrl) }
+        : { action: "create", name: `${hostOf(s.fromUrl)} → ${hostOf(s.toUrl)}`, hosts: [hostOf(s.fromUrl), hostOf(s.toUrl)] };
+      const res = await fetch("/api/chains/groups", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
       if (res.ok) onLinked();
       else if (res.status === 409) { setGone(g => new Set(g).add(key)); onLinked(); }
       else setError(true);
@@ -43,7 +44,7 @@ export default function SuggestionsCard({ suggestions, onLinked }: { suggestions
             <span style={{ minWidth: 0, overflowWrap: "anywhere" }}>{hostOf(s.fromUrl)} → {hostOf(s.toUrl)} · {s.date}</span>
             <button disabled={busy != null} onClick={() => link(s)}
               style={{ marginLeft: "auto", padding: "4px 12px", borderRadius: "6px", border: "1px solid var(--color-accent-blue)", background: "transparent", color: "var(--color-accent-blue)", fontSize: "12px", cursor: busy ? "wait" : "pointer" }}>
-              {busy === key ? "…" : t("chainLink")}
+              {busy === key ? "…" : t(s.fromChainId ? "chainsAddToChain" : "chainsCreateFromPair")}
             </button>
           </div>
         );

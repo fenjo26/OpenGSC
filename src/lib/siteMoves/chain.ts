@@ -168,7 +168,7 @@ export function detectTrafficMoves(series: Map<string, DayClicks[]>, today: stri
   return out;
 }
 
-const bareHost = (h: string) => h.toLowerCase().replace(/^www\./, "").replace(/\.$/, "");
+export const bareHost = (h: string) => h.toLowerCase().replace(/^www\./, "").replace(/\.$/, "");
 
 /** Host a stored Site.url stands for: "sc-domain:x.com" → x.com, "https://www.x.com/" → x.com. */
 export function siteHost(siteUrl: string): string | null {

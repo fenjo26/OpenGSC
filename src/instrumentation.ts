@@ -40,6 +40,9 @@ export async function register() {
     // Uptime monitor: HTTP checks every few minutes, alerts on up→down→up transitions only.
     const { startUptimeScheduler } = await import('@/lib/uptime/scheduler');
     startUptimeScheduler();
+    // Chains: hourly switch detection over Rybbit (no-op until Rybbit is connected).
+    const { startChainSwitchScheduler } = await import('@/lib/chains/switchScheduler');
+    startChainSwitchScheduler();
     // Automatic URL Inspection inside Google's free per-property quota (resets at midnight PT).
     const { startIndexScheduler } = await import('@/lib/indexing/scheduler');
     startIndexScheduler();

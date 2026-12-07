@@ -56,6 +56,11 @@ export interface AlertSettings {
   // it stays silent until something is actually deferred and blocked, so enabling it cannot
   // produce noise. Fired from lib/publish/postScheduler, not from this hourly tick.
   publishBlocked: { on: boolean };
+  // Chains (src/lib/chains/switchScheduler.ts): a message for every switch and drop the hourly
+  // detector records. The detector runs whenever Rybbit is connected — the /chains counters need
+  // it — so this only decides whether events are also sent. Off by default: a network that
+  // re-glues daily would get ten messages a day.
+  chainSwitch: { on: boolean };
   lang: NotifyLang; // language of delivered alerts (saved from the UI language)
 }
 
@@ -80,6 +85,7 @@ export const DEFAULT_ALERT_SETTINGS: AlertSettings = {
   providerDown: { on: true, failures: 5 },
   serpmonStorm: { enabled: true },
   publishBlocked: { on: true },
+  chainSwitch: { on: false },
   lang: "en",
 };
 
@@ -102,6 +108,7 @@ export async function getAlertSettings(userId: string): Promise<AlertSettings> {
       providerDown: { ...DEFAULT_ALERT_SETTINGS.providerDown, ...(s.providerDown ?? {}) },
       serpmonStorm: { ...DEFAULT_ALERT_SETTINGS.serpmonStorm, ...(s.serpmonStorm ?? {}) },
       publishBlocked: { ...DEFAULT_ALERT_SETTINGS.publishBlocked, ...(s.publishBlocked ?? {}) },
+      chainSwitch: { ...DEFAULT_ALERT_SETTINGS.chainSwitch, ...(s.chainSwitch ?? {}) },
       lang: normalizeLang(s.lang),
     };
   } catch {

@@ -11,7 +11,7 @@ import { Delta, Kpi, fmt, hostOf, th, td, scroller, type ChainsOverview as Overv
 
 export default function ChainsOverview({ data, onOpen, onLinked }: { data: Overview; onOpen: (id: string) => void; onLinked: () => void }) {
   const { t } = useLanguage();
-  const sitesInChains = data.chains.reduce((a, c) => a + c.sites.length, 0);
+  const sitesInChains = data.chains.reduce((a, c) => a + c.hosts.length, 0);
   const d = (c: { curr: { clicks: number } | null; prev: { clicks: number } | null }) =>
     c.curr && c.prev ? deltaPct(c.curr.clicks, c.prev.clicks) : null;
 
@@ -22,7 +22,7 @@ export default function ChainsOverview({ data, onOpen, onLinked }: { data: Overv
         <Kpi label={t("chainsKpiSitesInChains")} value={fmt(sitesInChains)} />
         <Kpi label={t("chainsKpiUnchained")} value={fmt(data.unchained.length)}
           sub={data.hiddenUnchainedCount > 0 ? t("chainsKpiHiddenUnchained").replace("{n}", String(data.hiddenUnchainedCount)) : undefined} />
-        <Kpi label={t("chainsKpiMoves")} value={fmt(data.movesInPeriod)} />
+        <Kpi label={t("chainsKpiSwitches")} value={fmt(data.switchesInPeriod)} sub={data.movesInPeriod ? `${t("chainsKpiMoves")}: ${data.movesInPeriod}` : undefined} />
         <Kpi label={t("chainsKpiSuggestions")} value={data.suggestions.length > 0
           ? <a href="#chains-suggestions" onClick={e => { e.preventDefault(); document.getElementById("chains-suggestions")?.scrollIntoView({ behavior: "smooth" }); }}
               style={{ color: "var(--color-accent-blue)", textDecoration: "underline" }}>{data.suggestions.length}</a>
@@ -44,8 +44,7 @@ export default function ChainsOverview({ data, onOpen, onLinked }: { data: Overv
                 <tr>
                   <th style={th}>{t("chainsColChain")}</th>
                   <th style={th}>{t("chainsColSites")}</th>
-                  <th style={th}>{t("chainsKpiMoves")}</th>
-                  <th style={th}>{t("chainsColLastMove")}</th>
+                  <th style={th}>{t("chainsKpiSwitches")}</th>
                   <th style={th}>{t("clicks")}</th>
                   <th style={th}>Δ%</th>
                   <th style={th}>{t("impressions")}</th>
@@ -55,10 +54,11 @@ export default function ChainsOverview({ data, onOpen, onLinked }: { data: Overv
                 {data.chains.map(c => (
                   <tr key={c.id} onClick={() => onOpen(c.id)} style={{ cursor: "pointer" }}
                     tabIndex={0} onKeyDown={e => { if (e.key === "Enter") onOpen(c.id); }}>
-                    <td style={{ ...td, fontWeight: 600 }}>{hostOf(c.sites[0].url)} → {hostOf(c.sites[c.sites.length - 1].url)}</td>
-                    <td style={td}>{c.sites.length}</td>
-                    <td style={td}>{c.movesInPeriod}</td>
-                    <td style={td}>{c.lastMoveDate ?? "—"}</td>
+                    <td style={{ ...td, fontWeight: 600 }}>{c.name}</td>
+                    <td style={td} title={c.hostsWithoutSite.length ? `${t("chainsNoGscSite")}: ${c.hostsWithoutSite.join(", ")}` : undefined}>
+                      {c.sites.length}{c.hostsWithoutSite.length ? ` / ${c.hosts.length}` : ""}
+                    </td>
+                    <td style={td}>{c.switchesInPeriod}</td>
                     <td style={td}>{fmt(c.curr?.clicks)}</td>
                     <td style={td}><Delta v={d(c)} /></td>
                     <td style={td}>{fmt(c.curr?.impressions)}</td>

@@ -5,12 +5,16 @@ All notable changes to OpenGSC. Dates are release dates; the version shown in
 
 ## [Unreleased]
 
-### Added — Chains: every domain chain on one page
+**Database:** new tables `ChainGroup`, `ChainMember` and `ChainSwitch` — run `npx prisma db push` (`update.sh` and the in-app update do it). Until then the Chains page says so and the switch detector stays idle; everything else works without it.
 
-- **A new page, Chains** (Analytics menu, `/chains`), shows every chain of linked site moves at once: how many chains there are, the live sites still without a chain (hidden and archived ones are counted apart), moves in the period, and web-search clicks across the chains against the previous period. A chain opens into a stacked per-day chart by domain with the moves marked, a table of all its sites and each move's recovery figures. The sites without a chain open the same way; their chart shows the top 12 (or 30, or all) and sums the rest as “Other”, while the table always lists every site.
-- **Moves recognised from the shape of the traffic** across the whole portfolio — at most three candidate targets per drop, labelled as a guess, each linked with one click.
-- **MCP: `list_chains` and `get_chain`** return the same numbers as the page, through the same code.
-- No database change: the page reads the `SiteMove` table from 1.15.0.
+### Added — Chains: every domain chain on one page, by the hour
+
+- **A chain is a group of domains** — one slot of the network whose domains replace each other after a block, sometimes daily. Create chains on the new **Chains** page (Analytics menu, `/chains`), add domains by hand, or turn the moves already linked on site pages into chains with one click. A domain is in at most one chain.
+- **Rybbit connection** (Settings → Integrations): the operator's own self-hosted Rybbit, by URL and API key, with a test button. The Chains page then opens on the **hourly view**: every chain and domain over the last 24 h, 48 h or 7 days as stacked bars — by chain or by domain — with users, sessions and pageviews, narrowed to traffic from search engines and/or AI assistants if wanted, and a table of every domain (the chart can group the smaller ones as “Other”; the table never does). Domains come from Rybbit itself, including the hostnames inside one Rybbit site when one tracker serves many domains, so a domain that lives a day needs no Search Console property.
+- **Switch detector**, hourly, whenever Rybbit is connected: a domain whose share of the network's traffic falls for three hours in a row is a **drop**; if another domain picks the traffic up (from six hours before the loss to a day after), it is a **switch**. Judging by share, not by raw users, keeps the night from looking like a block. The page counts switches over 24 h and 30 days (the first run looks 30 days back), lists the latest events, and the domain that picked up a chain's traffic joins that chain by itself (per-chain “auto-add”, undo in one click).
+- **Alert “Chains: switches and domains left without traffic”** (Settings → Notifications), off by default: a Telegram/Slack message within about an hour of each event.
+- **Search Console view** of the same chains, by the day (7 or 28 days), with the clicks of every chain against the previous period, the sites in no chain, and the daily-clicks suggestions — now confirmed by adding the site to a chain.
+- **MCP:** `list_chains`, `get_chain`, `get_chain_traffic` (hourly, calls your Rybbit) and `list_chain_switches` return the same numbers as the page, through the same code.
 
 ## [1.15.0] — 2026-12-04
 

@@ -97,7 +97,7 @@ export const isReportDays = (v: unknown): boolean =>
 
 /** /chains period presets (src/lib/chains/store.ts CHAINS_PERIODS). */
 export const isChainsPeriod = (v: unknown): boolean =>
-  v === "7d" || v === "28d" || v === "90d";
+  v === "7d" || v === "28d";
 
 // Standalone report pages accept the window as a query param (?days=90, ?period=week) so a
 // report can be shared at the exact window it was read at. The same components embedded on

@@ -1506,6 +1506,55 @@ model SiteMove {
   @@index([toSiteId])
 }
 
+// Chains as groups of hosts (src/lib/chains/groups.ts) — one slot of a site network whose domains
+// replace each other, sometimes daily. Members are plain hosts, not Site rows: a domain that lives a
+// day in Rybbit never gets a Search Console property. A host is in at most one chain per workspace.
+model ChainGroup {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  // A host without a chain that picks up the traffic a member lost joins this chain by itself.
+  autoAdd   Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model ChainMember {
+  id      String   @id @default(cuid())
+  userId  String
+  groupId String
+  host    String
+  addedBy String   @default("manual") // manual | auto | moves
+  addedAt DateTime @default(now())
+
+  @@unique([userId, host])
+  @@index([groupId])
+}
+
+// Hourly switch detector output (src/lib/chains/switches.ts). One row per host losing its share of
+// the traffic, keyed by the UTC hour the loss was confirmed: "drop" while nobody has picked the
+// traffic up, upgraded in place to "switch" when another host does (within a day). The unique key
+// makes a re-run over the same hours a no-op and keeps one loss one event.
+model ChainSwitch {
+  id           String    @id @default(cuid())
+  userId       String
+  groupId      String?
+  kind         String    // switch | drop
+  fromHost     String
+  toHost       String?
+  hour         DateTime  // UTC hour the drop was confirmed
+  riseHour     DateTime? // UTC hour the new host's rise was confirmed
+  fromBaseline Int       // users/hour the host had before
+  fromLast     Int       // users/hour over the confirming hours
+  toLast       Int?      // users/hour of the new host when its rise was confirmed
+  autoAdded    Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+
+  @@unique([userId, fromHost, hour])
+  @@index([userId, hour])
+}
+
 // Magic-links purchase ledger (src/lib/magiclinks/purchases.ts) — one row per accepted brief
 // of a PAID order, written only after the provider accepted it. A created-but-unpaid task is
 // not a purchase. Chart markers and the annotations timeline derive from this table on read

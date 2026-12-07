@@ -1,5 +1,6 @@
 "use client";
 
+import RybbitSettingsCard from "@/components/RybbitSettingsCard";
 import { useEffect, useState } from "react";
 import { signIn, useSession } from "next-auth/react";
 import {
@@ -1141,6 +1142,17 @@ function NotificationsSection() {
           {/* Off by default and dependent on a loaded backlink profile — it reads stored rows
               and never calls a provider, so enabling it cannot cost anything by itself. */}
           <AlertRow alerts={alerts} onSave={saveAlerts} id="lostLink" label={t("alertLostLink")} value={alerts.lostLink} unit={t("alertLostLinkDr")} field="minDr" />
+          {/* Chains: messages for the switches and drops the hourly Rybbit detector records. No
+              threshold — the detector's own rule decides; off by default (daily re-glues = many messages). */}
+          {alerts.chainSwitch && (
+            <div style={alertRowStyle}>
+              <label style={{ display: "inline-flex", alignItems: "center", gap: "8px", fontSize: "13px", color: "var(--color-text-primary)", cursor: "pointer", minWidth: "260px" }}>
+                <input type="checkbox" checked={!!alerts.chainSwitch.on} onChange={e => saveAlerts({ ...alerts, chainSwitch: { ...alerts.chainSwitch, on: e.target.checked } })} />
+                {t("alertChainSwitch")}
+              </label>
+              <span style={{ fontSize: "12px", color: "var(--color-text-secondary)", flex: "1 1 260px" }}>{t("alertChainSwitchHint")}</span>
+            </div>
+          )}
           <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "12px" }}>
             <button onClick={async () => {
               const d = await fetch("/api/settings/alerts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "run" }) }).then(r => r.json());
@@ -2194,6 +2206,7 @@ function IntegrationsSection() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       <ApiSection />
+      <RybbitSettingsCard />
       <ExtensionTokenCard />
       <WidgetSettingsCard />
     </div>

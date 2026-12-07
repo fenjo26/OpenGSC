@@ -83,10 +83,13 @@ export default function ChainView({ scope, limit, onMetric, onLimit }: {
         {last && (
           <Kpi label={t("chainsCurrentDomain")} value={<Link href={`/site/${last.id}`} style={{ color: "var(--color-accent-blue)", fontSize: "15px", overflowWrap: "anywhere" }}>{hostOf(last.url)}</Link>} />
         )}
-        {scope.kind === "chain" && (
+        {scope.kind === "chain" && scope.moves.length > 0 && (
           <Kpi label={`${t("chainsMovesTotal")} · ${t("chainsKpiMoves")}`} value={`${scope.moves.length} · ${scope.moves.filter(m => m.date >= scope.window.curr.from).length}`} />
         )}
       </div>
+      {scope.hostsWithoutSite.length > 0 && (
+        <div style={{ fontSize: "12px", color: "var(--color-text-secondary)" }}>{t("chainsNoGscSite")}: {scope.hostsWithoutSite.join(", ")}</div>
+      )}
 
       <div className="card" style={{ padding: "16px" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginBottom: 10 }}>

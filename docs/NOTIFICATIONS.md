@@ -27,11 +27,15 @@ test" button bypasses every filter.
 
 | Event | What triggers it |
 |---|---|
-| `alert` | Rank drops, traffic drops, SSL expiry, low audit score, lost links, provider trouble, SERP storms, watched domains becoming free |
+| `alert` | Rank drops, traffic drops, SSL expiry, low audit score, lost links, provider trouble, SERP storms, watched domains becoming free, chain switches and domains left without traffic (Rybbit) |
 | `digest` | Scheduled portfolio digests |
 | `uptime` | Site down / recovered / still down (uptime monitor) |
 | `index` | Pages with traffic dropped out of Google's index |
 | `mention` | Daily brand-mentions summary (news / Wikipedia) |
+
+### Chain switches (Rybbit)
+
+With Rybbit connected (Settings → Integrations), an hourly detector watches every domain's share of the network's traffic. Three hours in a row at a quarter of its previous share or less is a *drop*; when another domain picks the traffic up within a day it becomes a *switch*. Events are always recorded for the Chains page; the alert **Chains: switches and domains left without traffic** (off by default) also sends each one, within about an hour. History from the first run (the last 30 days) is recorded but not sent. The detector makes one Rybbit request per domain per hour — on Rybbit Cloud that counts against the plan's daily limit.
 
 ## Telegram
 

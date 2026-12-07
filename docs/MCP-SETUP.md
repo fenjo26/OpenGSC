@@ -212,8 +212,10 @@ refuse to run without `confirm: true`, price stated up front.
 |---|---|
 | `get_site_health` | SSL / Safe Browsing / VirusTotal / Core Web Vitals snapshot |
 | `get_uptime` | Uptime status of every site, or one site's full summary (latency, incidents, uptime %) |
-| `list_chains` | Domain chains (sites linked by recorded moves): every chain with its moves and web-search metrics for the window and the one before, live sites with no chain, and traffic-shaped move suggestions (a guess, not linked yet) |
-| `get_chain` | One chain by any of its sites (or `unchained`): per-site metrics with Δ%, a stacked per-day series, move markers, and each move's recovery (baseline, days to 50 % / 80 %, now) |
+| `list_chains` | Chains — groups of domains of one network slot that replace each other — from Search Console data: members, which have no GSC site, switches recorded in the window, web-search metrics for the window and the one before, sites in no chain, daily-clicks suggestions (a guess) |
+| `get_chain` | One chain by id, name or any member domain (or `unchained`), from Search Console data: per-site metrics with Δ%, a stacked per-day series, and moves linked by hand with their recovery |
+| `get_chain_traffic` | Hourly traffic of every chain and domain from your own Rybbit (24 h / 48 h / 7 d), stacked by chain or domain, optionally only search + AI traffic, with the switch counters. Calls your Rybbit over HTTP (`net`) |
+| `list_chain_switches` | Switches (a domain lost its share of traffic, another picked it up) and drops (nobody did) the hourly detector recorded over 30 days |
 | `get_server_logs` | Imported server access logs: verified search-engine and AI crawler activity, Googlebot per day, most crawled paths and errors |
 | `get_indexing_status` | Sitemap index-status counts + recent URL inspections (cached) |
 | `get_index_coverage` | Index coverage by day, not-indexed reasons, recent traffic losses and the Google URL Inspection quota state |

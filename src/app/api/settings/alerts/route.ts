@@ -48,6 +48,7 @@ export async function POST(req: Request) {
     lostLink: { ...cur.lostLink, ...(b.settings?.lostLink ?? {}) },
     balanceLow: { ...cur.balanceLow, ...(b.settings?.balanceLow ?? {}) },
     providerDown: { ...cur.providerDown, ...(b.settings?.providerDown ?? {}) },
+    chainSwitch: { on: !!(b.settings?.chainSwitch?.on ?? cur.chainSwitch.on) },
     lang: (b.settings?.lang ? normalizeLang(b.settings.lang) : cur.lang ?? "en"),
   };
   s.rankDrop.threshold = Math.min(50, Math.max(1, Number(s.rankDrop.threshold) || DEFAULT_ALERT_SETTINGS.rankDrop.threshold));
