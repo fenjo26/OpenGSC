@@ -3,7 +3,7 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
-## [Unreleased]
+## [1.16.0] — 2026-12-07
 
 **Database:** new tables `ChainGroup`, `ChainMember` and `ChainSwitch` — run `npx prisma db push` (`update.sh` and the in-app update do it). Until then the Chains page says so and the switch detector stays idle; everything else works without it.
 
@@ -15,6 +15,12 @@ All notable changes to OpenGSC. Dates are release dates; the version shown in
 - **Alert “Chains: switches and domains left without traffic”** (Settings → Notifications), off by default: a Telegram/Slack message within about an hour of each event.
 - **Search Console view** of the same chains, by the day (7 or 28 days), with the clicks of every chain against the previous period, the sites in no chain, and the daily-clicks suggestions — now confirmed by adding the site to a chain.
 - **MCP:** `list_chains`, `get_chain`, `get_chain_traffic` (hourly, calls your Rybbit) and `list_chain_switches` return the same numbers as the page, through the same code.
+- **Docs:** a [Chains](https://github.com/fenjo26/OpenGSC/wiki/Chains) page in the wiki, with screenshots.
+
+### Changed
+
+- **Partners**: XCloak joins the partner wall, with 30 % off on code `OPENGSC`.
+- **README**: 115 MCP tools, 84 of them local.
 
 ## [1.15.0] — 2026-12-04
 
