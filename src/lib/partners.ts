@@ -14,7 +14,7 @@ type PartnerEntry<Id extends string = string> = {
   tileBg: string;
   imgStyle: CSSProperties;
   /** Translation key of a running promo badge; omit when the partner has none. */
-  promo?: "partnersPromoMarket369" | "partnersPromoZooproxy" | "partnersPromoLoopway" | "partnersPromoZikcards" | "partnersPromoPsbproxy" | "partnersPromoProxylane";
+  promo?: "partnersPromoMarket369" | "partnersPromoZooproxy" | "partnersPromoLoopway" | "partnersPromoZikcards" | "partnersPromoPsbproxy" | "partnersPromoProxylane" | "partnersPromoXcloak";
   /** Per-partner link rel override. Default at the render sites is "noopener noreferrer";
    *  set this only when the partner marked OUR links the same way (mirrored treatment). */
   rel?: string;
@@ -246,6 +246,17 @@ const PARTNERS = [
     logo: "/partners/cliproxy-logo.png",
     tileBg: "#ffffff",
     imgStyle: { maxHeight: "40px" } as CSSProperties,
+  },
+  {
+    // OpenGSC only — the built-in tracker makes XCloak a competitor of Orbitra,
+    // so it is deliberately absent from the Orbitra partner wall.
+    id: "Xcloak",
+    name: "XCloak",
+    href: "https://xcloak.cc/?utm_source=opengsc&utm_medium=partner&utm_campaign=partners",
+    logo: "/partners/xcloak-logo.svg",
+    tileBg: "#ffffff",
+    imgStyle: { maxHeight: "40px" } as CSSProperties,
+    promo: "partnersPromoXcloak",
   },
 ] as const satisfies readonly PartnerEntry[];
 
