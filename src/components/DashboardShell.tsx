@@ -431,7 +431,6 @@ function useNavItems(): NavItem[] {
     { href: "/striking", label: t("menuStriking"), key: "striking", icon: <TrendingUp size={14} />, group: "analytics" as const },
     { href: "/cannibalization", label: t("menuCannibalization"), key: "cannibalization", icon: <Anchor size={14} />, group: "analytics" as const },
     { href: "/decay", label: t("menuDecay"), key: "decay", icon: <BarChart2 size={14} />, group: "analytics" as const },
-    { href: "/chains", label: t("chainsNavTitle"), key: "chains", icon: <ArrowLeftRight size={14} />, group: "analytics" as const },
     // Fourth portfolio-wide report, next to the three above: the per-site history stays in
     // each site's Audit tab, this is the workspace view (every run, plus never-audited sites).
     { href: "/audits", label: t("menuAudits"), key: "audits", icon: <ClipboardCheck size={14} />, group: "analytics" as const },
@@ -448,6 +447,9 @@ function useNavItems(): NavItem[] {
     // Restore a drop from Wayback and inject money-site links into its real content — the
     // thing a bought drop becomes before it serves. Between buying (/drops) and serving (/indexer).
     { href: "/pbn", label: t("pbnNavTitle"), key: "pbn", icon: <Recycle size={14} />, group: "network" as const },
+    // Chains: the network's slots and which of their domains carries the traffic right now — hour by
+    // hour from Rybbit, with the switches the detector found. Where a served domain is watched.
+    { href: "/chains", label: t("chainsNavTitle"), key: "chains", icon: <ArrowLeftRight size={14} />, group: "network" as const },
     // Then serve them: the doorways and the bot log.
     { href: "/indexer", label: t("indexerNavTitle"), key: "indexer", icon: <Globe size={14} />, group: "network" as const },
     // Bought links: money leaves for somebody else's placements, and the striking table's buy
