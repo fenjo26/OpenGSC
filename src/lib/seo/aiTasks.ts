@@ -27,6 +27,11 @@ export interface AiTaskDef {
    * mechanical passes whose output is parsed rather than read.
    */
   tier: "quality" | "balanced" | "cheap";
+  /**
+   * i18n key naming what uses the task, for a task that is not tied to tool pages — so the
+   * "used by" column can say "the chat, on every page" instead of an empty dash.
+   */
+  usedByKey?: string;
 }
 
 export const AI_TASKS: AiTaskDef[] = [
@@ -50,6 +55,11 @@ export const AI_TASKS: AiTaskDef[] = [
   // reasoning as dropsHistory — a mechanical pass whose output is parsed, not read, so it runs
   // fine on a cheap model even when the article itself was written by an expensive one.
   { id: "respin", labelKey: "seoTaskRespin", descKey: "seoTaskRespinDesc", tier: "cheap" },
+  // The built-in chat assistant (src/lib/assistant): one model turn after another, each deciding
+  // which tools to call. That is a decision, not prose — a cheap, fast model that supports tool
+  // calling is the right default, and there is no reason to spend the article writer on it. The
+  // model must accept tool calling: the chat reports it plainly if the one chosen here does not.
+  { id: "assistant", labelKey: "seoTaskAssistant", descKey: "seoTaskAssistantDesc", tier: "cheap", usedByKey: "seoTaskAssistantUsedBy" },
 ];
 
 export const AI_TASK_BY_ID: Record<string, AiTaskDef> =

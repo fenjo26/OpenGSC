@@ -24,6 +24,7 @@ import PushSettingsCard from "@/components/PushSettingsCard";                   
 import ReportBrandingCard from "@/components/reports/ReportBrandingCard";           // N8
 import WidgetSettingsCard from "@/components/leads/WidgetSettingsCard";             // N9
 import ExtensionTokenCard from "@/components/ExtensionTokenCard";                   // N11
+import AssistantSettings from "@/components/assistant/AssistantSettings";
 
 // One tab per integration or concern — each setting lives in exactly one place. Grouped in the
 // sidebar as: data sources · providers · notifications & integrations · instance.
@@ -1630,6 +1631,10 @@ function AiModelsSection() {
       <SectionCard>
         <SectionTitle icon={<Sparkles size={17} color="#8B5CF6" />} title={t("aiGenTitle")} sub={t("aiGenSub")} />
         <AiGenerationSettings />
+      </SectionCard>
+      <SectionCard>
+        <SectionTitle icon={<Sparkles size={17} color="#8B5CF6" />} title={t("asstSetTitle")} sub={t("asstSetDesc")} />
+        <AssistantSettings />
       </SectionCard>
     </div>
   );

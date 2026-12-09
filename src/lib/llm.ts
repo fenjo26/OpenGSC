@@ -174,12 +174,12 @@ function zaiThinking(provider: string, enableThinking: boolean): { thinking?: { 
  */
 const ZAI_DEFAULT_ROOT = 'https://api.z.ai/api/paas/v4';
 
-function zaiRoot(baseUrl?: string): string {
+export function zaiRoot(baseUrl?: string): string {
   const b = (baseUrl || '').trim().replace(/\/+$/, '');
   return b || ZAI_DEFAULT_ROOT;
 }
 
-function zaiAnthropicShape(baseUrl?: string): boolean {
+export function zaiAnthropicShape(baseUrl?: string): boolean {
   return /\/api\/anthropic$/.test(zaiRoot(baseUrl));
 }
 
@@ -189,7 +189,7 @@ function zaiAnthropicShape(baseUrl?: string): boolean {
  * Claude-CLI convention is the bare host; an SDK-style root already ending in /v1 must not
  * become /v1/v1/messages.
  */
-function anthropicRoot(baseUrl?: string): { root: string; proxied: boolean } {
+export function anthropicRoot(baseUrl?: string): { root: string; proxied: boolean } {
   const b = (baseUrl || '').trim().replace(/\/+$/, '');
   if (!b) return { root: 'https://api.anthropic.com', proxied: false };
   return { root: b.replace(/\/v1$/, ''), proxied: true };
@@ -242,7 +242,7 @@ export function setLLMKeyConcurrency(n: number): void {
 export function getLLMKeyConcurrency(): number { return llmKeyConcurrency; }
 
 const keySlots = new Map<string, { active: number; waiters: (() => void)[] }>();
-function keyOf(provider: string, apiKey: string): string { return `${provider}|${apiKey}`; }
+export function keyOf(provider: string, apiKey: string): string { return `${provider}|${apiKey}`; }
 
 // ── 429 handling shared by every caller of one key ─────────────────────────────
 // A rate limit is a property of the KEY, not of the one request that happened to
@@ -306,7 +306,7 @@ async function waitCooldown(key: string): Promise<void> {
   }
 }
 
-async function acquireKeySlot(key: string): Promise<void> {
+export async function acquireKeySlot(key: string): Promise<void> {
   await waitCooldown(key);
   if (llmKeyConcurrency <= 0) return;
   let s = keySlots.get(key);
@@ -318,7 +318,7 @@ async function acquireKeySlot(key: string): Promise<void> {
   await new Promise<void>(resolve => s!.waiters.push(resolve));
 }
 
-function releaseKeySlot(key: string): void {
+export function releaseKeySlot(key: string): void {
   if (llmKeyConcurrency <= 0) return;
   const s = keySlots.get(key);
   if (!s) return;
@@ -420,7 +420,7 @@ export async function fetchLLMDetailed(
   return { text: null, error: lastError };
 }
 
-const retryableStatus = (s: number) => s === 429 || s === 408 || s >= 500;
+export const retryableStatus = (s: number) => s === 429 || s === 408 || s >= 500;
 
 // One tiny call with a short leash, run BEFORE an expensive generation chain starts. A
 // gray-market pool can accept connections and never answer — every step of the chain then
@@ -463,7 +463,7 @@ export async function pingProvider(
 // the penalty. And a gateway 5xx arrives only AFTER that gateway has already failed over between
 // its own upstream routes and spent its own retry, so repeating five seconds later lands on the
 // same broken upstream; waiting longer is what actually gives the route time to come back.
-function retryAfterFrom(res: Response, status: number): number | undefined {
+export function retryAfterFrom(res: Response, status: number): number | undefined {
   const h = res.headers.get("retry-after");
   if (h) {
     const secs = Number(h);
@@ -495,7 +495,7 @@ function attemptCapFor(detail: string | undefined): number | undefined {
 // Best-effort extraction of a short, human-readable reason from a failed provider response —
 // tries the common `{error:{message|type}}` JSON shape used by most providers, else falls back
 // to the raw body (truncated). Prefixed with provider+status so it's unambiguous in job.error.
-function extractErrorDetail(provider: string, status: number, bodyText: string): string {
+export function extractErrorDetail(provider: string, status: number, bodyText: string): string {
   let msg: string = bodyText;
   try {
     const j = JSON.parse(bodyText);

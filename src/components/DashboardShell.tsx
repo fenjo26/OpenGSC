@@ -13,6 +13,7 @@ import { aparserConfiguredLocally, isAparserConfigured, resetAparserConfiguredCa
 import UpdateBanner from "@/components/UpdateBanner";
 import SchemaBanner from "@/components/SchemaBanner";
 import { SUPPORT_PARTNERS, USDT_ADDRESS } from "@/lib/partners";
+import AssistantDock from "@/components/assistant/AssistantDock";
 
 // ─── Popup menu helpers ───────────────────────────────────────────────────────
 function MenuItem({ icon, label, onClick }: { icon: string; label: string; onClick?: () => void }) {
@@ -949,6 +950,8 @@ function Shell({ children }: { children: React.ReactNode }) {
         */}
         {children}
       </main>
+      {/* The chat assistant's button — on every page of the shell, for anyone who may use it. */}
+      <AssistantDock />
     </div>
   );
 }

@@ -3118,3 +3118,29 @@ model McpLink {
 
   @@index([userId])
 }
+
+// ─── Assistant ─────────────────────────────────────────────────────────────────
+// One row per conversation with the built-in assistant (src/lib/assistant). Personal to the
+// person who had it: userId is the signed-in member, not the workspace owner, so two members
+// never read each other's chats. The history, the calls waiting for a click and the tools the
+// model activated are JSON in the shapes agent.ts defines; a row is only ever read through
+// store.ts, which validates them on the way out.
+model AssistantChat {
+  id        String   @id @default(cuid())
+  userId    String
+  title     String   @default("")
+  /// JSON: AssistantTurn[] — the model-facing history
+  messages  String   @default("[]")
+  /// JSON: PendingCall[] — calls waiting for the user's Run; executed from here, never from the browser
+  pending   String   @default("[]")
+  /// JSON: string[] — registry tools the model activated with load_tools
+  tools     String   @default("[]")
+  /// JSON: { lang, page } — the language and open page of the last user message
+  context   String   @default("{}")
+  /// Model turns spent on the current user message
+  steps     Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId, updatedAt])
+}

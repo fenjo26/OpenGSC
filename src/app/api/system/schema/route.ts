@@ -45,6 +45,7 @@ const EXPECTED_TABLES: { table: string; feature: string }[] = [
   { table: "ContentOperationEvent", feature: "Content Operations" },
   { table: "SourceAuditRun", feature: "Source Audit" },
   { table: "QueryPageDaily", feature: "Cannibalization: daily winner changes" },
+  { table: "AssistantChat", feature: "AI assistant (chats are not saved)" },
 ];
 
 export async function GET() {

@@ -10,6 +10,7 @@ import { useState } from "react";
 import { ChevronDown, ChevronUp, Download, Loader2 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import RankFoundAt from "@/components/RankFoundAt";
+import AssistantAskButton from "@/components/assistant/AssistantAskButton";
 import type { DigestData } from "@/lib/digest";
 
 // The engine tab now reuses the full engine portfolio (per-site summary with period-over-period
@@ -105,7 +106,13 @@ export default function DigestView({ data, engines, fetchEngine }: {
             {data.showDelta && !data.period.allTime && <span style={{ opacity: 0.7 }}> · vs {data.period.prevFrom} — {data.period.prevTo}</span>}
           </div>
         </div>
-        <div style={{ fontSize: "11px", color: "var(--color-text-secondary)", fontStyle: "italic" }}>{t("digestRenderedNote")}</div>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+          <AssistantAskButton
+            promptKey="asstPromptDigest" labelKey="asstChipDigest"
+            style={{ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 9px", borderRadius: 7, border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-accent-blue)", fontSize: 11, fontWeight: 600, cursor: "pointer" }}
+          />
+          <div style={{ fontSize: "11px", color: "var(--color-text-secondary)", fontStyle: "italic" }}>{t("digestRenderedNote")}</div>
+        </div>
       </div>
 
       {/* Engine tabs */}

@@ -814,7 +814,7 @@ function PerTaskProviders() {
                   {t(task.descKey as never)}
                 </div>
                 <div style={{ fontSize: "10.5px", color: "var(--color-text-tertiary)", marginTop: "3px" }}>
-                  {t("seoTaskUsedBy")}: {pathsForTask(task.id).map(p => p.replace("/seo-tools/", "")).join(", ") || "—"}
+                  {t("seoTaskUsedBy")}: {task.usedByKey ? t(task.usedByKey as never) : pathsForTask(task.id).map(p => p.replace("/seo-tools/", "")).join(", ") || "—"}
                 </div>
               </div>
 
