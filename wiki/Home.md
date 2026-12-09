@@ -35,6 +35,7 @@ This wiki is the user manual. It explains how to install OpenGSC, what each scre
 | [Site Audit, Health and Uptime](Site-Audit-Health-Uptime) | The built-in crawler, SSL / Safe Browsing / CWV, uptime monitor |
 | [Backlinks](Backlinks) | Your link inventory, backlink profiles, toxicity and disavow |
 | [SEO Metrics Providers](SEO-Metrics-Providers) | Ahrefs, Semrush, Majestic, DataForSEO, Keys.so, CSV import, costs |
+| [AI Assistant](AI-Assistant) | The chat on every page: asks your data in plain words, every change and paid call waits for your click |
 | [SEO Tools (AI Content Suite)](SEO-Tools) | Clustering, outlines, articles, rewriter, GEO audit, Googlebot View and more |
 | [AI Providers and Models](AI-Providers-and-Models) | Which AI keys are supported and how per-task models work |
 | [SERP Providers and A-Parser](SERP-Providers-and-A-Parser) | Serper, DataForSEO, ScrapingRobot, XMLRiver, Firecrawl, A-Parser |

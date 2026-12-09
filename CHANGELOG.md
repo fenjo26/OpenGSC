@@ -3,6 +3,19 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [Unreleased]
+
+**Database:** new table `AssistantChat` — run `npx prisma db push` (`update.sh` and the in-app update do it). Until then the chat window asks for the update instead of answering, and Settings → System lists the table as missing.
+
+### Added — AI Assistant: a chat on every page
+
+- **A button in the corner of every page** opens a chat that reads your data through the same 115 tools as the MCP server, with the signed-in person's role, and answers in the interface language. It runs on the AI keys already configured; the model is the new per-task row **AI assistant (chat)** in Settings → AI and must support tool calling. All twelve providers work (OpenAI-compatible, Anthropic, Gemini and kie's Responses API).
+- **Every change and every paid call waits for a click.** Reads and the free one-button jobs run at once; writes, deletions and paid tools are held server-side and shown as cards with what will happen, the price kind and the exact arguments. The model's own `confirm` is discarded and set only when the person presses **Run**; text from third-party pages is treated as data.
+- **The greeting costs nothing** (portfolio clicks, the fastest-falling and fastest-growing site, no model call); suggestions follow the open page, and **Explain the latest digest** on the Digest page opens the chat with that question.
+- **Cheap turns:** tool descriptions are compacted and each turn carries a core set plus the open page's tools (≈ 3,000–7,500 tokens instead of ≈ 30,000); the rest are found and loaded on demand. Anthropic caches the tool list. Calls appear in the Provider log under the feature `assistant`.
+- **The button gets out of the way:** drag it to either edge at any height, tuck it behind the edge leaving a 12 px tab, remembered per browser; hidden by default on phones. The owner can switch the assistant off for everyone (Settings → AI). Visible to roles with *spend*.
+- **Chats are personal and saved**, with history, new chat and delete.
+
 ## [1.16.0] — 2026-12-07
 
 **Database:** new tables `ChainGroup`, `ChainMember` and `ChainSwitch` — run `npx prisma db push` (`update.sh` and the in-app update do it). Until then the Chains page says so and the switch detector stays idle; everything else works without it.

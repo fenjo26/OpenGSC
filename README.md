@@ -106,6 +106,7 @@ experimental porting guide with no promise of feature parity — see [`docs/TEST
   - [Keyword Weights, Backlinks & Competitors](#keyword-weights-backlinks--competitors)
   - [Demand — Keyword Research & Domain Overview](#demand--keyword-research--domain-overview)
   - [Site Health Checks](#site-health-checks)
+  - [AI Assistant — Ask Your Data on Every Page](#ai-assistant--ask-your-data-on-every-page)
   - [Indexing Status Tools](#indexing-status-tools)
   - [Drops Catalogue — Expired Domain Funnel](#drops-catalogue--expired-domain-funnel-drops)
   - [SERP Monitor — Whole-SERP Watching (`/serp-monitor`)](#serp-monitor--whole-serp-watching-serp-monitor)
@@ -267,6 +268,14 @@ Bring your own delivery — a Telegram bot (one-time @BotFather setup), a Slack 
 ### Shared Dashboards — Read-Only Guest Links
 
 Share a site's dashboard with a client without giving them an account: **site → Settings → Public Link** generates a tokenized read-only URL (`/share/…`). Guests see that one site's analytics and nothing else; the link can be regenerated or revoked at any time. Pairs well with Privacy Blur for screenshots.
+
+### AI Assistant — Ask Your Data on Every Page
+
+A round button in the corner of every page opens a chat that reads your data through the same 115 tools as the MCP server, with your role's permissions, and answers in your language. It runs on the AI keys you already configured: no extra connection. Reads run at once; anything that changes data or spends credits waits on a card with **Run**, and the model can never approve its own paid call. The greeting (portfolio clicks, the fastest-falling and fastest-growing site) costs no tokens, the suggestions follow the page you have open, and each turn carries only the tools of that page, so answers stay cheap. Drag the button to either edge or tuck it behind the screen edge; the owner can switch it off for everyone. Guide: [wiki → AI Assistant](https://github.com/fenjo26/OpenGSC/wiki/AI-Assistant).
+
+<p align="center">
+  <img src="screenshot/assistant-answer.png" alt="AI assistant answering from the site's data" width="80%" />
+</p>
 
 ### MCP Server — Connect AI Agents
 

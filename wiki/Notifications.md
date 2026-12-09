@@ -56,6 +56,7 @@ Alerts and digests are sent in the language set in **Settings → Preferences**.
 - **Delivered to channels**: a shorter text summary of the same report (long messages are split for Telegram's limit). The rich view stays on screen.
 - **Google / Bing / Yandex** tabs split the report per engine.
 - **AI conclusion** on top (your AI key). On by default when any AI key is configured.
+- **Explain the latest digest** opens the [AI Assistant](AI-Assistant) with that question already sent: what changed, where, and what to do about it.
 - **Preview**, **send now**, or **schedule** daily or weekly delivery to any channel with the `digest` event, e-mail included. Telegram isn't required.
 
 ## Webhook format

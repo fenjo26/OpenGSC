@@ -2,6 +2,8 @@
 
 OpenGSC has a built-in **Model Context Protocol** server at `/api/mcp` with **95 tools**. Claude Code, Claude Desktop, Cursor, Codex CLI or any MCP client can work with your SEO data directly. Ask *"Which keywords on mysite.com are in striking distance, and what should I fix first?"* and the agent reads the answer from your own instance.
 
+> **Inside OpenGSC itself** the same tools are available without a token or an outside client: the [AI Assistant](AI-Assistant) on every page.
+
 ## 1. Create a token
 
 **Settings → Integrations → Generate token.** The token (`ogsc_…`) grants access to your workspace data, so treat it like a password. Rotate or revoke it on the same page; rotating invalidates the old one immediately.

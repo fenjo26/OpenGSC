@@ -28,6 +28,7 @@
 - [SERP Providers and A-Parser](SERP-Providers-and-A-Parser)
 
 **Tools**
+- [AI Assistant](AI-Assistant)
 - [SEO Tools](SEO-Tools)
 - [SERP Monitor](SERP-Monitor)
 - [Drops](Drops)

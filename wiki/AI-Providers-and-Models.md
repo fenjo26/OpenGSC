@@ -37,6 +37,7 @@ Every AI job is a named **task**. Each task can use its own provider and model, 
 | **Utility passes** | Short mechanical passes whose output is parsed (e.g. GEO Audit's structured second pass) | cheap |
 | **Domain history AI** | The Drops AI history verdict | cheap |
 | **Publish respin** | Adapts a post for one platform before publishing | cheap |
+| **AI assistant (chat)** | The [chat on every page](AI-Assistant): picks which tools to call, turn by turn. The model must support tool calling | cheap |
 
 Defaults aren't hard-coded model ids. They're intentions ("best available / everyday / cheap") resolved against your account's current model list, so they don't go stale when a provider ships a new generation.
 

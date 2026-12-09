@@ -63,6 +63,7 @@ How to read the tables:
 |---|---|---|
 | Rank Tracker | A SERP provider: Serper, DataForSEO, ScrapingRobot, or your A-Parser | Serper ≈ $0.0003 per check; A-Parser: proxies only |
 | AI SEO Tools (outlines, articles, rewriter, landing, analysis, policy) | An AI provider key | Your provider's token price, no markup |
+| [AI Assistant](AI-Assistant) chat on every page | The same AI key, with a model that supports tool calling | A few cheap-model turns per answer; paid actions ask first |
 | Keyword clustering, outline / gap research | SERP key (+ AI key for outlines; Firecrawl optional for anti-bot pages) | per SERP query |
 | AI Visibility: live AI-answer checks | OpenAI / Anthropic / Gemini / Perplexity / xAI keys (web search on) | about 4 billed calls per question per check |
 | AI Overviews as an engine | DataForSEO (SERP Advanced) or A-Parser | per SERP |
