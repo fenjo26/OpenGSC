@@ -3,7 +3,7 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
-## [Unreleased]
+## [1.17.0] — 2026-12-09
 
 **Database:** new table `AssistantChat` — run `npx prisma db push` (`update.sh` and the in-app update do it). Until then the chat window asks for the update instead of answering, and Settings → System lists the table as missing.
 
@@ -15,6 +15,7 @@ All notable changes to OpenGSC. Dates are release dates; the version shown in
 - **Cheap turns:** tool descriptions are compacted and each turn carries a core set plus the open page's tools (≈ 3,000–7,500 tokens instead of ≈ 30,000); the rest are found and loaded on demand. Anthropic caches the tool list. Calls appear in the Provider log under the feature `assistant`.
 - **The button gets out of the way:** drag it to either edge at any height, tuck it behind the edge leaving a 12 px tab, remembered per browser; hidden by default on phones. The owner can switch the assistant off for everyone (Settings → AI). Visible to roles with *spend*.
 - **Chats are personal and saved**, with history, new chat and delete.
+- **Docs:** an [AI Assistant](https://github.com/fenjo26/OpenGSC/wiki/AI-Assistant) page in the wiki, with screenshots.
 
 ## [1.16.0] — 2026-12-07
 
