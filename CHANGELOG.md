@@ -3,6 +3,16 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [1.18.0] — 2026-12-10
+
+### Added — jsonseo: live Google, Yandex and Bing SERPs
+
+- **A new SERP provider, [jsonseo](https://jsonseo.ru/docs)** (Settings → SEO Tools): live results for Google, Yandex and Bing at 0.01 ₽ per results page, billed only for the pages actually fetched; up to 20 pages in one request. It is the first provider in OpenGSC that returns a **Yandex** SERP.
+- **Works everywhere a SERP provider does:** SEO Tools, SERP Monitor, the site: index check and the plagiarism check (priced in the estimate), and Rank Tracker as the primary or the fallback provider, to depth 100.
+- **Comparable with your history:** requests are always desktop (the API's own default is mobile), Yandex searches the country region rather than Moscow, and Google's per-click `srsltid` token is removed from URLs so the same page keeps one address between snapshots.
+- **A short answer is never a miss:** a page that stops early, a next page the provider could not follow, or a page with only a couple of rows is marked incomplete, so Rank Tracker does not overwrite a known position with "not found".
+- City-level (local) queries are not supported on this provider yet and are refused with a clear error instead of being answered at country level.
+
 ## [1.17.0] — 2026-12-09
 
 **Database:** new table `AssistantChat` — run `npx prisma db push` (`update.sh` and the in-app update do it). Until then the chat window asks for the update instead of answering, and Settings → System lists the table as missing.
