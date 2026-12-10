@@ -45,6 +45,7 @@ export const SEO_PROVIDERS: KeyCardProvider[] = [
   { id: "dataforseo", storageKey: "seoKey_dataforseo", name: "DataForSEO", roleKey: "seoRoleDfs", placeholder: "login:password или Base64-токен", hintKey: "seoSetHintDfs", instrKey: "seoSetInstrDfs", docsUrl: "https://app.dataforseo.com/api-access", color: "#2997ff", logo: "D" },
   { id: "scrapingrobot", storageKey: "seoKey_scrapingrobot", name: "ScrapingRobot", roleKey: "seoRoleSr", placeholder: "ScrapingRobot API token", hintKey: "seoSetHintSr", instrKey: "seoSetInstrSr", docsUrl: "https://scrapingrobot.com", color: "#8B5CF6", logo: "R" },
   { id: "goanyapi", storageKey: "seoKey_goanyapi", name: "GoAnyAPI", roleKey: "seoRoleGoAny", placeholder: "GoAnyAPI key", hintKey: "seoSetHintGoAny", instrKey: "seoSetInstrGoAny", docsUrl: "https://goanyapi.com/docs", color: "#F59E0B", logo: "G" },
+  { id: "jsonseo", storageKey: "seoKey_jsonseo", name: "jsonseo", roleKey: "seoRoleJsonseo", placeholder: "jsonseo API key", hintKey: "seoSetHintJsonseo", instrKey: "seoSetInstrJsonseo", docsUrl: "https://jsonseo.ru/docs", color: "#0EA5E9", logo: "J" },
   { id: "firecrawl", storageKey: "seoKey_firecrawl", name: "Firecrawl", roleKey: "seoRoleFc", placeholder: "fc-...", hintKey: "seoSetHintFc", instrKey: "seoSetInstrFc", docsUrl: "https://www.firecrawl.dev/app/api-keys", color: "#ff9f0a", logo: "F" },
 ];
 
@@ -87,7 +88,7 @@ export function SeoKeyCard({ provider, hideDocsLink = false }: { provider: KeyCa
 
   const save = () => {
     localStorage.setItem(provider.storageKey, key.trim());
-    if (key.trim() && (provider.id === "serper" || provider.id === "dataforseo" || provider.id === "scrapingrobot" || provider.id === "goanyapi")) {
+    if (key.trim() && (provider.id === "serper" || provider.id === "dataforseo" || provider.id === "scrapingrobot" || provider.id === "goanyapi" || provider.id === "jsonseo")) {
       if (!localStorage.getItem("seoSerpProvider")) localStorage.setItem("seoSerpProvider", provider.id);
     }
     setSaved(true); setTimeout(() => setSaved(false), 2000);
@@ -881,7 +882,7 @@ function TaskModelField({ value, models, onChange }: { value: string; models: Mo
   );
 }
 
-const SERP_PROVIDER_LIST: [string, string][] = [["searxng", "SearXNG"], ["serper", "Serper.dev"], ["dataforseo", "DataForSEO"], ["scrapingrobot", "ScrapingRobot"], ["goanyapi", "GoAnyAPI"]];
+const SERP_PROVIDER_LIST: [string, string][] = [["searxng", "SearXNG"], ["serper", "Serper.dev"], ["dataforseo", "DataForSEO"], ["scrapingrobot", "ScrapingRobot"], ["goanyapi", "GoAnyAPI"], ["jsonseo", "jsonseo"]];
 
 /**
  * Providers Rank Tracker will not accept, mirroring `RANK_UNSUPPORTED` in lib/rank.ts.

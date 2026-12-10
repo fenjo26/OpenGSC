@@ -1,11 +1,12 @@
 // SERP provider abstraction for the SEO Tools module.
-// Supports Serper.dev, DataForSEO, ScrapingRobot, GoAnyAPI, A-Parser and self-hosted SearXNG.
+// Supports Serper.dev, DataForSEO, ScrapingRobot, GoAnyAPI, jsonseo, A-Parser and self-hosted SearXNG.
 // Keys are passed in from the client (stored in the browser, never on the server), except
 // SearXNG: that provider is keyless and addressed by the server-side SEARXNG_BASE_URL.
 
 import { loggedFetch, type CallHandle } from "@/lib/providerLog/log";
 import { HEALTHY_SERP_RESULTS } from "@/lib/rankFallback";
 import { goanySerp } from "./goanyapi";
+import { JSONSEO_PROVIDER_ID, jsonseoSearch } from "./jsonseo";
 import { defaultLanguageFor } from "./regions";
 import { searxngSearch } from "./searxng";
 import { SEARXNG_PROVIDER_ID, serpProviderNeedsKey } from "./serpReadiness";
@@ -70,6 +71,8 @@ const PROVIDER_ENGINES: Record<string, SerpEngine[]> = {
   dataforseo: ["google", "bing"],
   scrapingrobot: ["google"],
   goanyapi: ["google"],
+  // The only provider here with a Yandex SERP (its own lr/zone mapping lives in jsonseo.ts).
+  jsonseo: ["google", "yandex", "bing"],
   // Aggregated web results. "google" means the configured Google-backed CSE + Bing set, not
   // google.com directly (that engine is blocked from this host); see searxng.ts.
   searxng: ["google", "bing"],
@@ -871,6 +874,7 @@ export async function runSerp(
     if (provider === "dataforseo") return await dataForSeoSearch(apiKey, keyword, opts);
     if (provider === "scrapingrobot") return await scrapingRobotSearch(apiKey, keyword, opts);
     if (provider === "goanyapi") return await goAnySearch(apiKey, keyword, opts);
+    if (provider === JSONSEO_PROVIDER_ID) return await jsonseoSearch(apiKey, keyword, opts);
     if (provider === "serper" || !provider) return await serperSearch(apiKey, keyword, opts);
     // An id with no branch used to fall through to Serper, which meant posting another
     // provider's credential to Serper's endpoint and reporting whatever came back as that

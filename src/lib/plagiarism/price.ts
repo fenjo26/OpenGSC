@@ -13,6 +13,7 @@
  *   serper        $1.00 / 1 000 queries — the $50 starter pack; $0.30 only on the $3,750 pack.
  *   dataforseo    Live Advanced Google organic ≈ $0.002 per task at depth 10.
  *   scrapingrobot ≈ $0.0009 — $45 / 50 000 credits as-you-go.
+ *   jsonseo       0.01 ₽ per results page, billed in roubles; ≈ $0.00012 at ~85 ₽/$.
  *   aparser       the user's own machine and proxies; nothing is billed per request.
  */
 export const SERP_QUERY_COST_USD: Readonly<Record<string, number | null>> = {
@@ -21,6 +22,7 @@ export const SERP_QUERY_COST_USD: Readonly<Record<string, number | null>> = {
   serper: 0.001,
   dataforseo: 0.002,
   scrapingrobot: 0.0009,
+  jsonseo: 0.00012,
   aparser: null,
 };
 

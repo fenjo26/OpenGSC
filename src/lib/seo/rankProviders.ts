@@ -7,6 +7,7 @@ export const RANK_PROVIDER_LIST: readonly (readonly [string, string])[] = [
   ["serper", "Serper.dev"],
   ["dataforseo", "DataForSEO"],
   ["scrapingrobot", "ScrapingRobot"],
+  ["jsonseo", "jsonseo"],
   ["aparser", "A-Parser"],
 ];
 

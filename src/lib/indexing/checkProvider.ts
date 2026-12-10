@@ -5,7 +5,7 @@
 //             query for the same question, which is why it is its own provider here and not a
 //             runSerp engine (runSerp providers answer search queries; XR answers the verdict).
 //   any other the user's SERP provider via getUserSerpCreds (serper, dataforseo, scrapingrobot,
-//             aparser) — the site: estimation path from serpIndex.ts, unchanged semantics.
+//             jsonseo, aparser) — the site: estimation path from serpIndex.ts, unchanged semantics.
 //
 // Both engines answer in the same verdict vocabulary as SitemapUrl.serpIndex*, and the one rule
 // holds for both (CONTRACT §0.5, the SERP Monitor contract): a provider failure — captcha, auth,

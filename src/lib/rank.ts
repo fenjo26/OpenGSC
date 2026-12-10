@@ -27,11 +27,11 @@ import { rawQuery } from "@/lib/db/raw";
 
 export const RANK_STALE_MS = 20 * 60 * 60 * 1000; // ~daily, resilient to restarts
 
-const MAX_DEPTH: Record<string, number> = { serper: 50, dataforseo: 100, scrapingrobot: 50, aparser: 100 };
+const MAX_DEPTH: Record<string, number> = { serper: 50, dataforseo: 100, scrapingrobot: 50, aparser: 100, jsonseo: 100 };
 const SMART_BUFFER = 20;
 
 /** Providers that can carry the tracker, in the order the no-choice fallback tries them. */
-export const RANK_PROVIDERS = ["serper", "dataforseo", "scrapingrobot", "aparser"] as const;
+export const RANK_PROVIDERS = ["serper", "dataforseo", "scrapingrobot", "jsonseo", "aparser"] as const;
 
 /** Parallel checks per batch for A-Parser (the transport's own semaphore still applies). */
 const APARSER_RANK_WORKERS = 3;
@@ -51,7 +51,7 @@ const APARSER_RANK_WORKERS = 3;
 const RANK_UNSUPPORTED: Record<string, string> = {
   goanyapi:
     "GoAnyAPI serves cached SERPs with no depth or language control, so it cannot measure today's position. " +
-    "Pick Serper, DataForSEO, ScrapingRobot or A-Parser for Rank Tracker in Settings → SEO Tools (the Rank Tracker provider is set separately from the one used elsewhere).",
+    "Pick Serper, DataForSEO, ScrapingRobot, jsonseo or A-Parser for Rank Tracker in Settings → SEO Tools (the Rank Tracker provider is set separately from the one used elsewhere).",
 };
 
 export interface SerpCreds {

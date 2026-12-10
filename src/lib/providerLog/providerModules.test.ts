@@ -34,6 +34,7 @@ const PROVIDER_MODULES: { file: string; providers: string }[] = [
   { file: "src/lib/llm.ts", providers: "anthropic, openai, gemini, openrouter, zai, deepseek, qwen, kimi, cheaperinference, kie, custom" },
   { file: "src/lib/seo/serp.ts", providers: "serper, dataforseo, scrapingrobot" },
   { file: "src/lib/seo/goanyapi.ts", providers: "goanyapi" },
+  { file: "src/lib/seo/jsonseo.ts", providers: "jsonseo" },
   { file: "src/lib/seo/geo.ts", providers: "gemini, openai, kie" },
   { file: "src/lib/seo/contentAnalysis.ts", providers: "dataforseo" },
   { file: "src/lib/seo/googlebot.ts", providers: "firecrawl" },
