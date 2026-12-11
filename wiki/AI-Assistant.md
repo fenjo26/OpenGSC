@@ -100,7 +100,7 @@ Chats are **personal**: each member sees only their own. History is under the cl
 
 ## What it costs
 
-Each answer is a few model turns. A turn sends the conversation plus the descriptions of the tools in play. OpenGSC has 115 tools, and sending all of them in full on every turn would be about 30,000 tokens. Instead:
+Each answer is a few model turns. A turn sends the conversation plus the descriptions of the tools in play. OpenGSC has 116 tools, and sending all of them in full on every turn would be about 30,000 tokens. Instead:
 
 - tool descriptions are shortened to what's needed to call them;
 - a turn carries a core set (about 15 portfolio-wide reads) plus the tools of the page you have open. Depending on the page that's about 3,000–7,500 tokens of tools per turn;
@@ -111,7 +111,7 @@ Every model call is in **Settings → Provider log** under the feature **assista
 
 ## The assistant and the MCP server
 
-Both use the same 115 tools, with the same permission check. The difference is who's at the wheel:
+Both use the same 116 tools, with the same permission check. The difference is who's at the wheel:
 
 | | AI Assistant | [MCP Server](MCP-Server) |
 |---|---|---|

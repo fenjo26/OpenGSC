@@ -3,6 +3,23 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [Unreleased]
+
+**Database:** new tables `AiDailyMetric`, `CreatorProfile`, `CreatorAiDaily` — run `npx prisma db push` (`update.sh` and the in-app update do it). No new settings and no new Google permissions.
+
+### Added — AI traffic from Search Console (AI Overviews and AI Mode)
+
+- **The sync now reads Search Console's generative-AI performance** (`scope=generativeAi`): clicks and impressions from AI Overviews and AI Mode for web, web multimodal and Discover — daily totals, the same type's overall totals (the share's denominator), and date × page / country / device. The first run backfills from 18 May 2026, where Google's history starts; later runs refresh the recent 30 days. Multimodal and Discover are skipped for properties that have none.
+- **AI traffic page** (Analytics → AI traffic) and an **AI tab** on every site: AI clicks, impressions, CTR, share of all clicks and impressions, change against the previous window, a daily chart, top pages, countries and devices, each with a CSV. Days before 18 May 2026 are drawn as a gap with a note, never as zero, and a comparison window that falls before it shows no change. Google gives no position and no queries for this traffic, so there is no keyword breakdown.
+- **Dashboard:** every card shows its AI clicks, their share of the site's clicks and the change (click it to open the site's AI tab); Sort gains **By AI clicks** and **By AI impressions**.
+- **Creator profiles** (`sc-creator-profile:` — YouTube, Instagram, TikTok, X) are no longer imported as sites — they had no host to crawl, sitemaps or indexing, and rows an earlier version created are archived on the next sync. Their AI totals are listed on the AI traffic page.
+- **MCP:** new local tool `get_ai_traffic`; the assistant offers it on the AI pages.
+
+### Added — Striking and MagicLinks
+
+- **Striking: filter by last purchase** — bought in the last 7 or 30 days, nothing bought since a date, or never bought (per query + URL pair, the same unit as the ✦ badge). The filter, the sort and the portfolio's site selection are now remembered, like the position range already was.
+- **MagicLinks: orders by date and one CSV of published links.** The order list filters by a date range, and **Export published links** collects the placements of every order in it into one file (provider, order, target URL, anchor, published URL and date).
+
 ## [1.18.0] — 2026-12-10
 
 ### Added — jsonseo: live Google, Yandex and Bing SERPs

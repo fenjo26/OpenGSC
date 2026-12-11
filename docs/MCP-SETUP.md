@@ -131,6 +131,7 @@ paid tools. A suspended member's token stops working on the next call.
 | `compare_periods` | The last N days vs the N days before, both ending two days back: site totals with deltas, plus winners, losers, new & lost queries/pages. Queries come from the per-day history; when it does not cover both periods yet the answer is `available: false` with the reason |
 | `get_striking_distance` | Query + page pairs at positions 4–20 with impressions, for one site or `all`, sorted by estimated extra clicks at #3 — fastest wins |
 | `get_cannibalization` | Exact-query conflicts by default (one site or `all`); `mode=related` adds deterministic related-intent clusters, page roles, winner changes from the last 28 days of per-day data, and review-only actions |
+| `get_ai_traffic` | Clicks and impressions Search Console attributes to AI Overviews and AI Mode (`scope=generativeAi`, synced locally): totals, share of all traffic of the same search type, change vs the previous window, daily series, top pages, countries, devices; per-site table and creator profiles for `site=all`. Data from 2026-05-18; no position, no queries |
 | `get_content_decay` | Every page trending down over two equal complete windows (56 or 14 days); Lost = traffic gone to zero, Critical past −25%, Warning past −5% |
 | `get_ctr_benchmark` | Top-10 queries whose real CTR trails the benchmark for their position — a snippet problem, not a content one |
 | `get_content_groups` | Your Content Groups and Topic Clusters with aggregate performance |

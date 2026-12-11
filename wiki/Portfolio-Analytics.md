@@ -9,7 +9,19 @@ Four analyses that the stock Search Console UI doesn't give you. Each one exists
 Query + page pairs ranking at **positions 4–20** with real impressions: the fastest wins to the top of page one. Rows are ordered by the estimated extra clicks the page would get at position #3.
 
 - With a metrics provider (or an imported CSV) you can press **Load weights** to add **Volume**, **KD** and a **Potential** column: roughly what the keyword could bring near the top of page one minus what it brings now. Impressions are demand filtered through your current visibility; volume is the market itself. KD is an opt-in checkbox because it roughly doubles the cost on Ahrefs. See [SEO Metrics Providers](SEO-Metrics-Providers).
-- A **Buy** button on each row opens [Magic links](Publishing-and-Magic-Links#magic-links) with the query and URL pre-filled. Already-bought pairs are marked.
+- A **Buy** button on each row opens [Magic links](Publishing-and-Magic-Links#magic-links) with the query and URL pre-filled. Already-bought pairs are marked, and **Last purchase** filters the rows: bought in the last 7 or 30 days, nothing bought since a date, or never bought.
+
+## AI traffic
+
+Analytics → **AI traffic** (and the **AI** tab on every site) shows the clicks and impressions Search Console attributes to Google's AI Overviews and AI Mode. The regular sync collects them; there is nothing to configure and no new Google permission.
+
+- Totals, CTR, and the AI **share** of all clicks and impressions of the same search type (web, web multimodal or Discover) over the same window, with the change against the previous window.
+- A daily chart, top pages, countries and devices, each with a CSV. On the portfolio page there is also a per-site table and a list of the accounts' creator profiles (YouTube, Instagram, TikTok, X).
+- Dashboard cards show each site's AI clicks with their share and change, and **Sort → By AI clicks / By AI impressions** ranks the sites.
+
+Google keeps this data from **18 May 2026**. Earlier days are shown as a gap, not as zero. The API gives no position and no queries for AI traffic, so there is no per-keyword view.
+
+![AI traffic across the portfolio: totals, share of all traffic, daily chart from 18 May 2026](https://raw.githubusercontent.com/fenjo26/OpenGSC/main/screenshot/ai-traffic-portfolio.png)
 
 ## Cannibalization
 

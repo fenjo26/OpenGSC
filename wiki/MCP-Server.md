@@ -83,7 +83,7 @@ Paid tools include `start_rewrite_job`, `start_generation_job`, `research_keywor
 
 | Area | Example tools |
 |---|---|
-| Search performance | `list_sites`, `get_search_performance`, `compare_periods`, `get_striking_distance`, `get_cannibalization`, `get_content_decay`, `get_ctr_benchmark`, `get_content_groups`, `get_engine_performance` |
+| Search performance | `list_sites`, `get_search_performance`, `compare_periods`, `get_striking_distance`, `get_cannibalization`, `get_content_decay`, `get_ctr_benchmark`, `get_content_groups`, `get_engine_performance`, `get_ai_traffic` |
 | Rankings and AI visibility | `get_rank_tracker`, `get_rank_history`, `get_aeo_visibility`, `get_ai_share_of_voice`, `get_brand_mentions`, `get_geo_audits`, `get_yandex_ai_answers` |
 | Links and outreach | `get_backlinks`, `get_backlink_profile`, `get_backlink_toxicity`, `get_disavow_file`, `get_link_mentions`, `list_outreach_prospects`, `save_outreach_prospect`, `update_outreach_prospect`, `create_outreach_campaign` |
 | Market data | `get_keyword_demand`, `get_keyword_metrics`, `get_competitor_gap`, `get_domain_metrics`, `research_keywords` (paid) |
