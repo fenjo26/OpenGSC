@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { isCreatorProfile } from '@/lib/aiPerformance';
 import { workspaceUserId } from "@/lib/team/workspace";
 import { prisma } from '@/lib/prisma';
 import { google } from 'googleapis';
@@ -75,7 +76,8 @@ export async function GET() {
       try {
         const entries = await fetchSitesForAccount(account);
         entries.forEach((e) => {
-          if (e.siteUrl) allSiteEntries.push({ siteUrl: e.siteUrl, accountId: account.id });
+          // Creator profiles are not sites — see gscSync.
+          if (e.siteUrl && !isCreatorProfile(e.siteUrl)) allSiteEntries.push({ siteUrl: e.siteUrl, accountId: account.id });
         });
       } catch (err) {
         errors.push(`Account ${account.id}: ${(err as Error).message}`);

@@ -238,6 +238,7 @@ model Site {
 
   user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   metrics               DailyMetric[]
+  aiMetrics             AiDailyMetric[]
   queryPageDaily        QueryPageDaily[]
   queryDaily            QueryDaily[]
   contentGroups         ContentGroup[]
@@ -658,6 +659,56 @@ model DailyMetric {
   @@index([siteId, searchType, date])
   @@index([url])
   @@index([query])
+}
+
+// Generative AI performance (Search Console `scope: "generativeAi"` — AI Overviews and AI Mode),
+// synced by gscSync Step 7. Google keeps it from 2026-05-18 and refuses query/searchAppearance
+// grouping, so the breakdowns are date × page / country / device only, and there is no position.
+// `dimension` picks the row-kind:
+//   total   — AI clicks/impressions of the property for the day (key '')
+//   overall — the same search type over every surface (scope overall), the share's denominator
+//   page | country | device — date × that dimension, `key` holds its value
+// Readers MUST filter by searchType and dimension, exactly like DailyMetric's rollup.
+model AiDailyMetric {
+  id          String   @id @default(cuid())
+  siteId      String
+  date        DateTime
+  searchType  String   // "web" | "webMultimodal" | "discover"
+  dimension   String
+  key         String   @default("")
+  clicks      Int
+  impressions Int
+
+  site Site @relation(fields: [siteId], references: [id], onDelete: Cascade)
+
+  @@index([siteId, searchType, dimension, date])
+}
+
+// Search Console creator profiles (`sc-creator-profile:` — YouTube, Instagram, TikTok, X).
+// They are not sites: no host to crawl, no sitemaps, no indexing. The sync keeps them out of
+// Site and stores only their generative-AI totals, which the AI page lists on their own.
+model CreatorProfile {
+  id         String   @id @default(cuid())
+  userId     String
+  siteUrl    String
+  platform   String
+  lastSeenAt DateTime @default(now())
+  daily      CreatorAiDaily[]
+
+  @@unique([userId, siteUrl])
+}
+
+model CreatorAiDaily {
+  id          String   @id @default(cuid())
+  profileId   String
+  date        DateTime
+  searchType  String
+  clicks      Int
+  impressions Int
+
+  profile CreatorProfile @relation(fields: [profileId], references: [id], onDelete: Cascade)
+
+  @@index([profileId, searchType, date])
 }
 
 // Per-day query + page rows for the last QUERY_PAGE_DAILY_DAYS (gscSync Step 5).

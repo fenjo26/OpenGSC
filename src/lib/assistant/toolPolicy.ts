@@ -1,4 +1,4 @@
-// What the assistant may call on its own, what waits for a click, and how 115 tools are made
+// What the assistant may call on its own, what waits for a click, and how 116 tools are made
 // small enough to ride along on every model turn.
 //
 // Three decisions live here and nowhere else:
@@ -22,7 +22,7 @@
 //      to their opening sentences and schemas to what fills a parameter, which brings the whole
 //      registry to about 80,000.
 //
-//   3. SCOPE. Even compacted, 115 tools is a lot to choose from and a lot to pay for on a
+//   3. SCOPE. Even compacted, 116 tools is a lot to choose from and a lot to pay for on a
 //      provider without prompt caching. Each turn carries the core set plus the tools of the page
 //      the user has open, and the two meta tools reach the rest: search_tools finds a name,
 //      load_tools activates it for the rest of the chat.

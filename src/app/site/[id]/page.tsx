@@ -1,5 +1,6 @@
 "use client";
 
+import AiTraffic from "@/components/AiTraffic";
 import { Fragment, useState, useMemo, useRef, useEffect, useCallback } from "react";
 import ContentDecayMap from "@/components/ContentDecayMap";
 import KeywordCannibalization from "@/components/KeywordCannibalization";
@@ -5477,7 +5478,7 @@ export default function SitePage({
   }, [domain, shareToken]);
 
   // Use index so tab state doesn't break on language change
-  type TabKey = "dashboard" | "positions" | "aeo" | "ga4" | "indexing" | "backlinks" | "annotations" | "optimize" | "health" | "audit" | "ux" | "settings";
+  type TabKey = "dashboard" | "positions" | "aeo" | "ai" | "ga4" | "indexing" | "backlinks" | "annotations" | "optimize" | "health" | "audit" | "ux" | "settings";
   const [activeTab, setActiveTab] = useState<TabKey>("dashboard");
   // Same window vocabulary as the dashboard, same stored value (gsc_period): the dashboard
   // hands its window over in the ?period= it appends when opening a site, a refresh or a
@@ -5524,6 +5525,7 @@ export default function SitePage({
       { key: "dashboard" as const,   label: t("tabDashboard") },
       { key: "positions" as const,   label: t("tabPositions") },
       { key: "aeo" as const,         label: t("tabAeo") },
+      { key: "ai" as const,          label: t("tabAiTraffic") },
       { key: "ga4" as const,         label: t("tabGA4") },
       { key: "indexing" as const,    label: t("tabIndexing") },
       { key: "backlinks" as const,   label: t("backlinksTab") },
@@ -6057,6 +6059,13 @@ export default function SitePage({
       {/* ── Positions (Rank Tracker) tab ── */}
       {activeTab === "positions" && <RankTracker siteDbId={siteDbId} domain={domain} />}
 
+      {/* ── AI traffic (Search Console generative AI) tab ── */}
+      {activeTab === "ai" && siteDbId && (
+        <div style={{ paddingTop: 16 }}>
+          <AiTraffic siteDbId={siteDbId} domain={domain} period={period} onPeriodChange={setPeriod}
+            start={customReady ? rangeStart : undefined} end={customReady ? rangeEnd : undefined} />
+        </div>
+      )}
       {/* ── AI Visibility (AEO Tracker) tab ── */}
       {activeTab === "aeo" && <VisibilityHub siteDbId={siteDbId} domain={domain} readOnly={readOnly} />}
 

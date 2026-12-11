@@ -75,6 +75,12 @@ export default function MagicLinksPage() {
   const [openId, setOpenId] = useState<string | null>(null);
   const [detail, setDetail] = useState<DetailRow[] | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  // Date filter over the order list (order creation day, inclusive) — and the scope of the
+  // "Export" CSV, which collects the published links of every order it shows.
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [exporting, setExporting] = useState(false);
+  const [exportErr, setExportErr] = useState<string | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -179,6 +185,40 @@ export default function MagicLinksPage() {
     setDetailLoading(false);
   };
 
+  const shown = orders.filter(o => {
+    const day = o.createdAt ? o.createdAt.slice(0, 10) : "";
+    if (from && (!day || day < from)) return false;
+    if (to && (!day || day > to)) return false;
+    return true;
+  });
+
+  const exportPeriod = async () => {
+    if (shown.length === 0) return;
+    setExporting(true); setExportErr(null);
+    try {
+      const r = await fetch("/api/magiclinks/orders/export", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ from, to, orders: shown.map(o => ({ provider: o.provider, orderId: o.orderId, createdAt: o.createdAt })) }),
+      });
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        throw new Error(j.error === "too_many_orders" ? t("mlExportTooMany").replace("{n}", String(j.max)) : (j.error || `HTTP ${r.status}`));
+      }
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `magiclinks-published-${from || "start"}_${to || new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 0);
+    } catch (e) {
+      setExportErr(String((e as Error)?.message ?? e));
+    }
+    setExporting(false);
+  };
+
+  const dateInput: React.CSSProperties = { padding: "5px 8px", borderRadius: "7px", border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-text-primary)", fontSize: "12px" };
+
   return (    <div style={{ padding: "32px 28px", maxWidth: "1200px", margin: "0 auto" }}>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "6px" }}>
@@ -273,6 +313,28 @@ export default function MagicLinksPage() {
         </div>
       )}
 
+      {/* Period filter + export of every published link in it */}
+      {orders.length > 0 && (
+        <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap", marginBottom: "10px", fontSize: "12px", color: "var(--color-text-secondary)" }}>
+          <span>{t("mlPeriod")}</span>
+          <input type="date" value={from} max={to || undefined} onChange={e => setFrom(e.target.value)} style={dateInput} aria-label={t("mlFrom")} />
+          <span>—</span>
+          <input type="date" value={to} min={from || undefined} onChange={e => setTo(e.target.value)} style={dateInput} aria-label={t("mlTo")} />
+          {(from || to) && (
+            <button onClick={() => { setFrom(""); setTo(""); }} style={{ border: "none", background: "transparent", color: "var(--color-accent-blue)", fontSize: "12px", cursor: "pointer", textDecoration: "underline" }}>
+              {t("cdmSitesClear")}
+            </button>
+          )}
+          <span>{t("mlOrdersShown").replace("{n}", String(shown.length)).replace("{total}", String(orders.length))}</span>
+          <div style={{ flex: 1 }} />
+          <button onClick={exportPeriod} disabled={exporting || shown.length === 0} title={t("mlExportHint")}
+            style={{ display: "flex", alignItems: "center", gap: "6px", padding: "6px 12px", borderRadius: "7px", border: "1px solid rgba(124,58,237,0.35)", background: "rgba(124,58,237,0.08)", color: "#7C3AED", fontSize: "12px", fontWeight: 600, cursor: exporting ? "wait" : "pointer" }}>
+            <Download size={12} /> {exporting ? t("mlExporting") : t("mlExport")}
+          </button>
+        </div>
+      )}
+      {exportErr && <div style={{ fontSize: "12px", color: "#f87171", marginBottom: "10px" }}>{exportErr}</div>}
+
       {/* Orders */}
       {!loading && orders.length === 0 ? (
         <div style={{ border: "1px solid var(--color-border)", borderRadius: "12px", padding: "64px 32px", textAlign: "center", background: "var(--color-card)" }}>
@@ -284,8 +346,8 @@ export default function MagicLinksPage() {
         <div className="privacy-blur-all" style={{ border: "1px solid var(--color-border)", borderRadius: "12px", overflow: "hidden", background: "var(--color-card)" }}>
           {loading && orders.length === 0 ? (
             <div style={{ padding: "48px", textAlign: "center", fontSize: "13px", color: "var(--color-text-secondary)" }}>{t("loading")}</div>
-          ) : orders.map((o, i) => (
-            <div key={`${o.provider}-${o.orderId}`} style={{ borderBottom: i < orders.length - 1 ? "1px solid var(--color-border)" : "none" }}>
+          ) : shown.map((o, i) => (
+            <div key={`${o.provider}-${o.orderId}`} style={{ borderBottom: i < shown.length - 1 ? "1px solid var(--color-border)" : "none" }}>
               <div style={{ display: "grid", gridTemplateColumns: "100px 90px 1fr 120px 110px 90px 36px", gap: "10px", alignItems: "center", padding: "12px 16px", fontSize: "12px" }}>
                 <div style={{ color: "var(--color-text-secondary)", fontFamily: "monospace" }}>{o.createdAt ? o.createdAt.slice(0, 10) : "—"}</div>
                 <div>

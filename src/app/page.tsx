@@ -42,7 +42,7 @@ const UPTIME_CHIP_LOOK: Record<UptimeBadge["status"], { bg: string; fg: string }
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Metric = "clicks" | "impressions" | "ctr" | "position";
-type SortBy = "az" | "total" | "growth" | "growth_pct" | "decline" | "decline_imp" | "decline_pos" | "tags";
+type SortBy = "az" | "total" | "growth" | "growth_pct" | "decline" | "decline_imp" | "decline_pos" | "ai_clicks" | "ai_impr" | "tags";
 type Comparison = "disabled" | "previous" | "yoy" | "prev_month";
 type SearchType = "web" | "discover" | "news" | "image" | "video";
 type BrandedFilter = "all" | "branded" | "nonbranded";
@@ -84,6 +84,8 @@ type SiteRow = {
   hasData?: boolean;
   data: Pt[];
   summary: Summary;
+  /** Generative AI (AI Overviews / AI Mode) for the same window — web and Discover only. */
+  ai?: { clicks: number; impressions: number; share: number | null; change: number | null };
 };
 // A Google account chip in the accounts bar.
 type GscAccount = { id: string; picture?: string | null; email: string };
@@ -1186,6 +1188,11 @@ function PortfolioPageContent() {
           if (b.summary.position.value === 0) return -1;
           // Higher change = position got worse (e.g. +5 means dropped 5 spots)
           return b.summary.position.change - a.summary.position.change;
+        // AI sorts: sites with AI traffic by volume; sites without any (or not synced yet) last.
+        case "ai_clicks":
+          return (b.ai?.clicks ?? -1) - (a.ai?.clicks ?? -1) || (b.ai?.impressions ?? -1) - (a.ai?.impressions ?? -1);
+        case "ai_impr":
+          return (b.ai?.impressions ?? -1) - (a.ai?.impressions ?? -1) || (b.ai?.clicks ?? -1) - (a.ai?.clicks ?? -1);
         case "tags": {
           const aTag = siteTags[a.id]?.[0]?.toLowerCase() || "zzz";
           const bTag = siteTags[b.id]?.[0]?.toLowerCase() || "zzz";
@@ -1367,13 +1374,15 @@ function PortfolioPageContent() {
     "decline":     t("sortDecline"),
     "decline_imp": t("sortDeclineImp"),
     "decline_pos": t("sortDeclinePos"),
+    "ai_clicks":   t("sortAiClicks"),
+    "ai_impr":     t("sortAiImpr"),
     "tags":        t("sortTags"),
   };
 
   // Sort dropdown
   const SortDd = (
     <Dropdown trigger={<button style={tbBtn()}><ArrowUpDown size={13} /> {t("sort")}</button>}>
-      {(["az","total","growth","growth_pct","decline","decline_imp","decline_pos","tags"] as SortBy[]).map(v => (
+      {(["az","total","growth","growth_pct","decline","decline_imp","decline_pos","ai_clicks","ai_impr","tags"] as SortBy[]).map(v => (
         <button key={v} style={mi(sortBy===v)} onClick={() => handleSetSortBy(v)}>
           {sortLabels[v]}{sortBy===v && <Check size={12} style={{marginLeft:"auto"}} />}
         </button>
@@ -1738,7 +1747,8 @@ function PortfolioPageContent() {
               // minute or two (Ahrefs is rate-limited on purpose) reads as some sites being
               // broken rather than everything still loading.
               const drPending = dr == null && drLoading;
-              if (dr == null && !dm && !drPending) return null;
+              const ai = site.ai && (site.ai.clicks > 0 || site.ai.impressions > 0) ? site.ai : null;
+              if (dr == null && !dm && !drPending && !ai) return null;
               const chip: React.CSSProperties = {fontSize:"10px",fontWeight:700,padding:"1px 6px",borderRadius:"6px",filter:blur?"blur(4px)":"none",transition:"filter 0.25s"};
               return (
                 <div style={{display:"flex",gap:"4px",alignSelf:"flex-start",marginLeft:"22px",flexWrap:"wrap"}}>
@@ -1782,6 +1792,19 @@ function PortfolioPageContent() {
                   {dm?.refDomains != null && (
                     <span title={t("dashRefDomains")} style={{...chip,background:"rgba(255,255,255,0.06)",color:"var(--color-text-secondary)"}}>
                       RD {fmtK(Math.round(dm.refDomains))}
+                    </span>
+                  )}
+                  {/* AI Overviews / AI Mode clicks for the window, their share of all clicks and
+                      the change against the comparison window. Opens the site's AI tab. */}
+                  {ai && (
+                    <span
+                      title={t("aiCardHint").replace("{c}", fmtK(ai.clicks)).replace("{i}", fmtK(ai.impressions)).replace("{s}", ai.share == null ? "—" : `${ai.share}%`)}
+                      onClick={e => { e.stopPropagation(); router.push(`/site/${encodeURIComponent(domain)}?tab=ai&period=${period}${period === "custom" && customReady ? `&start=${rangeStart}&end=${rangeEnd}` : ""}`); }}
+                      style={{...chip,cursor:"pointer",background:"rgba(168,85,247,0.12)",color:"#A855F7"}}>
+                      AI {fmtK(ai.clicks)}{ai.share != null ? ` · ${ai.share}%` : ""}
+                      {ai.change != null && ai.change !== 0 && (
+                        <span style={{marginLeft:4,color: ai.change < 0 ? "#F87171" : "#34D399"}}>{ai.change > 0 ? "↑" : "↓"}{Math.abs(Math.round(ai.change))}%</span>
+                      )}
                     </span>
                   )}
                   {dm?.orgTraffic != null && (

@@ -1,4 +1,6 @@
 import { prisma } from '@/lib/prisma';
+import { isCreatorProfile } from '@/lib/aiPerformance';
+import { syncAiForSite, syncCreatorProfiles } from '@/lib/aiSync';
 import { bumpReportCacheVersion } from "@/lib/gsc/reportCache";
 import { QUERY_PAGE_DAILY_DAYS } from "@/lib/gsc/reportData";
 import { google } from 'googleapis';
@@ -221,10 +223,17 @@ export async function runGscSync(): Promise<SyncResult | null> {
       const wm = google.webmasters({ version: 'v3', auth: oauth2 });
 
       let siteList: { siteUrl?: string | null; permissionLevel?: string | null }[] = [];
+      let creatorUrls: string[] = [];
       try {
         const res = await wm.sites.list();
-        siteList = res.data.siteEntry ?? [];
-        console.log(`[GSC Sync]   Found ${siteList.length} sites in GSC`);
+        const entries = res.data.siteEntry ?? [];
+        // Creator profiles (YouTube, Instagram, TikTok, X) are not sites: no host to crawl, no
+        // sitemaps, no indexing. They stay out of Site — and out of the live set, so a row an
+        // older version created gets archived by the reconcile below — and only their AI totals
+        // are kept, for the AI page.
+        siteList = entries.filter(e => !isCreatorProfile(e.siteUrl));
+        creatorUrls = entries.map(e => e.siteUrl).filter((u): u is string => isCreatorProfile(u));
+        console.log(`[GSC Sync]   Found ${siteList.length} sites in GSC${creatorUrls.length ? ` (+${creatorUrls.length} creator profiles)` : ''}`);
         const live = liveSiteIdsByUser.get(userId) ?? new Set<string>();
         for (const entry of siteList) if (entry.siteUrl) live.add(entry.siteUrl);
         liveSiteIdsByUser.set(userId, live);
@@ -671,6 +680,12 @@ export async function runGscSync(): Promise<SyncResult | null> {
           }
         }
 
+        // ── Step 7: generative AI performance (AI Overviews / AI Mode) ─────────
+        // Its own module and its own error handling: a type Google refuses for this property
+        // is logged there and never fails the site.
+        const aiNote = await syncAiForSite(wm, withQuotaRetry, gscUrl, dbSite.id, hostname, { recentStartStr, endDateStr });
+        if (aiNote) note.push(aiNote);
+
         // Reports computed from these rows (cannibalization, …) are cached per site; this
         // site's rows just changed.
         bumpReportCacheVersion();
@@ -678,6 +693,9 @@ export async function runGscSync(): Promise<SyncResult | null> {
       };
 
       await pooled(siteList, SITE_CONCURRENCY, syncOneSite);
+      if (creatorUrls.length > 0) {
+        await syncCreatorProfiles(wm, withQuotaRetry, userId, creatorUrls, { recentStartStr, endDateStr });
+      }
     }
 
     // ── Reconcile the archive ────────────────────────────────────────────────

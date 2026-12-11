@@ -21,6 +21,7 @@ import SitePicker, { SelectedSiteChips, type SiteOption } from "@/components/Sit
 import { Pager, WindowNote, chipBtn, downloadCsv, fileSlug, ghostBtn, idsKey, selectStyle, PAGE_SIZES, type DataWindow } from "@/components/report/ReportKit";
 import { toCsv } from "@/lib/decay/logic";
 import { proximity, TARGET_POSITION, type Proximity } from "@/lib/striking/logic";
+import { PURCHASE_FILTERS, isPurchaseFilter, passesPurchaseFilter, type PurchaseFilter } from "@/lib/striking/purchaseFilter";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 interface StrikingKeyword {
@@ -169,7 +170,7 @@ const GRID = "34px minmax(160px,1.3fr) minmax(160px,1fr) 92px 74px 62px 58px 66p
 // ─── Table ─────────────────────────────────────────────────────────────────────
 function KeywordsTable({
   rows, loading, siteDbId, weights, country, sortKey, setSortKey, search, setSearch,
-  multiSite, onSelectSite, onExport, header,
+  multiSite, onSelectSite, onExport, header, bought, onPurchased,
 }: {
   rows: StrikingKeyword[]; loading: boolean; siteDbId: string;
   weights: UseKeywordWeights; country: string;
@@ -178,6 +179,9 @@ function KeywordsTable({
   multiSite: boolean; onSelectSite?: (siteId: string) => void;
   onExport: () => void;
   header?: React.ReactNode;
+  /** query + "\n" + full URL → the pair's purchase summary (loaded by the parent). */
+  bought: Map<string, { quantity: number; lastAt: string }>;
+  onPurchased: () => void;
 }) {
   const { t } = useLanguage();
   const guest = isGuestView();
@@ -221,22 +225,6 @@ function KeywordsTable({
 
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const [buyRows, setBuyRows] = useState<BuyRow[] | null>(null);
-  const [bought, setBought] = useState<Map<string, { quantity: number; lastAt: string }>>(new Map());
-
-  const loadPurchases = useCallback(() => {
-    if (!siteDbId || guest) return;
-    fetch(`/api/magiclinks/purchases?siteId=${encodeURIComponent(siteDbId)}`)
-      .then(r => (r.ok ? r.json() : null))
-      .then(d => {
-        const map = new Map<string, { quantity: number; lastAt: string }>();
-        for (const s of Array.isArray(d?.summaries) ? d.summaries : []) {
-          map.set(`${String(s.query)}\n${String(s.targetUrl)}`, { quantity: Number(s.quantity) || 0, lastAt: String(s.lastAt ?? "") });
-        }
-        setBought(map);
-      })
-      .catch(() => {});
-  }, [siteDbId, guest]);
-  useEffect(() => { loadPurchases(); }, [loadPurchases]);
 
   const toggleRowSel = (k: StrikingKeyword) => {
     const key = rowKey(k);
@@ -447,7 +435,7 @@ function KeywordsTable({
       </div>
 
       {buyRows && (
-        <BuyLinksModal siteId={siteDbId} rows={buyRows} onClose={() => setBuyRows(null)} onDone={loadPurchases} />
+        <BuyLinksModal siteId={siteDbId} rows={buyRows} onClose={() => setBuyRows(null)} onDone={onPurchased} />
       )}
     </div>
   );
@@ -464,9 +452,33 @@ export default function StrikingDistanceKeywords({ siteDbId }: { siteDbId: strin
   const [posFrom, setPosFrom] = usePersistedState<number>("gsc_striking_from", 4, v => typeof v === "number" && v >= 1 && v <= 100);
   const [posTo, setPosTo] = usePersistedState<number>("gsc_striking_to", 20, v => typeof v === "number" && v >= 1 && v <= 100);
   const [minImpr, setMinImpr] = usePersistedState<number>("gsc_striking_min_impr", 10, v => typeof v === "number" && v >= 1);
-  const [sites, setSites] = useState<string[] | null>(null);
+  // Filters survive a reload, like the position range above. The site selection is stored as
+  // a comma list ("" = every site) — per view, so a site page never inherits the portfolio's.
+  const [sitesStored, setSitesStored] = usePersistedState<string>(isPortfolio ? "gsc_striking_sites" : null, "", v => typeof v === "string");
+  const sites = useMemo(() => (sitesStored ? sitesStored.split(",").filter(Boolean) : null), [sitesStored]);
+  const setSites = useCallback((ids: string[] | null) => setSitesStored(ids && ids.length ? ids.join(",") : ""), [setSitesStored]);
   const [search, setSearch] = useState("");
-  const [sortKey, setSortKey] = useState<SortKey>("gain");
+  const [sortKey, setSortKey] = usePersistedState<SortKey>("gsc_striking_sort", "gain", v => typeof v === "string" && ["gain", "impressions", "clicks", "position", "ctr", "potential"].includes(v));
+  // Last-purchase filter (MagicLinks): bought in 7 / 30 days, nothing bought since a day, never.
+  const [buyFilter, setBuyFilter] = usePersistedState<PurchaseFilter>("gsc_striking_buy_filter", "any", isPurchaseFilter);
+  const [buySince, setBuySince] = usePersistedState<string>("gsc_striking_buy_since", "", v => typeof v === "string" && (v === "" || /^\d{4}-\d{2}-\d{2}$/.test(v)));
+
+  // ── Link purchases ── the ✦ badges and the purchase filter read the same ledger.
+  const [bought, setBought] = useState<Map<string, { quantity: number; lastAt: string }>>(new Map());
+  const loadPurchases = useCallback(() => {
+    if (!siteDbId || guest) return;
+    fetch(`/api/magiclinks/purchases?siteId=${encodeURIComponent(siteDbId)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => {
+        const map = new Map<string, { quantity: number; lastAt: string }>();
+        for (const s of Array.isArray(d?.summaries) ? d.summaries : []) {
+          map.set(`${String(s.query)}\n${String(s.targetUrl)}`, { quantity: Number(s.quantity) || 0, lastAt: String(s.lastAt ?? "") });
+        }
+        setBought(map);
+      })
+      .catch(() => {});
+  }, [siteDbId, guest]);
+  useEffect(() => { loadPurchases(); }, [loadPurchases]);
 
   // ── data — debounced (typing a position fires on every keystroke); loading is derived ──
   const sitesKey = idsKey(sites);
@@ -499,8 +511,10 @@ export default function StrikingDistanceKeywords({ siteDbId }: { siteDbId: strin
   // ── filter (search) — before weights, so the paid scope follows what's on screen ──
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return q ? keywords.filter(k => k.query.toLowerCase().includes(q) || k.fullUrl.toLowerCase().includes(q)) : keywords;
-  }, [keywords, search]);
+    return keywords.filter(k =>
+      (!q || k.query.toLowerCase().includes(q) || k.fullUrl.toLowerCase().includes(q)) &&
+      (guest || passesPurchaseFilter(bought.get(`${k.query}\n${k.fullUrl}`)?.lastAt || undefined, buyFilter, buySince)));
+  }, [keywords, search, bought, buyFilter, buySince, guest]);
 
   // Weights live beside the GSC rows rather than inside them: they arrive later, from a
   // different source, and may never arrive at all. All the paid-fetch logic is in the shared
@@ -600,6 +614,19 @@ export default function StrikingDistanceKeywords({ siteDbId }: { siteDbId: strin
         )}
       </div>
       {isPortfolio && <SelectedSiteChips sites={siteList} selected={sites} onChange={setSites} />}
+      {!guest && (
+        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          <span style={{ fontSize: 12, color: "var(--color-text-secondary)", marginRight: 2 }}>{t("sdkBuyFilter")}</span>
+          {PURCHASE_FILTERS.map(f => (
+            <button key={f} type="button" style={chipBtn(buyFilter === f, "#7C3AED")} onClick={() => setBuyFilter(f)}>
+              {t(`sdkBuy_${f}`)}
+            </button>
+          ))}
+          {buyFilter === "notSince" && (
+            <input type="date" value={buySince} onChange={e => setBuySince(e.target.value)} style={{ ...selectStyle, padding: "4px 8px" }} />
+          )}
+        </div>
+      )}
       {data?.error && (
         <div style={{ padding: "8px 12px", borderRadius: 8, background: "rgba(239,68,68,0.08)", border: "1px solid rgba(239,68,68,0.25)", fontSize: 12, color: "#f87171" }}>{data.error}</div>
       )}
@@ -619,7 +646,7 @@ export default function StrikingDistanceKeywords({ siteDbId }: { siteDbId: strin
         rows={sorted} loading={loading} siteDbId={siteDbId} weights={weights} country={country}
         sortKey={sortKey} setSortKey={setSortKey} search={search} setSearch={setSearch}
         multiSite={multiSite} onSelectSite={isPortfolio ? (id => setSites([id])) : undefined}
-        onExport={exportCsv} header={header}
+        onExport={exportCsv} header={header} bought={bought} onPurchased={loadPurchases}
       />
     </div>
   );

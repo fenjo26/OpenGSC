@@ -9,12 +9,12 @@
 export const PAGE_KINDS = [
   "dashboard", "site", "striking", "cannibalization", "decay", "audits", "crawler", "drops", "pbn", "chains",
   "indexer", "magiclinks", "index-check", "publishing", "serpmon", "aparser", "reports", "leads", "digest",
-  "seo-tools", "partners", "settings",
+  "seo-tools", "partners", "settings", "ai-traffic",
 ] as const;
 
 /** Tabs of a site's page (src/app/site/[id]/page.tsx) that get a tool set of their own. */
 export const SITE_TABS = [
-  "dashboard", "positions", "aeo", "ga4", "indexing", "backlinks", "annotations", "optimize", "health",
+  "dashboard", "positions", "aeo", "ai", "ga4", "indexing", "backlinks", "annotations", "optimize", "health",
   "audit", "ux", "settings",
 ] as const;
 
@@ -57,6 +57,7 @@ export const MODULE_TOOLS: Record<string, readonly string[]> = {
   "site:dashboard": ["query_gsc_live", "get_engine_performance", "get_content_groups", "get_competitor_gap", "get_geo_audits"],
   "site:positions": ["query_gsc_live", "get_geo_audits", "get_rank_tracker", "get_rank_history"],
   "site:aeo": ["get_aeo_visibility", "get_ai_share_of_voice", "get_geo_audits", "get_yandex_ai_answers", "get_ai_readiness"],
+  "site:ai": ["get_ai_traffic", "get_aeo_visibility", "get_ai_share_of_voice", "get_search_performance"],
   "site:ga4": ["get_analytics", "get_clarity"],
   "site:indexing": ["get_indexing_status", "get_index_coverage", "inspect_url", "serp_index_check", "index_check_queue", "index_check_queue_status", "get_indexer_stats"],
   "site:backlinks": ["get_backlinks", "get_backlink_profile", "get_backlink_toxicity", "get_disavow_file", "get_domain_metrics", "get_domain_traffic", "get_link_mentions"],
@@ -77,6 +78,7 @@ export const MODULE_TOOLS: Record<string, readonly string[]> = {
     "query_gsc_live", "get_analytics", "get_clarity", "get_index_coverage", "get_backlink_profile", "get_local_profile",
     "get_optimization_brief", "get_site_audit", "get_ai_share_of_voice",
   ],
+  "ai-traffic": ["get_ai_traffic", "get_search_performance", "compare_periods", "get_ai_share_of_voice"],
   striking: ["get_keyword_metrics", "query_gsc_live", "get_optimization_brief"],
   cannibalization: ["get_search_performance", "query_gsc_live"],
   decay: ["get_optimization_brief", "get_keyword_demand", "get_ctr_benchmark", "query_gsc_live"],

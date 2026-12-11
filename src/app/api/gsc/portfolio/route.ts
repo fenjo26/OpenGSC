@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { workspaceUserId } from "@/lib/team/workspace";
 import { prisma } from '@/lib/prisma';
+import { aiSiteTotals } from '@/lib/aiPerformance';
 import { resolveWindow, previousWindow, comparisonShift, SEARCH_TYPES } from '@/lib/periodWindow';
 
 type DailyRow = Awaited<ReturnType<typeof prisma.dailyMetric.findMany>>[number];
@@ -143,5 +144,19 @@ export async function GET(req: Request) {
     })
   );
 
-  return NextResponse.json({ sites: result });
+  // Generative AI clicks for the cards and the AI sort — the same window and comparison, from
+  // the AI rows Step 7 of the sync stores. Only web and Discover have an AI counterpart among
+  // the dashboard's search types; the others ship no `ai` at all (not zeros).
+  const aiType = type === 'web' || type === 'discover' ? type : null;
+  const ai = aiType
+    ? await aiSiteTotals(sites.filter(s => !s.archivedAt).map(s => s.id), aiType, window, prev).catch(() => null)
+    : null;
+  const withAi = ai
+    ? result.map(r => {
+        const a = ai.get(r.id);
+        return { ...r, ai: a ? { clicks: a.clicks, impressions: a.impressions, share: a.clickShare, change: a.clicksChange } : { clicks: 0, impressions: 0, share: null, change: null } };
+      })
+    : result;
+
+  return NextResponse.json({ sites: withAi });
 }

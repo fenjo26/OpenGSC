@@ -24,6 +24,7 @@ import { makeOAuth2, dateWindows, GA4_API_METRICS, type GoogleAccount } from "@/
 import { aggregateSnapshots } from "@/lib/clarityParse";
 import { rawQuery } from "@/lib/db/raw";
 import { findDecayingPages } from "@/lib/decay/query";
+import { aiReport, aiSiteTotals, creatorTotals, parseAiType } from "@/lib/aiPerformance";
 import { DEFAULT_MIN_PREVIOUS } from "@/lib/decay/logic";
 import { queuePurchasedDonors } from "@/lib/magiclinks/toIndexer";
 import { redistributeQueue } from "@/lib/indexer/redistribute";
@@ -99,6 +100,62 @@ export const DATA_TOOLS: McpTool[] = [
           current: r.current, previous: r.previous, change: r.change, changePercent: r.changePct, yoyPercent: r.yoyPct,
         })),
       };
+    },
+  },
+  {
+    name: "get_ai_traffic",
+    cost: "local",
+    description:
+      "Generative AI performance from Search Console: clicks and impressions attributed to Google's AI Overviews and AI Mode " +
+      "(the API's scope=generativeAi, synced locally — no Google call here). Returns totals, CTR, the AI share of all clicks and " +
+      "impressions of the same search type, the change against the previous equal window, a daily series, top pages, countries " +
+      "and devices; for site=\"all\" also a per-site table and the accounts' creator profiles (YouTube, Instagram, TikTok, X). " +
+      "Google keeps this data from 2026-05-18 and gives no position and no queries for it — there is no per-keyword AI breakdown. " +
+      "Days before 2026-05-18 are null, not zero.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        site: siteOrAllArg,
+        days: { type: "number", description: "Window length in days, ending at the latest complete day (default 28, max 480)" },
+        type: { type: "string", enum: ["web", "webMultimodal", "discover"], description: "Search type (default web)" },
+        limit: { type: "number", description: "Top pages to return (default 25, max 300)" },
+        include_daily: { type: "boolean", description: "Include the daily series (default true)" },
+      },
+    },
+    handler: async (userId, args) => {
+      const sites = (await resolveSites(userId, args.site)).filter(s => !s.archivedAt);
+      if (!sites.length) return { note: "No sites connected." };
+      const days = lim(args.days, 28, 480);
+      const end = new Date(); end.setDate(end.getDate() - 2); end.setHours(23, 59, 59, 999);
+      const start = new Date(end); start.setDate(end.getDate() - days + 1); start.setHours(0, 0, 0, 0);
+      const prevEnd = new Date(start.getTime() - 1);
+      const prevStart = new Date(start); prevStart.setDate(start.getDate() - days);
+      const type = parseAiType(typeof args.type === "string" ? args.type : null);
+      const ids = sites.map(s => s.id);
+      const win = { start, end }, prev = { start: prevStart, end: prevEnd };
+      const limit = lim(args.limit, 25, 300);
+      try {
+        const report = await aiReport(ids, type, win, prev, { pages: limit });
+        if (report.lastSyncedDay === null) return { sites: sites.map(s => s.url), type, note: "No generative-AI rows synced yet — they arrive with the next GSC sync (data exists from 2026-05-18)." };
+        const urlOf = new Map(sites.map(s => [s.id, s.url]));
+        const portfolio = sites.length > 1;
+        const [perSite, creators] = portfolio
+          ? await Promise.all([aiSiteTotals(ids, type, win, prev), creatorTotals(userId, type, win, prev)])
+          : [null, null];
+        return {
+          type,
+          window: report.window, previous: report.previous, historyStart: report.historyStart, lastSyncedDay: report.lastSyncedDay,
+          totals: report.totals, previousTotals: report.prevTotals, changePercent: report.change,
+          ...(args.include_daily === false ? {} : { daily: report.daily }),
+          topPages: report.pages.map(p => ({ ...(portfolio ? { site: urlOf.get(p.siteId) } : {}), page: p.key, clicks: p.clicks, impressions: p.impressions, ctr: p.ctr })),
+          countries: report.countries.slice(0, 25),
+          devices: report.devices,
+          ...(perSite ? { sites: [...perSite.values()].map(r => ({ site: urlOf.get(r.siteId), clicks: r.clicks, impressions: r.impressions, clickSharePercent: r.clickShare, clicksChangePercent: r.clicksChange })).sort((a, b) => b.clicks - a.clicks) } : {}),
+          ...(creators && creators.length ? { creatorProfiles: creators.map(c => ({ platform: c.platform, profile: c.label, clicks: c.clicks, impressions: c.impressions, clicksChangePercent: c.clicksChange })) } : {}),
+        };
+      } catch {
+        return { note: "AI performance tables not available on this instance (run: npx prisma db push)." };
+      }
     },
   },
   {
