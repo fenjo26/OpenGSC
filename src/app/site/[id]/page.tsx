@@ -6060,8 +6060,11 @@ export default function SitePage({
       {activeTab === "positions" && <RankTracker siteDbId={siteDbId} domain={domain} />}
 
       {/* ── AI traffic (Search Console generative AI) tab ── */}
+      {/* The tab container every other site tab owns at its root (RankTracker, VisibilityHub,
+          the dashboard below: 28px 32px). AiTraffic renders bare, so the inset lives here —
+          without it the KPI cards and tables hug the viewport edge. */}
       {activeTab === "ai" && siteDbId && (
-        <div style={{ paddingTop: 16 }}>
+        <div style={{ padding: "28px 32px" }}>
           <AiTraffic siteDbId={siteDbId} domain={domain} period={period} onPeriodChange={setPeriod}
             start={customReady ? rangeStart : undefined} end={customReady ? rangeEnd : undefined} />
         </div>
