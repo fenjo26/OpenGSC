@@ -14,7 +14,7 @@ type PartnerEntry<Id extends string = string> = {
   tileBg: string;
   imgStyle: CSSProperties;
   /** Translation key of a running promo badge; omit when the partner has none. */
-  promo?: "partnersPromoMarket369" | "partnersPromoZooproxy" | "partnersPromoLoopway" | "partnersPromoZikcards" | "partnersPromoPsbproxy" | "partnersPromoProxylane" | "partnersPromoXcloak";
+  promo?: "partnersPromoMarket369" | "partnersPromoZooproxy" | "partnersPromoLoopway" | "partnersPromoZikcards" | "partnersPromoPsbproxy" | "partnersPromoProxylane" | "partnersPromoXcloak" | "partnersPromoLyraproxy";
   /** Per-partner link rel override. Default at the render sites is "noopener noreferrer";
    *  set this only when the partner marked OUR links the same way (mirrored treatment). */
   rel?: string;
@@ -257,6 +257,15 @@ const PARTNERS = [
     tileBg: "#ffffff",
     imgStyle: { maxHeight: "40px" } as CSSProperties,
     promo: "partnersPromoXcloak",
+  },
+  {
+    id: "Lyraproxy",
+    name: "LyraProxy",
+    href: "https://lyraproxy.com/register/?promo=ORBITRA10&utm_source=opengsc",
+    logo: "/partners/lyraproxy-logo.png",
+    tileBg: "#ffffff",
+    imgStyle: { maxHeight: "40px" } as CSSProperties,
+    promo: "partnersPromoLyraproxy",
   },
 ] as const satisfies readonly PartnerEntry[];
 
