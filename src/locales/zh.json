@@ -746,6 +746,8 @@
   "noData": "无数据",
   "tagFilterApply": "显示带有此标签的网站",
   "tagFilterRemove": "移除标签筛选",
+  "tagMoreHint": "更多标签：{list}。点击编辑标签。",
+  "aiCardChange": "较对比周期的变化",
   "backlinksTab": "外链",
   "tabAds": "广告",
   "adsTitle": "广告情报",

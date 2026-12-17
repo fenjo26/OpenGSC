@@ -746,6 +746,8 @@
   "noData": "geen gegevens",
   "tagFilterApply": "Websites met deze tag tonen",
   "tagFilterRemove": "Tagfilter verwijderen",
+  "tagMoreHint": "Meer tags: {list}. Klik om de tags te bewerken.",
+  "aiCardChange": "Wijziging t.o.v. de vergelijkingsperiode",
   "backlinksTab": "Backlinks",
   "tabAds": "Advertenties",
   "adsTitle": "Advertentie-intelligentie",

@@ -746,6 +746,8 @@
   "noData": "sin datos",
   "tagFilterApply": "Mostrar sitios con esta etiqueta",
   "tagFilterRemove": "Quitar filtro de etiqueta",
+  "tagMoreHint": "Más etiquetas: {list}. Haz clic para editar las etiquetas.",
+  "aiCardChange": "Cambio respecto al periodo de comparación",
   "backlinksTab": "Backlinks",
   "tabAds": "Anuncios",
   "adsTitle": "Inteligencia de anuncios",

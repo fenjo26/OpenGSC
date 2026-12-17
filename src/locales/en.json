@@ -746,6 +746,8 @@
   "noData": "no data",
   "tagFilterApply": "Show sites with this tag",
   "tagFilterRemove": "Remove tag filter",
+  "tagMoreHint": "More tags: {list}. Click to edit the tags.",
+  "aiCardChange": "Change vs comparison period",
   "backlinksTab": "Backlinks",
   "tabAds": "Ads",
   "adsTitle": "Ads Intelligence",

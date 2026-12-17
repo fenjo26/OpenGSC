@@ -1748,40 +1748,34 @@ function PortfolioPageContent() {
               // broken rather than everything still loading.
               const drPending = dr == null && drLoading;
               const ai = site.ai && (site.ai.clicks > 0 || site.ai.impressions > 0) ? site.ai : null;
-              if (dr == null && !dm && !drPending && !ai) return null;
-              const chip: React.CSSProperties = {fontSize:"10px",fontWeight:700,padding:"1px 6px",borderRadius:"6px",filter:blur?"blur(4px)":"none",transition:"filter 0.25s"};
+              // One fixed line on every card: no wrapping (a chip dropping to a second
+              // row pushed the chart down and made neighbours unequal), the row is reserved
+              // even while empty so charts and footers sit on the same height across a row.
+              const chip: React.CSSProperties = {fontSize:"10px",fontWeight:700,padding:"1px 6px",borderRadius:"6px",filter:blur?"blur(4px)":"none",transition:"filter 0.25s",whiteSpace:"nowrap"};
               return (
-                <div style={{display:"flex",gap:"4px",alignSelf:"flex-start",marginLeft:"22px",flexWrap:"wrap"}}>
+                <div style={{display:"flex",gap:"4px",alignSelf:"flex-start",marginLeft:"22px",flexWrap:"nowrap",overflow:"hidden",minHeight:"18px",maxWidth:"calc(100% - 22px)"}}>
                   {/* DR is the free, always-available number and keeps its own styling. The
                       optional paid metrics sit beside it in a muted chip so their absence
-                      reads as "not loaded" rather than "broken". The delta chip is the
-                      accumulated monthly series behind the number, compressed to what fits
-                      beside a 10px chip: ↓n red / ↑n green over the stored window (a
-                      polyline this small reads as noise, not a trend). The months and the
-                      ≥5-point penalty rule live in the tooltip; no chip until the delta
-                      actually rounds to something. */}
+                      reads as "not loaded" rather than "broken". The delta is the
+                      accumulated monthly series behind the number, compressed into the
+                      same chip: ↓n red / ↑n green over the stored window (a polyline this
+                      small reads as noise, not a trend). The months and the ≥5-point
+                      penalty rule live in the tooltip; no delta until it rounds to
+                      something. */}
                   {dr != null && (() => {
                     const pts = drHist[key];
                     const drop = pts && pts.length >= 2 ? pts[pts.length - 1].dr - pts[0].dr : 0;
                     const shown = Math.round(Math.abs(drop));
-                    if (!shown) return (
-                      <span title="Domain Rating by Ahrefs (ahrefs.com)" style={{...chip,background:"rgba(58,87,252,0.12)",color:"#3A57FC"}}>
-                        DR {Math.round(dr)}
-                      </span>
-                    );
-                    const title = `${t("drHistHint")}\n\n${drSeriesText(pts!)}`
+                    const title = "Domain Rating by Ahrefs (ahrefs.com)"
+                      + (shown ? `\n\n${t("drHistHint")}\n\n${drSeriesText(pts!)}` : "")
                       + (drop <= -5 ? `\n\n${t("drHistFlag").replace("{n}", String(shown))}` : "");
                     return (
-                      <>
-                        <span title="Domain Rating by Ahrefs (ahrefs.com)" style={{...chip,background:"rgba(58,87,252,0.12)",color:"#3A57FC"}}>
-                          DR {Math.round(dr)}
-                        </span>
-                        <span title={title} style={{...chip,cursor:"help",
-                          background: drop < 0 ? "rgba(239,68,68,0.12)" : "rgba(16,185,129,0.12)",
-                          color: drop < 0 ? "#F87171" : "#34D399"}}>
-                          {drop < 0 ? "↓" : "↑"}{shown}
-                        </span>
-                      </>
+                      <span title={title} style={{...chip,cursor:shown?"help":undefined,background:"rgba(58,87,252,0.12)",color:"#3A57FC"}}>
+                        DR {Math.round(dr)}
+                        {shown > 0 && (
+                          <span style={{marginLeft:4,color: drop < 0 ? "#F87171" : "#34D399"}}>{drop < 0 ? "↓" : "↑"}{shown}</span>
+                        )}
+                      </span>
                     );
                   })()}
                   {drPending && (
@@ -1794,17 +1788,16 @@ function PortfolioPageContent() {
                       RD {fmtK(Math.round(dm.refDomains))}
                     </span>
                   )}
-                  {/* AI Overviews / AI Mode clicks for the window, their share of all clicks and
-                      the change against the comparison window. Opens the site's AI tab. */}
+                  {/* AI Overviews / AI Mode clicks for the window and their share of all
+                      clicks. The change against the comparison window lives in the tooltip:
+                      inline it made the chip the widest on the line. Opens the site's AI tab. */}
                   {ai && (
                     <span
-                      title={t("aiCardHint").replace("{c}", fmtK(ai.clicks)).replace("{i}", fmtK(ai.impressions)).replace("{s}", ai.share == null ? "—" : `${ai.share}%`)}
+                      title={t("aiCardHint").replace("{c}", fmtK(ai.clicks)).replace("{i}", fmtK(ai.impressions)).replace("{s}", ai.share == null ? "—" : `${ai.share}%`)
+                        + (ai.change != null && ai.change !== 0 ? `\n\n${t("aiCardChange")}: ${ai.change > 0 ? "+" : ""}${Math.round(ai.change)}%` : "")}
                       onClick={e => { e.stopPropagation(); router.push(`/site/${encodeURIComponent(domain)}?tab=ai&period=${period}${period === "custom" && customReady ? `&start=${rangeStart}&end=${rangeEnd}` : ""}`); }}
-                      style={{...chip,cursor:"pointer",background:"rgba(168,85,247,0.12)",color:"#A855F7"}}>
+                      style={{...chip,cursor:"pointer",background:"rgba(168,85,247,0.12)",color:"#A855F7",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%"}}>
                       AI {fmtK(ai.clicks)}{ai.share != null ? ` · ${ai.share}%` : ""}
-                      {ai.change != null && ai.change !== 0 && (
-                        <span style={{marginLeft:4,color: ai.change < 0 ? "#F87171" : "#34D399"}}>{ai.change > 0 ? "↑" : "↓"}{Math.abs(Math.round(ai.change))}%</span>
-                      )}
                     </span>
                   )}
                   {dm?.orgTraffic != null && (
@@ -1878,7 +1871,7 @@ function PortfolioPageContent() {
         <MultiMetricChart data={site.data} activeMetrics={activeMetrics} prevTrend={prevTrend && comparison !== "disabled"} candles={chartTypePref === "candle"} />
 
         {/* Footer: tags and 4 action icons */}
-        <div style={{display:"flex",flexDirection:"column",gap:"6px",paddingTop:"2px"}} onClick={e=>e.stopPropagation()}>
+        <div style={{display:"flex",flexDirection:"column",gap:"6px",paddingTop:"2px",marginTop:"auto"}} onClick={e=>e.stopPropagation()}>
 
           {/* Inline tag editor (shown when editing this site) */}
           {editingTagSiteId === site.id && (
@@ -1922,7 +1915,10 @@ function PortfolioPageContent() {
 
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center"}}>
             {/* Tags display */}
-            <div style={{display:"flex",gap:"4px",flexWrap:"wrap",flex:1,minWidth:0,marginRight:"8px",alignItems:"center"}}>
+            {/* One line: two tags at most, the rest behind a "+n" chip (tooltip lists them,
+                click opens the tag editor). The active filter's tag always gets a slot so a
+                filtered card never hides the tag it was filtered by. */}
+            <div style={{display:"flex",gap:"4px",flexWrap:"nowrap",flex:1,minWidth:0,marginRight:"8px",alignItems:"center",overflow:"hidden"}}>
               {/* Uptime status — an online/offline tag beside market and tags. Same rule the
                   dot had: absent when the site has no monitor, because an unchecked site
                   has no status to show. */}
@@ -1967,7 +1963,13 @@ function PortfolioPageContent() {
                   </span>
                 );
               })()}
-              {(siteTags[site.id] || []).map(tag => {
+              {(() => {
+                const all = siteTags[site.id] || [];
+                const ordered = [...all.filter(tg => tg === activeTag), ...all.filter(tg => tg !== activeTag)];
+                const shown = ordered.slice(0, 2);
+                const rest = ordered.slice(2);
+                return [
+                ...shown.map(tag => {
                 const isActive = activeTag === tag;
                 return (
                   <span key={tag}
@@ -1982,7 +1984,18 @@ function PortfolioPageContent() {
                     {tag}
                   </span>
                 );
-              })}
+                }),
+                ...(rest.length > 0 ? [(
+                  <span key="+n"
+                    title={t("tagMoreHint").replace("{list}", rest.join(", "))}
+                    onClick={e => { e.preventDefault(); e.stopPropagation(); setEditingTagSiteId(site.id); }}
+                    style={{fontSize:"10px",fontWeight:600,padding:"2px 6px",borderRadius:"4px",whiteSpace:"nowrap",cursor:"pointer",flexShrink:0,transition:"all 0.15s",
+                      background:"rgba(0,102,204,0.10)",color:"var(--color-accent-blue)"}}>
+                    +{rest.length}
+                  </span>
+                )] : []),
+                ];
+              })()}
             </div>
 
             {/* Action buttons */}

@@ -746,6 +746,8 @@
   "noData": "keine Daten",
   "tagFilterApply": "Websites mit diesem Tag anzeigen",
   "tagFilterRemove": "Tag-Filter entfernen",
+  "tagMoreHint": "Weitere Tags: {list}. Klicken, um die Tags zu bearbeiten.",
+  "aiCardChange": "Änderung zum Vergleichszeitraum",
   "backlinksTab": "Backlinks",
   "tabAds": "Ads",
   "adsTitle": "Ads-Intelligenz",
