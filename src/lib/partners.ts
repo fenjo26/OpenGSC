@@ -267,6 +267,14 @@ const PARTNERS = [
     imgStyle: { maxHeight: "40px" } as CSSProperties,
     promo: "partnersPromoLyraproxy",
   },
+  {
+    id: "Gooproxy",
+    name: "Gooproxy",
+    href: "https://www.gooproxy.com/?utm_source=opengsc",
+    logo: "/partners/gooproxy-logo.png",
+    tileBg: "#ffffff",
+    imgStyle: { maxHeight: "40px" } as CSSProperties,
+  },
 ] as const satisfies readonly PartnerEntry[];
 
 export type PartnerId = (typeof PARTNERS)[number]["id"];
