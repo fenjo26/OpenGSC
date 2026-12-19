@@ -12,7 +12,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useTheme } from "@/lib/ThemeContext";
 import {
   type Appearance, type MetricKey, type Palette,
-  type Skin, METRIC_KEYS, MV, PALETTES, SKINS, SKIN_THUMBS, STORAGE_KEY, SWATCHES, TREND,
+  type Skin, METRIC_KEYS, MV, SKINS, metricColors, SKIN_THUMBS, STORAGE_KEY, SWATCHES, TREND,
   metricLineClass, sanitizeAppearance, saveAppearance, tint,
 } from "@/lib/appearance";
 
@@ -78,7 +78,7 @@ function OptionCard({ on, onClick, children, testId }: { on: boolean; onClick: (
 }
 
 /** A miniature app window: [page, card, accent, text] of one half of a skin. */
-function MiniWindow({ c, bars = true }: { c: string[]; bars?: boolean }) {
+function MiniWindow({ c, bars = true, metrics }: { c: string[]; bars?: boolean; metrics?: string[] }) {
   const [page, card, accent, text] = c;
   return (
     <div style={{ flex: 1, height: "100%", background: page, padding: 5, display: "flex", gap: 4 }}>
@@ -90,7 +90,7 @@ function MiniWindow({ c, bars = true }: { c: string[]; bars?: boolean }) {
         </div>
         {bars && (
           <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 2 }}>
-            {[MV.clicks, MV.impressions, MV.ctr, MV.position].map((m, i) => (
+            {(metrics ?? [MV.clicks, MV.impressions, MV.ctr, MV.position]).map((m, i) => (
               <div key={i} style={{ flex: 1, height: `${35 + i * 15}%`, borderRadius: 2, background: m, opacity: 0.85 }} />
             ))}
           </div>
@@ -137,12 +137,17 @@ export default function AppearanceSettings() {
   const [vision, setVision] = useState<Vision>("normal");
 
   const names: Record<MetricKey, string> = { clicks: t("clicks"), impressions: t("impressions"), ctr: "CTR", position: t("avgPosition") };
-  const paletteColor = (p: Palette, m: MetricKey) => PALETTES[p][dark ? "dark" : "light"][m];
+  const paletteColor = (p: Palette, m: MetricKey) => metricColors(appearance.skin, p, dark)[m];
   const effective = (m: MetricKey) => appearance.colors[m] ?? paletteColor(appearance.palette, m);
   const hasCustom = METRIC_KEYS.some(m => appearance.colors[m]);
 
   const pickPalette = (p: Palette) => { setAppearance({ ...appearance, palette: p, colors: {} }); setOpenPicker(null); };
   const pickSkin = (skin: Skin) => setAppearance({ ...appearance, skin });
+  /** A theme card's bars: that skin's own metric colours (the colour-blind palette when it is on). */
+  const skinBars = (skin: Skin, isDark: boolean) => {
+    const set = metricColors(skin, appearance.palette, isDark);
+    return METRIC_KEYS.map(m => set[m]);
+  };
   const pickColor = (m: MetricKey, hex: string | null) => {
     const colors = { ...appearance.colors };
     if (hex) colors[m] = hex; else delete colors[m];
@@ -164,8 +169,8 @@ export default function AppearanceSettings() {
           {SKINS.map(({ id, decor }) => (
             <OptionCard key={id} on={appearance.skin === id} onClick={() => pickSkin(id)} testId={`appearance-skin-${id}`}>
               <div style={{ height: 58, borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)", display: "flex", marginBottom: 8 }}>
-                <MiniWindow c={SKIN_THUMBS[id].light} />
-                <MiniWindow c={SKIN_THUMBS[id].dark} />
+                <MiniWindow c={SKIN_THUMBS[id].light} metrics={skinBars(id, false)} />
+                <MiniWindow c={SKIN_THUMBS[id].dark} metrics={skinBars(id, true)} />
               </div>
               <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "13px", fontWeight: 600, paddingRight: 18 }}>
                 <span style={{ width: 9, height: 9, borderRadius: "50%", background: SKIN_THUMBS[id][dark ? "dark" : "light"][2], border: "1px solid var(--color-border)", flexShrink: 0 }} />

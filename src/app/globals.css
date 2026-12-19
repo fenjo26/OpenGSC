@@ -167,7 +167,9 @@
 
 /* Okabe–Ito: stays distinguishable under protanopia, deuteranopia and tritanopia.
    Better / worse leaves green / red for blue / vermillion. */
-[data-palette="cvd"] {
+/* html:root lifts these above the [data-skin] metric colours below: an accessibility
+   choice must beat a decorative one. */
+html:root[data-palette="cvd"] {
   --metric-clicks:      #56b4e9;
   --metric-impressions: #cc79a7;
   --metric-ctr:         #009e73;
@@ -176,7 +178,7 @@
   --trend-down: #d55e00;
   --trend-flat: #999999;
 }
-[data-theme="light"][data-palette="cvd"] {
+html:root[data-theme="light"][data-palette="cvd"] {
   --metric-clicks:      #0072b2;
   --trend-up:           #0072b2;
 }
@@ -525,6 +527,13 @@
 }
 
 /* Skin decoration — Orbitra's signature touches, kept as decoration only. */
+/* Orbitra's night header: frosted card colour over the page, a hairline tinted with the accent. */
+[data-theme="dark"][data-skin] .topbar {
+  background: color-mix(in srgb, var(--color-card) 86%, transparent) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: color-mix(in srgb, var(--color-accent-blue) 16%, var(--color-border)) !important;
+}
 [data-skin="terminal"] body { font-variant-numeric: tabular-nums; }
 [data-theme="dark"][data-skin="terminal"] body::before {
   content: ""; position: fixed; inset: 0; z-index: 3000; pointer-events: none;
@@ -551,12 +560,33 @@
     radial-gradient(48% 40% at 85% 8%, rgba(129, 140, 248, 0.09), transparent 70%),
     radial-gradient(52% 42% at 50% 110%, rgba(45, 212, 191, 0.07), transparent 70%);
 }
-[data-skin="aurora"] .topbar {
+:root[data-skin="aurora"] .topbar {
   background: transparent !important;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 10px 36px rgba(56, 189, 248, 0.12);
 }
+/* Skin metric colours — generated from SKIN_METRICS in src/lib/appearance.ts (a unit test
+   keeps them in step). Clicks take the skin's accent, as in Orbitra. */
+[data-skin="orbitra"] { --metric-clicks: #f05a3e; --metric-impressions: #8b5cf6; --metric-ctr: #ec4899; --metric-position: #0ea5e9; }
+[data-theme="dark"][data-skin="orbitra"] { --metric-clicks: #f05a3e; --metric-impressions: #a78bfa; --metric-ctr: #f472b6; --metric-position: #38bdf8; }
+[data-skin="cobalt"] { --metric-clicks: #0070d1; --metric-impressions: #6e56cf; --metric-ctr: #00a88f; --metric-position: #f5a623; }
+[data-theme="dark"][data-skin="cobalt"] { --metric-clicks: #53b1ff; --metric-impressions: #9f8cf0; --metric-ctr: #2fd4b4; --metric-position: #ffbe55; }
+[data-skin="indigo"] { --metric-clicks: #5865f2; --metric-impressions: #eb459e; --metric-ctr: #23a55a; --metric-position: #f0b232; }
+[data-theme="dark"][data-skin="indigo"] { --metric-clicks: #7984f5; --metric-impressions: #f47fbf; --metric-ctr: #57f287; --metric-position: #fee75c; }
+[data-skin="canary"] { --metric-clicks: #1c1c1e; --metric-impressions: #d39e00; --metric-ctr: #2f80ed; --metric-position: #eb5757; }
+[data-theme="dark"][data-skin="canary"] { --metric-clicks: #ffd02f; --metric-impressions: #a78bfa; --metric-ctr: #4fd1c5; --metric-position: #ff8a65; }
+[data-skin="parchment"] { --metric-clicks: #141413; --metric-impressions: #cf4500; --metric-ctr: #2b7a78; --metric-position: #b08d57; }
+[data-theme="dark"][data-skin="parchment"] { --metric-clicks: #f3f0ee; --metric-impressions: #f37338; --metric-ctr: #5fb3a1; --metric-position: #d4b483; }
+[data-skin="forest"] { --metric-clicks: #114d32; --metric-impressions: #7cb342; --metric-ctr: #00897b; --metric-position: #c58a1d; }
+[data-theme="dark"][data-skin="forest"] { --metric-clicks: #3ccf86; --metric-impressions: #b5e48c; --metric-ctr: #4dd0e1; --metric-position: #f2b84b; }
+[data-skin="neon"] { --metric-clicks: #4d8a0c; --metric-impressions: #7c3aed; --metric-ctr: #0891b2; --metric-position: #db2777; }
+[data-theme="dark"][data-skin="neon"] { --metric-clicks: #a3e635; --metric-impressions: #c084fc; --metric-ctr: #22d3ee; --metric-position: #f472b6; }
+[data-skin="terminal"] { --metric-clicks: #0b7f43; --metric-impressions: #a66f00; --metric-ctr: #0a6fa8; --metric-position: #b0306a; }
+[data-theme="dark"][data-skin="terminal"] { --metric-clicks: #35f08a; --metric-impressions: #f0c23b; --metric-ctr: #5ec8ff; --metric-position: #ff6b9a; }
+[data-skin="aurora"] { --metric-clicks: #0277b6; --metric-impressions: #6d28d9; --metric-ctr: #0d9488; --metric-position: #db2777; }
+[data-theme="dark"][data-skin="aurora"] { --metric-clicks: #7dd3fc; --metric-impressions: #a78bfa; --metric-ctr: #5eead4; --metric-position: #f9a8d4; }
+
 @keyframes aurora-drift {
   from { background-position: 0% 0%; }
   to   { background-position: 100% 100%; }

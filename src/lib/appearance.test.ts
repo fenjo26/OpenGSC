@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { APPEARANCE_BOOT_SCRIPT, SKINS, sanitizeAppearance, tint, MV } from "./appearance";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { APPEARANCE_BOOT_SCRIPT, SKINS, SKIN_METRICS, metricColors, sanitizeAppearance, tint, MV } from "./appearance";
 
 test("sanitizeAppearance keeps a known palette and #rrggbb picks for known metrics only", () => {
   assert.deepEqual(
@@ -27,4 +29,22 @@ test("sanitizeAppearance keeps a known skin and drops an unknown one", () => {
 
 test("the boot script lists every non-default skin, so a stored skin paints before hydration", () => {
   for (const { id } of SKINS) if (id !== "opengsc") assert.ok(APPEARANCE_BOOT_SCRIPT.includes(`"${id}"`), id);
+});
+
+test("globals.css carries every skin's metric colours exactly as SKIN_METRICS defines them", () => {
+  const css = readFileSync(path.join(__dirname, "../app/globals.css"), "utf8");
+  for (const [skin, halves] of Object.entries(SKIN_METRICS)) {
+    for (const half of ["light", "dark"] as const) {
+      const sel = half === "light" ? `[data-skin="${skin}"]` : `[data-theme="dark"][data-skin="${skin}"]`;
+      const v = halves[half];
+      const line = `${sel} { --metric-clicks: ${v.clicks}; --metric-impressions: ${v.impressions}; --metric-ctr: ${v.ctr}; --metric-position: ${v.position}; }`;
+      assert.ok(css.includes(line), `${skin} ${half} out of step with globals.css`);
+    }
+  }
+});
+
+test("metricColors: the colour-blind palette beats the skin, the default skin keeps the standard set", () => {
+  assert.equal(metricColors("terminal", "cvd", true).clicks, "#56b4e9");
+  assert.equal(metricColors("opengsc", "standard", false).clicks, "#3b82f6");
+  assert.equal(metricColors("orbitra", "standard", true).clicks, "#f05a3e");
 });
