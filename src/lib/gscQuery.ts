@@ -50,6 +50,9 @@ export interface GscQueryOpts {
   rowLimit?: number;
   // e.g. [{ dimension: 'query', operator: 'equals', expression: 'buy shoes' }]
   filters?: { dimension: string; operator: string; expression: string }[];
+  /** Search Analytics `scope`, sent as given: "generativeAi" = generative AI features only
+   *  (API addition of December 2026). Omitted = overall performance, Google's default. */
+  scope?: string;
 }
 
 /** One Search Analytics row as Google returns it (keys, clicks, impressions, ctr, position). */
@@ -60,12 +63,15 @@ export interface GscStatusResult<T> {
   /** Why every linked account failed — null when Google answered. "quota" outranks
    *  "unreachable": it is transient, and it is the one the UI must explain (issue #38). */
   failure: GscFailure | null;
+  /** Google's own message for that failure, e.g. "Request contains an invalid argument." */
+  detail?: string;
 }
 
 // T defaults to the real row type: without the default every untyped caller (queryGsc,
 // queryGscStrict) got `unknown[]` after the #38 refactor and stopped type-checking.
 async function queryGscOnce<T = GscRow>(accounts: GscAccount[], siteUrl: string, opts: GscQueryOpts): Promise<GscStatusResult<T>> {
   let failure: GscFailure | null = null;
+  let detail: string | undefined;
   for (const account of accounts) {
     try {
       const oauth2 = makeOAuth2(account);
@@ -81,15 +87,20 @@ async function queryGscOnce<T = GscRow>(accounts: GscAccount[], siteUrl: string,
           ...(opts.filters?.length
             ? { dimensionFilterGroups: [{ filters: opts.filters }] }
             : {}),
+          // Newer than the googleapis typings; the client sends the body as JSON, as is.
+          ...(opts.scope ? { scope: opts.scope } : {}),
         },
       });
       return { rows: (res.data.rows ?? []) as T[], failure: null };
     } catch (err) {
       const f = classifyGscFailure(err);
-      if (failure !== "quota") failure = f;
+      if (failure !== "quota") {
+        failure = f;
+        detail = err instanceof Error ? err.message : String(err);
+      }
     }
   }
-  return { rows: [] as T[], failure };
+  return { rows: [] as T[], failure, detail };
 }
 
 // Try each linked account until one successfully queries GSC for the given siteUrl.

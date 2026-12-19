@@ -32,7 +32,8 @@ import { google } from "googleapis";
 // anyone noticed. Imported rather than read at runtime: the bundler inlines the string, so the
 // route gains no filesystem access and nothing to trace.
 import pkg from "../../../package.json";
-import { getUserGoogleAccounts, makeOAuth2, queryGsc, isoDaysAgo } from "@/lib/gscQuery";
+import { getUserGoogleAccounts, makeOAuth2, queryGscWithStatus, isoDaysAgo } from "@/lib/gscQuery";
+import { GENERATIVE_AI_SCOPE, explicitRange, liveScope } from "./liveQuery";
 import {
   type McpTool, type ToolCost,
   lim, pct, r1, resolveSite, resolveSites, siteArg, siteOrAllArg,
@@ -599,16 +600,23 @@ const CORE_TOOLS: McpTool[] = [
     name: "query_gsc_live",
     cost: "quota",
     description:
-      "LIVE Google Search Console query (calls Google's Search Analytics API through the user's own OAuth token — free, but uses Google's daily quota; prefer get_search_performance for query/page data that's already synced). Use this when you need dimensions the local store doesn't have: country, device, date, or their combinations.",
+      "LIVE Google Search Console query (calls Google's Search Analytics API through the user's own OAuth token — free, but uses Google's daily quota; prefer get_search_performance for query/page data that's already synced). Use this when you need dimensions the local store doesn't have: country, device, date, or their combinations. For an exact window pass startDate and endDate instead of days. scope \"generativeAi\" returns clicks, impressions and CTR from generative AI features only (AI Overviews, AI Mode; data from 2026-05-18) — no query dimension, no position.",
     inputSchema: {
       type: "object",
       properties: {
         site: siteArg,
-        days: { type: "number", description: "Lookback window in days (default 28, max 480)" },
+        days: { type: "number", description: "Lookback window in days (default 28, max 480); ignored when startDate/endDate are given" },
+        startDate: { type: "string", description: "First day, YYYY-MM-DD, included. Pass with endDate; overrides days." },
+        endDate: { type: "string", description: "Last day, YYYY-MM-DD, included. Pass with startDate." },
         dimensions: {
           type: "array",
           items: { type: "string", enum: ["query", "page", "country", "device", "date"] },
           description: "GSC dimensions to group by, e.g. [\"country\"] or [\"query\",\"device\"] (default [\"country\"])",
+        },
+        scope: {
+          type: "string",
+          enum: [GENERATIVE_AI_SCOPE],
+          description: "\"generativeAi\": generative AI features only (no query dimension, no position). Omit for overall.",
         },
         limit: { type: "number", description: "Max rows (default 50, max 250)" },
       },
@@ -616,23 +624,36 @@ const CORE_TOOLS: McpTool[] = [
     },
     handler: async (userId, args) => {
       const site = await resolveSite(userId, args.site);
-      const days = Math.min(480, Math.max(1, parseInt(String(args.days ?? 28), 10) || 28));
       const dims = (Array.isArray(args.dimensions) && args.dimensions.length ? args.dimensions : ["country"])
         .map(String).filter(d => ["query", "page", "country", "device", "date"].includes(d)).slice(0, 3);
+      // An explicit range wins over `days`: the tool used to drop it and answer the last 28 days.
+      const range = explicitRange(args.startDate, args.endDate);
+      const scope = liveScope(args.scope, dims);
+      const days = range?.days ?? Math.min(480, Math.max(1, parseInt(String(args.days ?? 28), 10) || 28));
+      const startDate = range?.startDate ?? isoDaysAgo(days);
+      const endDate = range?.endDate ?? isoDaysAgo(0);
       const accounts = await getUserGoogleAccounts(userId);
       if (!accounts.length) throw new Error("No Google account connected to this instance.");
-      const rows = await queryGsc(accounts, site.siteId, {
-        startDate: isoDaysAgo(days), endDate: isoDaysAgo(0),
-        dimensions: dims, rowLimit: lim(args.limit, 50, 250),
+      const res = await queryGscWithStatus(accounts, site.siteId, {
+        startDate, endDate, dimensions: dims, rowLimit: lim(args.limit, 50, 250), scope,
       });
+      // Said out loud: an empty list used to stand for both "no data" and "Google refused".
+      if (res.failure) throw new Error(`Google Search Console did not answer (${res.failure}): ${res.detail ?? "no detail given"}`);
       return {
         site: site.url,
         days,
+        startDate,
+        endDate,
+        ...(scope ? { scope } : {}),
         dimensions: dims,
-        rows: rows.map(r => ({
-          keys: r.keys, clicks: r.clicks ?? 0, impressions: r.impressions ?? 0,
-          ctrPercent: pct(r.ctr ?? 0), avgPosition: r1(r.position ?? 0),
+        rows: res.rows.map(r => ({
+          keys: r.keys, clicks: r.clicks ?? 0, impressions: r.impressions ?? 0, ctrPercent: pct(r.ctr ?? 0),
+          // Google gives no position for generative AI features; a 0 would read as a rank.
+          ...(scope ? {} : { avgPosition: r1(r.position ?? 0) }),
         })),
+        ...(scope && !res.rows.length
+          ? { note: "Google returned no rows: no generative AI impressions for this property and period (data starts 2026-05-18)." }
+          : {}),
       };
     },
   },
