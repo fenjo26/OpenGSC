@@ -38,7 +38,7 @@ docker compose pull
 docker compose up -d
 ```
 
-To stay on a specific release instead of `latest`, set `OPENGSC_VERSION=1.19.0` in `.env`.
+To stay on a specific release instead of `latest`, set `OPENGSC_VERSION=1.20.0` in `.env`.
 
 ### Windows and macOS
 

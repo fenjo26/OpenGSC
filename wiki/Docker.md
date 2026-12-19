@@ -23,7 +23,7 @@ Open `http://localhost:3000` (or your `NEXTAUTH_URL`) and sign in. See [First Lo
 
 **Windows:** the same commands work in PowerShell (type `curl.exe`; plain `curl` is an alias there), or download the two files in a browser and save the template as `.env`. No Node, database server or build tools on the host.
 
-To stay on one release instead of `latest`, set `OPENGSC_VERSION=1.19.0` in `.env`.
+To stay on one release instead of `latest`, set `OPENGSC_VERSION=1.20.0` in `.env`.
 
 ## Quick start: build from source
 
