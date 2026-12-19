@@ -31,7 +31,7 @@ import { readFileSync } from "node:fs";
  * module nobody has checked.
  */
 const PROVIDER_MODULES: { file: string; providers: string }[] = [
-  { file: "src/lib/llm.ts", providers: "anthropic, openai, gemini, openrouter, zai, deepseek, qwen, kimi, cheaperinference, kie, custom" },
+  { file: "src/lib/llm.ts", providers: "anthropic, openai, gemini, openrouter, zai, deepseek, qwen, kimi, cheaperinference, omniroute, kie, custom" },
   { file: "src/lib/seo/serp.ts", providers: "serper, dataforseo, scrapingrobot" },
   { file: "src/lib/seo/goanyapi.ts", providers: "goanyapi" },
   { file: "src/lib/seo/jsonseo.ts", providers: "jsonseo" },
@@ -45,7 +45,7 @@ const PROVIDER_MODULES: { file: string; providers: string }[] = [
   { file: "src/lib/seo/llmMentions.ts", providers: "dataforseo" },
   { file: "src/lib/seo/kieImages.ts", providers: "kie" },
   { file: "src/lib/seo/zaiImages.ts", providers: "zai" },
-  { file: "src/app/api/seo/models/route.ts", providers: "anthropic, zai, openai, openrouter, cheaperinference, gemini, kimi, deepseek" },
+  { file: "src/app/api/seo/models/route.ts", providers: "anthropic, zai, openai, openrouter, cheaperinference, omniroute, gemini, kimi, deepseek" },
   { file: "src/app/api/linkwatch/run/route.ts", providers: "ahrefs" },
   { file: "src/app/api/indexing/neural/route.ts", providers: "neuralindexer" },
   { file: "src/app/api/indexing/neural/check/route.ts", providers: "neuralindexer" },

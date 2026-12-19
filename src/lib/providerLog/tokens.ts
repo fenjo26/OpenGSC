@@ -42,7 +42,7 @@ function anthropicShape(data: unknown): Pick<Usage, "promptTokens" | "completion
 }
 
 // prompt_tokens / completion_tokens — the OpenAI chat-completions dialect, shared verbatim by
-// deepseek, qwen, cheaperinference, kimi and custom gateways (llm.ts:418, 528, 561, 610).
+// deepseek, qwen, cheaperinference, omniroute, kimi and custom gateways (llm.ts:418, 528, 561, 610).
 function openAiShape(data: unknown): Pick<Usage, "promptTokens" | "completionTokens"> {
   const d = data as UsageViews | null | undefined;
   return { promptTokens: num(d?.usage?.prompt_tokens), completionTokens: num(d?.usage?.completion_tokens) };
@@ -83,6 +83,7 @@ export function usageFrom(provider: string, data: unknown): Usage {
     case "qwen":
     case "kimi":
     case "cheaperinference":
+    case "omniroute":
     // Ollama's OpenAI-compatibility layer reports usage in the same shape (verified against
     // ollama.com: prompt_tokens / completion_tokens). Left in `default` it logged nulls, so the
     // provider log showed no token counts at all for the app's DEFAULT provider.

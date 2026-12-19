@@ -8,7 +8,7 @@ test("anthropic reports input and output tokens", () => {
 });
 
 test("the openai family reports prompt and completion tokens", () => {
-  for (const p of ["openai", "deepseek", "qwen", "zai", "kimi", "cheaperinference", "custom"]) {
+  for (const p of ["openai", "deepseek", "qwen", "zai", "kimi", "cheaperinference", "omniroute", "custom"]) {
     assert.deepEqual(usageFrom(p, { usage: { prompt_tokens: 1, completion_tokens: 2 } }),
       { promptTokens: 1, completionTokens: 2, costUsd: null }, p);
   }

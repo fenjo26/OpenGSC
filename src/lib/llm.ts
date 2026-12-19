@@ -5,7 +5,7 @@
 // used to be written in four places that then aged apart. Anything the user chose arrives as
 // `modelOverride` and wins outright.
 
-import { defaultModelFor, isOllamaCloud, ollamaChatModel, ollamaEndpoint, ollamaVisionModel } from '@/lib/providerDefaults';
+import { defaultModelFor, isOllamaCloud, ollamaChatModel, ollamaEndpoint, ollamaVisionModel, OMNIROUTE_LOCAL_BASE_URL } from '@/lib/providerDefaults';
 // One row per outbound request. The unit that gets logged is the fetch, not the function call:
 // openrouter below fires a second, separately billed request when a route rejects `reasoning`,
 // and a logger sitting at the tail of this function would have recorded one of the two.
@@ -132,6 +132,8 @@ export function supportsTemperature(provider: string, model?: string): boolean {
   // `temperature` to a GPT-5.x route and got a 400 back that named a parameter the user never
   // typed — the same class of failure the openrouter check exists to prevent.
   if (provider === 'cheaperinference' && /^(gpt-5|o[1-9])/.test(m)) return false;
+  // OmniRoute ids carry its own provider alias (`cx/gpt-6-luna`, `openai/gpt-5.6`) or are bare.
+  if (provider === 'omniroute' && /(^|\/)(gpt-[5-9]|o[1-9])/.test(m)) return false;
   return true;
 }
 
@@ -743,7 +745,7 @@ async function fetchLLMOnce(
       finishReason = data?.choices?.[0]?.finish_reason;
       text = openAiText(data);
       closeCall(call, data, orModel);
-    } else if (provider === 'cheaperinference') {
+    } else if (provider === 'cheaperinference' || provider === 'omniroute') {
       // Cheaper Inference — an OpenAI-compatible gateway that ranks provider routes by price and
       // fails over down that ranking, so one id can be served by several upstreams.
       //
@@ -757,8 +759,12 @@ async function fetchLLMOnce(
       // provider. Guessing one for an id whose upstream can change between calls trades a known
       // problem for an unpredictable 400. The model picker labels reasoning models instead, so
       // the outline step can be kept off them deliberately.
-      const ciModel = modelOverride ?? defaultModelFor('cheaperinference');
-      const ciRoot = (baseUrl || 'https://api.cheaperinference.com/v1').replace(/\/+$/, '');
+      //
+      // OmniRoute (self-hosted router: combos such as `free-text` fail over across providers)
+      // shares this branch — same OpenAI dialect, same reasons for `max_tokens` and no
+      // `reasoning`. Only its root differs: no public endpoint, so empty = a local instance.
+      const ciModel = modelOverride ?? defaultModelFor(provider);
+      const ciRoot = (baseUrl || (provider === 'omniroute' ? OMNIROUTE_LOCAL_BASE_URL : 'https://api.cheaperinference.com/v1')).replace(/\/+$/, '');
       const { res, call } = await loggedFetch(`${ciRoot}/chat/completions`, {
         method: 'POST', signal: sig,
         headers: { 'Authorization': `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
@@ -766,11 +772,11 @@ async function fetchLLMOnce(
       }, { provider, model: ciModel, attempt });
       if (!res.ok) {
         const bodyText = await res.text().catch(() => '');
-        console.error('[LLM] cheaperinference', res.status, bodyText);
+        console.error(`[LLM] ${provider}`, res.status, bodyText);
         // 402 is this gateway's own signal and deserves to survive the trip: it means the wallet
         // is empty, not that the request was wrong, and retrying it burns three attempts on a
         // condition only the account owner can clear.
-        const detail = extractErrorDetail('cheaperinference', res.status, bodyText);
+        const detail = extractErrorDetail(provider, res.status, bodyText);
         call.finish({ error: detail, responseBody: bodyText });
         return { text: null, retryable: retryableStatus(res.status), retryAfterMs: retryAfterFrom(res, res.status), errorDetail: detail };
       }
@@ -983,7 +989,7 @@ export async function fetchLLMVision(
       const data = await res.json();
       text = data.candidates?.[0]?.content?.parts?.[0]?.text ?? '';
       closeCall(call, data, gModel);
-    } else if (provider === 'openai' || provider === 'openrouter' || provider === 'custom' || provider === 'ollama' || provider === 'kimi' || provider === 'deepseek' || provider === 'qwen' || provider === 'cheaperinference') {
+    } else if (provider === 'openai' || provider === 'openrouter' || provider === 'custom' || provider === 'ollama' || provider === 'kimi' || provider === 'deepseek' || provider === 'qwen' || provider === 'cheaperinference' || provider === 'omniroute') {
       const dataUrl = `data:${mimeType};base64,${b64}`;
       const content = [
         { type: 'text', text: prompt },
@@ -996,6 +1002,7 @@ export async function fetchLLMVision(
       if (provider === 'qwen') { url = `${(baseUrl || 'https://dashscope.aliyuncs.com/compatible-mode/v1').replace(/\/+$/, '')}/chat/completions`; model = modelOverride ?? defaultModelFor('qwen', 'vision'); tokenParam = 'max_tokens'; }
       if (provider === 'openrouter') { url = `${(baseUrl || 'https://openrouter.ai/api/v1').replace(/\/+$/, '')}/chat/completions`; model = modelOverride ?? defaultModelFor('openrouter', 'vision'); tokenParam = 'max_tokens'; }
       if (provider === 'cheaperinference') { url = `${(baseUrl || 'https://api.cheaperinference.com/v1').replace(/\/+$/, '')}/chat/completions`; model = modelOverride ?? defaultModelFor('cheaperinference', 'vision'); tokenParam = 'max_tokens'; }
+      if (provider === 'omniroute') { url = `${(baseUrl || OMNIROUTE_LOCAL_BASE_URL).replace(/\/+$/, '')}/chat/completions`; model = modelOverride ?? defaultModelFor('omniroute', 'vision'); tokenParam = 'max_tokens'; }
       if (provider === 'kimi') { url = `${(baseUrl || 'https://api.moonshot.ai/v1').replace(/\/+$/, '')}/chat/completions`; model = modelOverride ?? defaultModelFor('kimi', 'vision'); tokenParam = 'max_tokens'; }
       if (provider === 'custom') {
         const root = (baseUrl || '').replace(/\/+$/, '');

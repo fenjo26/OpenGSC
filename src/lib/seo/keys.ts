@@ -19,10 +19,10 @@ export function getAiCreds(): { provider: string; apiKey: string } {
 // lib/llm.ts. That is exactly what had happened to `deepseek` and `qwen`: Settings → AI has a
 // card for each, the key mirrors and restores fine, llm.ts routes them, and the only thing
 // stopping a user from choosing one for the outline step was their absence from this array.
-export const AI_PROVIDER_IDS = ["anthropic", "openai", "gemini", "openrouter", "cheaperinference", "zai", "kimi", "kie", "deepseek", "qwen", "custom", "ollama"] as const;
+export const AI_PROVIDER_IDS = ["anthropic", "openai", "gemini", "openrouter", "cheaperinference", "omniroute", "zai", "kimi", "kie", "deepseek", "qwen", "custom", "ollama"] as const;
 export const AI_PROVIDER_NAMES: Record<string, string> = {
   anthropic: "Anthropic", openai: "OpenAI", gemini: "Google Gemini", openrouter: "OpenRouter",
-  cheaperinference: "Cheaper Inference", zai: "Z.AI", kimi: "Kimi (Moonshot AI)", kie: "Kie.ai (GPT-5.5)",
+  cheaperinference: "Cheaper Inference", omniroute: "OmniRoute", zai: "Z.AI", kimi: "Kimi (Moonshot AI)", kie: "Kie.ai (GPT-5.5)",
   deepseek: "DeepSeek", qwen: "Qwen (Alibaba Cloud)", custom: "Custom (OpenAI-compatible)",
   ollama: "Ollama",
 };

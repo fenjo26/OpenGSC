@@ -30,6 +30,10 @@ const DEFAULTS: Record<string, ProviderDefault> = {
   // the same id can be served by different upstreams call to call. Luna is its cheapest
   // vision-capable text model, which is what a default is for.
   cheaperinference: { chat: "gpt-5.6-luna", vision: "gpt-5.6-luna" },
+  // OmniRoute is a self-hosted router: its catalogue is whatever providers and combos the
+  // operator connected, so no fixed id is guaranteed to exist. `auto` is the one id every
+  // OmniRoute instance answers — it builds a virtual combo from the connected providers.
+  omniroute:  { chat: "auto",                      vision: "auto" },
   kimi:       { chat: "kimi-k3",                   vision: "kimi-k3" },
   kie:        { chat: "gpt-5-5",                   vision: "gpt-5-5" },
   deepseek:   { chat: "deepseek-v4-flash",         vision: "deepseek-v4-flash" },
@@ -68,6 +72,13 @@ export const OLLAMA_CLOUD_BASE_URL = "https://ollama.com/v1";
 // The loopback daemon. Keyless by design (a default local install has no auth), which stays a
 // supported configuration — it is just no longer the ASSUMED one: a stored key means Cloud.
 export const OLLAMA_LOCAL_BASE_URL = "http://127.0.0.1:11434/v1";
+
+/**
+ * OmniRoute's own default listen address. OmniRoute is self-hosted, so there is no public
+ * "official" endpoint: a remote instance is reached by putting its URL (…/v1) in the card's
+ * endpoint field, and this is only what an EMPTY field means — an OmniRoute on the same host.
+ */
+export const OMNIROUTE_LOCAL_BASE_URL = "http://localhost:20128/v1";
 
 /**
  * Back-compat alias. Older call sites read this as "the Ollama endpoint when none is stored",

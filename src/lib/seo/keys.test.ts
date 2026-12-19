@@ -257,7 +257,7 @@ test("keyed providers keep their old readiness rule and defaults", () => {
   assert.equal(defaultModelFor("anthropic"), "claude-haiku-4-5-20251001");
   assert.equal(defaultModelFor("openai"), "gpt-5.6-luna");
   assert.equal(defaultModelFor("custom"), ""); // still no invented id for an unknown catalogue
-  assert.deepEqual(AI_PROVIDER_IDS.slice(0, 10), ["anthropic", "openai", "gemini", "openrouter", "cheaperinference", "zai", "kimi", "kie", "deepseek", "qwen"]);
+  assert.deepEqual(AI_PROVIDER_IDS.slice(0, 11), ["anthropic", "openai", "gemini", "openrouter", "cheaperinference", "omniroute", "zai", "kimi", "kie", "deepseek", "qwen"]);
 });
 
 test("isOllamaCloud distinguishes Cloud from a self-hosted daemon", () => {

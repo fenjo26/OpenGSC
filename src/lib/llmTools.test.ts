@@ -33,7 +33,7 @@ test("each provider speaks one of four wire formats", () => {
   assert.equal(wireFor("zai"), "openai");
   assert.equal(wireFor("gemini"), "gemini");
   assert.equal(wireFor("kie"), "kie");
-  for (const p of ["openai", "openrouter", "deepseek", "qwen", "kimi", "custom", "ollama", "cheaperinference"]) assert.equal(wireFor(p), "openai", p);
+  for (const p of ["openai", "openrouter", "deepseek", "qwen", "kimi", "custom", "ollama", "cheaperinference", "omniroute"]) assert.equal(wireFor(p), "openai", p);
 });
 
 test("OpenAI-compatible history: tool calls with string arguments, results by call id", () => {

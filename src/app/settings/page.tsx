@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
-import { defaultModelFor, OLLAMA_CLOUD_BASE_URL, OLLAMA_LOCAL_BASE_URL } from "@/lib/providerDefaults";
+import { defaultModelFor, OLLAMA_CLOUD_BASE_URL, OLLAMA_LOCAL_BASE_URL, OMNIROUTE_LOCAL_BASE_URL } from "@/lib/providerDefaults";
 import { readChartTypePref, writeChartTypePref } from "@/lib/chartCandles";
 import TeamMembersPanel from "@/components/TeamMembersPanel";
 import {
@@ -1268,6 +1268,17 @@ const AI_PROVIDERS = [
     logo: "C",
   },
   {
+    id: "omniroute",
+    name: "OmniRoute",
+    model: "auto",
+    placeholder: "sk-...",
+    hint: "Your self-hosted OmniRoute router (OpenAI-compatible). Put its URL ending in /v1 in the endpoint field, a key from OmniRoute → API Manager here, then pick a combo (e.g. free-text) or a model id from the list",
+    docsUrl: "https://omniroute.online",
+    docsLabel: "omniroute.online",
+    color: "#E11D48",
+    logo: "O",
+  },
+  {
     id: "zai",
     name: "Z.AI",
     model: "GLM-4.5-Air",
@@ -1334,6 +1345,7 @@ const OFFICIAL_ENDPOINTS: Record<string, string> = {
   gemini: "https://generativelanguage.googleapis.com",
   openrouter: "https://openrouter.ai/api/v1",
   cheaperinference: "https://api.cheaperinference.com/v1",
+  omniroute: OMNIROUTE_LOCAL_BASE_URL,
   kimi: "https://api.moonshot.ai/v1",
   kie: "https://api.kie.ai",
   deepseek: "https://api.deepseek.com",

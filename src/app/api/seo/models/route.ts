@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { workspaceUserId } from "@/lib/team/workspace";
 import { loggedFetch } from "@/lib/providerLog/log";
-import { ollamaEndpoint } from "@/lib/providerDefaults";
+import { ollamaEndpoint, OMNIROUTE_LOCAL_BASE_URL } from "@/lib/providerDefaults";
 
 // POST /api/seo/models  { provider, apiKey, baseUrl? }
 // Fetches the live model list from the provider's API (server-side to avoid CORS).
@@ -47,6 +47,7 @@ type CheaperInferenceModel = {
   provider?: string;
   owned_by?: string;
 };
+type OmniRouteModel = { id: string; name?: string; owned_by?: string };
 type GeminiModel = { name: string; displayName?: string; supportedGenerationMethods?: string[] };
 type IdModel = { id: string };
 
@@ -161,6 +162,29 @@ async function listModels(provider: string, apiKey: string, baseUrl?: string): P
     call.finish();
     const arr: CheaperInferenceModel[] = data.data ?? data.models ?? [];
     return arr.map((m) => ({ id: String(m.id), label: ciLabel(m) })).filter((m) => m.id);
+  }
+
+  if (provider === "omniroute") {
+    // Self-hosted router: the catalogue is the operator's connected providers PLUS their combos
+    // (`owned_by: "combo"`, e.g. `free-text`), which fail over across models and are usually what
+    // a generation step should run on — so they go first. Embedding / rerank / speech / image-only
+    // ids are dropped: the chat endpoint this app calls rejects them.
+    const root = (baseUrl || "").replace(/\/+$/, "") || OMNIROUTE_LOCAL_BASE_URL;
+    const { res, call } = await loggedFetch(`${root}/models`, {
+      headers: { Authorization: `Bearer ${apiKey}` }, signal: timeout,
+    }, { provider: "omniroute" });
+    if (!res.ok) {
+      call.finish({ error: `omniroute ${res.status}` });
+      throw new Error(`omniroute ${res.status}`);
+    }
+    const data = await res.json();
+    call.finish();
+    const arr: OmniRouteModel[] = data.data ?? data.models ?? [];
+    const isCombo = (m: OmniRouteModel) => m.owned_by === "combo";
+    return arr
+      .filter((m) => m?.id && !/(embed|rerank|tts|whisper|transcri|dall-e|imagen|gpt-image)/i.test(String(m.id)))
+      .sort((a, b) => Number(isCombo(b)) - Number(isCombo(a)) || String(a.id).localeCompare(String(b.id)))
+      .map((m) => ({ id: String(m.id), label: isCombo(m) ? `${m.id} — combo` : String(m.id) }));
   }
 
   if (provider === "gemini") {

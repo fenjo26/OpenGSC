@@ -22,7 +22,7 @@
 // and chatWithTools() returns one assistant turn in that same shape, so the agent
 // (lib/assistant/agent.ts) never sees a provider difference.
 
-import { defaultModelFor, ollamaChatModel, ollamaEndpoint } from "@/lib/providerDefaults";
+import { defaultModelFor, ollamaChatModel, ollamaEndpoint, OMNIROUTE_LOCAL_BASE_URL } from "@/lib/providerDefaults";
 import { loggedFetch, type CallHandle } from "@/lib/providerLog/log";
 import { usageFrom, type Usage } from "@/lib/providerLog/tokens";
 import {
@@ -144,6 +144,7 @@ export function endpointFor(provider: string, apiKey: string, baseUrl: string | 
   if (provider === "zai") url = `${zaiRoot(baseUrl)}/chat/completions`;
   if (provider === "openrouter") url = "https://openrouter.ai/api/v1/chat/completions";
   if (provider === "cheaperinference") url = `${(baseUrl || "https://api.cheaperinference.com/v1").replace(/\/+$/, "")}/chat/completions`;
+  if (provider === "omniroute") url = `${(baseUrl || OMNIROUTE_LOCAL_BASE_URL).replace(/\/+$/, "")}/chat/completions`;
   if (provider === "kimi") url = `${(baseUrl || "https://api.moonshot.ai/v1").replace(/\/+$/, "")}/chat/completions`;
   if (provider === "custom" || provider === "ollama") {
     const root = (provider === "ollama" ? ollamaEndpoint(apiKey, baseUrl) : (baseUrl || "")).replace(/\/+$/, "");
