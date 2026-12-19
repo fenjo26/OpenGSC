@@ -3,6 +3,32 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [1.21.0] — 2026-12-19
+
+**Database:** no schema changes. No new settings and no new Google permissions.
+
+### Added — Appearance and themes
+
+- **Ten themes, each a light and a dark pair** (Settings → Preferences → Appearance): OpenGSC's own, plus nine ported from Orbitra — Orbitra (coral, graphite at night), Cobalt, Indigo, Canary, Parchment, Forest, Neon, Terminal (scanlines and a CRT vignette at night) and Aurora (a drifting glow). A theme sets the background, cards, buttons, the header and the colours of the charts: clicks take its accent, as in Orbitra. The day/night switch keeps the theme and only changes its half.
+- **Auto mode** next to Dark and Light: follows the operating system and switches live when it does, without a reload.
+- **Colour-blind safe palette** (Okabe–Ito): stays distinguishable under protanopia, deuteranopia and tritanopia; growth and decline turn blue and vermillion instead of green and red, and the CTR and position lines get their own dash pattern.
+- **Your own colour for any metric**, and a live preview with **View as** — the preview seen with each type of colour blindness.
+- Applied before the first paint, stored per browser. Guide: [Appearance and Themes](https://github.com/fenjo26/OpenGSC/wiki/Appearance-and-Themes).
+
+### Added — AI and MCP
+
+- **OmniRoute as an AI provider:** a self-hosted, OpenAI-compatible router; its combos (e.g. free ones) appear first in the model picker, and an empty endpoint means a local instance.
+- **MCP `query_gsc_live`:** explicit `startDate` / `endDate`, the `generativeAi` scope (AI Overviews and AI Mode only), and Google's own error instead of an empty list when it refuses.
+
+### Changed
+
+- **Bing and Yandex are refreshed after the automatic sync** — the 7-day, 28-day and 3-month views, once a day; other periods still update with Sync Data.
+
+### Fixed
+
+- **Large properties no longer exhaust memory during sync:** GSC rows are written in 1,000-row chunks instead of one call carrying ~150k rows.
+- Text on accent-coloured buttons stays readable on light accents, and accent tints follow the theme instead of a fixed blue.
+
 ## [1.20.0] — 2026-12-19
 
 **Database:** no schema changes. No new settings and no new Google permissions.
