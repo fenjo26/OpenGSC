@@ -378,7 +378,7 @@ export default function IndexerQueuePage() {
               padding: "10px",
               borderRadius: "8px",
               background: "var(--color-accent-blue)",
-              color: "#fff",
+              color: "var(--color-on-accent)",
               fontSize: "13px",
               fontWeight: 600,
               border: "none",
@@ -443,7 +443,7 @@ export default function IndexerQueuePage() {
                 gap: "6px",
                 padding: "6px 10px",
                 background: "transparent",
-                border: "1px solid rgba(41,151,255,0.3)",
+                border: "1px solid color-mix(in srgb, var(--color-accent-blue) 30%, transparent)",
                 borderRadius: "6px",
                 color: "var(--color-accent-blue)",
                 fontSize: "12px",
@@ -452,7 +452,7 @@ export default function IndexerQueuePage() {
                 transition: "all 0.15s",
                 opacity: redistributing ? 0.6 : 1,
               }}
-              onMouseOver={e => { if (!redistributing) e.currentTarget.style.background = "rgba(41,151,255,0.07)"; }}
+              onMouseOver={e => { if (!redistributing) e.currentTarget.style.background = "color-mix(in srgb, var(--color-accent-blue) 7%, transparent)"; }}
               onMouseOut={e => { e.currentTarget.style.background = "transparent"; }}
             >
               <Shuffle size={12} className={redistributing === "all" ? "spin" : undefined} />
@@ -547,7 +547,7 @@ export default function IndexerQueuePage() {
                     cursor: "pointer",
                     transition: "all 0.15s",
                   }}
-                  onMouseOver={e => { if (!redistributing) { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.background = "rgba(41,151,255,0.1)"; } }}
+                  onMouseOver={e => { if (!redistributing) { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.background = "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)"; } }}
                   onMouseOut={e => { e.currentTarget.style.color = "var(--color-text-tertiary)"; e.currentTarget.style.background = "transparent"; }}
                 >
                   <Shuffle size={11} className={redistributing === d.domainId ? "spin" : undefined} />
@@ -668,7 +668,7 @@ export default function IndexerQueuePage() {
                             color: "var(--color-text-tertiary)",
                             transition: "all 0.15s"
                           }}
-                          onMouseOver={e => { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.background = "rgba(41,151,255,0.08)"; }}
+                          onMouseOver={e => { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.background = "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)"; }}
                           onMouseOut={e => { e.currentTarget.style.color = "var(--color-text-tertiary)"; e.currentTarget.style.background = "transparent"; }}
                         >
                           <Search size={13} />

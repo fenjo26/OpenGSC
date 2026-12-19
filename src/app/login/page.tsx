@@ -466,7 +466,7 @@ function MemberSignIn({ t, passwordOnly }: { t: (key: string) => string; passwor
       </button>
     </div>
     {error && <span style={{ fontSize: 12, color: "var(--color-accent-red)" }}>{t("loginMemberFailed")}</span>}
-    <button type="submit" disabled={busy} style={{ padding: "10px 14px", borderRadius: 9, border: 0, background: "var(--color-accent-blue)", color: "#fff", fontSize: 14, fontWeight: 650, cursor: "pointer" }}>
+    <button type="submit" disabled={busy} style={{ padding: "10px 14px", borderRadius: 9, border: 0, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 14, fontWeight: 650, cursor: "pointer" }}>
       {busy ? "…" : t("loginMemberSubmit")}
     </button>
     {!passwordOnly && <span style={{ fontSize: 11, color: "var(--color-text-secondary)", textAlign: "center" }}>{t("loginMemberHint")}</span>}

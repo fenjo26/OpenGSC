@@ -69,4 +69,4 @@ export default function JoinPage() {
 
 const label: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 5, fontSize: 12, fontWeight: 650, color: "var(--color-text-secondary)" };
 const hint: React.CSSProperties = { fontSize: 12, lineHeight: 1.55, color: "var(--color-text-secondary)", margin: 0, display: "flex", gap: 6, alignItems: "center" };
-const primary: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px 16px", borderRadius: 9, border: 0, background: "var(--color-accent-blue)", color: "#fff", fontSize: 14, fontWeight: 700, cursor: "pointer" };
+const primary: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8, padding: "11px 16px", borderRadius: 9, border: 0, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 14, fontWeight: 700, cursor: "pointer" };

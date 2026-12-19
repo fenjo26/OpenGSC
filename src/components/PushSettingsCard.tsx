@@ -265,7 +265,7 @@ export default function PushSettingsCard() {
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
           {!support.denied && !enabledHere && (
             <button type="button" onClick={enable} disabled={!!busy}
-              style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "8px 14px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "12px", fontWeight: 600, cursor: "pointer", opacity: busy ? 0.5 : 1 }}>
+              style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "8px 14px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "12px", fontWeight: 600, cursor: "pointer", opacity: busy ? 0.5 : 1 }}>
               <BellRing size={13} /> {busy === "enable" ? "…" : t("pwaPushEnable")}
             </button>
           )}

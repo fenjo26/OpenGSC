@@ -26,7 +26,7 @@ function OptionCard({ active, title, sub, onClick }: { active: boolean; title: s
     <button onClick={onClick} style={{
       textAlign: "left", padding: "13px 15px", borderRadius: "10px", cursor: "pointer",
       border: `1.5px solid ${active ? "var(--color-accent-blue)" : "var(--color-border)"}`,
-      background: active ? "rgba(41,151,255,0.08)" : "var(--color-bg)",
+      background: active ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "var(--color-bg)",
       transition: "all 0.12s", width: "100%",
     }}>
       <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--color-text-primary)", marginBottom: sub ? "2px" : 0 }}>{title}</div>

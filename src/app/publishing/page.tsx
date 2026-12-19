@@ -50,7 +50,7 @@ export default function PublishingPage() {
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <div style={{
             width: 38, height: 38, borderRadius: "10px",
-            background: "rgba(41,151,255,0.12)", border: "1px solid rgba(41,151,255,0.3)",
+            background: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 30%, transparent)",
             display: "flex", alignItems: "center", justifyContent: "center",
           }}>
             <Newspaper size={20} color="var(--color-accent-blue)" />

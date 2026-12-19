@@ -445,7 +445,7 @@ export default function SeoTextDetail({ item: initial }: { item: HistoryItem }) 
                   <div style={{ display: "flex", flexDirection: "column", gap: "8px", maxHeight: "calc(100vh - 230px)", overflow: "auto", borderTop: "1px solid var(--color-border)", paddingTop: "10px" }}>
                     {artHeadings.map((h, i) => (
                       <div key={i} style={{ display: "flex", gap: "8px", alignItems: "flex-start", paddingLeft: h.level === "H3" ? "14px" : h.level === "H4" ? "26px" : 0 }}>
-                        <span style={{ fontSize: "9px", fontWeight: 700, padding: "2px 5px", borderRadius: "4px", flexShrink: 0, background: h.level === "H1" ? "var(--color-bg)" : h.level === "H2" ? "rgba(41,151,255,0.12)" : "rgba(52,199,89,0.14)", color: h.level === "H1" ? "var(--color-text-secondary)" : h.level === "H2" ? "var(--color-accent-blue)" : "var(--color-accent-green)" }}>{h.level}</span>
+                        <span style={{ fontSize: "9px", fontWeight: 700, padding: "2px 5px", borderRadius: "4px", flexShrink: 0, background: h.level === "H1" ? "var(--color-bg)" : h.level === "H2" ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "rgba(52,199,89,0.14)", color: h.level === "H1" ? "var(--color-text-secondary)" : h.level === "H2" ? "var(--color-accent-blue)" : "var(--color-accent-green)" }}>{h.level}</span>
                         <span style={{ fontSize: "12px", color: h.level === "H3" ? "var(--color-text-secondary)" : "var(--color-text-primary)", lineHeight: 1.4, fontWeight: h.level === "H1" ? 700 : 400 }}>{h.text}</span>
                       </div>
                     ))}
@@ -631,7 +631,7 @@ function FactCheck({ item, setItem, article, t, autoStart }: {
   return (
     <div>
       {running && (
-        <div style={{ marginBottom: "14px", padding: "10px 14px", borderRadius: "8px", background: "rgba(41,151,255,0.06)", border: "1px solid rgba(41,151,255,0.2)", fontSize: "13px", color: "var(--color-text-secondary)", display: "flex", alignItems: "center", gap: "9px" }}>
+        <div style={{ marginBottom: "14px", padding: "10px 14px", borderRadius: "8px", background: "color-mix(in srgb, var(--color-accent-blue) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 20%, transparent)", fontSize: "13px", color: "var(--color-text-secondary)", display: "flex", alignItems: "center", gap: "9px" }}>
           <Loader2 size={15} className="spin" color="var(--color-accent-blue)" /> {t("seoFcChecking")} {progress.done}/{progress.total}
         </div>
       )}

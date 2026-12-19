@@ -118,7 +118,7 @@ export default function PublishingConnections({ siteId, onChanged }: { siteId: s
                 <span style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "6px", background: "var(--color-bg)", color: "var(--color-text-secondary)" }}>{def?.name ?? c.platform}</span>
                 {/* The type badge is the respin permission made visible: external_platform
                     (blue) may adapt, everything else publishes its own text as-is. */}
-                <span title={t("pubTypeHint")} style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "6px", background: c.connectionType === "external_platform" ? "rgba(41,151,255,0.12)" : "var(--color-bg)", color: c.connectionType === "external_platform" ? "var(--color-accent-blue)" : "var(--color-text-secondary)" }}>
+                <span title={t("pubTypeHint")} style={{ fontSize: "11px", fontWeight: 700, padding: "2px 8px", borderRadius: "6px", background: c.connectionType === "external_platform" ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "var(--color-bg)", color: c.connectionType === "external_platform" ? "var(--color-accent-blue)" : "var(--color-text-secondary)" }}>
                   {typeLabel(c.connectionType)}
                 </span>
                 <StatusChip status={c.status} />
@@ -195,4 +195,4 @@ export default function PublishingConnections({ siteId, onChanged }: { siteId: s
 
 const miniLabel: React.CSSProperties = { fontSize: "11px", fontWeight: 600, color: "var(--color-text-secondary)", marginBottom: "4px" };
 const btnGhost: React.CSSProperties = { display: "flex", alignItems: "center", gap: "6px", padding: "7px 12px", borderRadius: "8px", border: "1px solid var(--color-border)", background: "var(--color-bg)", color: "var(--color-text-secondary)", fontSize: "12px", fontWeight: 600, cursor: "pointer", flexShrink: 0 };
-const btnPrimary: React.CSSProperties = { display: "flex", alignItems: "center", gap: "7px", padding: "8px 16px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "13px", fontWeight: 600, cursor: "pointer" };
+const btnPrimary: React.CSSProperties = { display: "flex", alignItems: "center", gap: "7px", padding: "8px 16px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: "pointer" };

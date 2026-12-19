@@ -400,7 +400,7 @@ export default function AuditsPage() {
               padding: "7px 14px", borderRadius: "8px", fontSize: "12px", fontWeight: on ? 700 : 500, cursor: "pointer",
               border: `1px solid ${on ? "var(--color-accent-blue)" : "var(--color-border)"}`,
               background: on ? "var(--color-accent-blue)" : "transparent",
-              color: on ? "#fff" : "var(--color-text-secondary)",
+              color: on ? "var(--color-on-accent)" : "var(--color-text-secondary)",
             }}>
               {t(label)}
             </button>
@@ -426,7 +426,7 @@ export default function AuditsPage() {
                 <button key={f.key} onClick={() => setStatus(f.key)} style={{
                   padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: on ? 700 : 500, cursor: "pointer",
                   border: "none", background: on ? "var(--color-accent-blue)" : "transparent",
-                  color: on ? "#fff" : "var(--color-text-secondary)",
+                  color: on ? "var(--color-on-accent)" : "var(--color-text-secondary)",
                 }}>
                   {t(f.labelKey as Parameters<typeof t>[0])} ({f.count})
                 </button>
@@ -753,7 +753,7 @@ function pageBtn(disabled: boolean, active?: boolean): React.CSSProperties {
     borderRadius: "8px", fontSize: "12px", fontWeight: active ? 700 : 500, cursor: disabled ? "default" : "pointer",
     border: `1px solid ${active ? "var(--color-accent-blue)" : "var(--color-border)"}`,
     background: active ? "var(--color-accent-blue)" : "var(--color-bg)",
-    color: active ? "#fff" : disabled ? "var(--color-text-tertiary)" : "var(--color-text-secondary)",
+    color: active ? "var(--color-on-accent)" : disabled ? "var(--color-text-tertiary)" : "var(--color-text-secondary)",
     opacity: disabled ? 0.5 : 1,
   };
 }
@@ -771,6 +771,6 @@ function actionBtn(disabled?: boolean): React.CSSProperties {
 function primaryBtn(disabled?: boolean): React.CSSProperties {
   return {
     ...actionBtn(disabled),
-    border: "none", background: disabled ? "var(--color-border)" : "var(--color-accent-blue)", color: disabled ? "var(--color-text-tertiary)" : "#fff",
+    border: "none", background: disabled ? "var(--color-border)" : "var(--color-accent-blue)", color: disabled ? "var(--color-text-tertiary)" : "var(--color-on-accent)",
   };
 }

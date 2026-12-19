@@ -458,7 +458,7 @@ export default function RewritePage() {
               </span>
             )}
             {v.repaired && (
-              <span title={t("rwRepairedHint" as never)} style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "11px", fontWeight: 700, padding: "2px 9px", borderRadius: "20px", color: "#2997ff", background: "rgba(41,151,255,0.12)" }}>
+              <span title={t("rwRepairedHint" as never)} style={{ display: "inline-flex", alignItems: "center", gap: "4px", fontSize: "11px", fontWeight: 700, padding: "2px 9px", borderRadius: "20px", color: "#2997ff", background: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" }}>
                 <Wrench size={11} /> {t("rwRepaired" as never)}
               </span>
             )}

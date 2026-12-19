@@ -8,7 +8,7 @@ import type { CSSProperties } from "react";
 
 export const btnPrimary: CSSProperties = {
   display: "inline-flex", alignItems: "center", gap: 7, padding: "8px 16px", borderRadius: 9,
-  border: "none", background: "var(--color-accent-blue)", color: "#fff",
+  border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)",
   fontSize: 13, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
 };
 

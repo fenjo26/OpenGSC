@@ -17,8 +17,11 @@
 
 export type MetricKey = "clicks" | "impressions" | "ctr" | "position";
 export type Palette = "standard" | "cvd";
+/** A colour scheme with a light and a dark half; "opengsc" is the app's own (no data-skin). */
+export type Skin = "opengsc" | "orbitra" | "cobalt" | "indigo" | "canary" | "parchment" | "forest" | "neon" | "terminal" | "aurora";
 
 export interface Appearance {
+  skin: Skin;
   palette: Palette;
   /** Per-metric overrides, #rrggbb. Absent = the palette's own colour. */
   colors: Partial<Record<MetricKey, string>>;
@@ -66,16 +69,41 @@ export const SWATCHES = [
   "#3b82f6", "#8b5cf6", "#10b981", "#f59e0b", "#ef4444", "#ec4899", "#14b8a6", "#a3e635",
 ];
 
+
+/**
+ * The schemes, in the order the settings page shows them. Thumb colours are [page, card, accent,
+ * text] for each half — kept in step with the [data-skin] blocks in globals.css (generated from
+ * Orbitra's index.css). "decor" marks the two with an effect of their own.
+ */
+export const SKINS: { id: Skin; decor?: boolean }[] = [
+  { id: "opengsc" }, { id: "orbitra" }, { id: "cobalt" }, { id: "indigo" }, { id: "canary" },
+  { id: "parchment" }, { id: "forest" }, { id: "neon" }, { id: "terminal", decor: true }, { id: "aurora", decor: true },
+];
+export const SKIN_THUMBS: Record<Skin, { light: string[]; dark: string[] }> = {
+  opengsc: { light: ["#f5f5f7", "#ffffff", "#0066cc", "#1d1d1f"], dark: ["#000000", "#1c1c1e", "#2997ff", "#f5f5f7"] },
+  orbitra: { light: ["#f4f5f7", "#ffffff", "#f05a3e", "#111111"], dark: ["#121417", "#1a1d21", "#f05a3e", "#f5f5f5"] },
+  cobalt: { light: ["#f3f3f3", "#ffffff", "#0070d1", "#000000"], dark: ["#000000", "#121314", "#0070d1", "#ffffff"] },
+  indigo: { light: ["#f2f3f5", "#ffffff", "#5865f2", "#1e1f22"], dark: ["#0a0d3a", "#1e2353", "#5865f2", "#ffffff"] },
+  canary: { light: ["#f7f8fa", "#ffffff", "#1c1c1e", "#1c1c1e"], dark: ["#161719", "#1c1c1e", "#ffd02f", "#ffffff"] },
+  parchment: { light: ["#f3f0ee", "#fcfbfa", "#141413", "#141413"], dark: ["#141413", "#1e1e1d", "#fcfbfa", "#f3f0ee"] },
+  forest: { light: ["#f4f7f6", "#ffffff", "#114d32", "#1a1a1a"], dark: ["#0b1310", "#111c17", "#3ccf86", "#e4efe8"] },
+  neon: { light: ["#f6f7f2", "#ffffff", "#4d8a0c", "#050505"], dark: ["#000000", "#121212", "#a3e635", "#ffffff"] },
+  terminal: { light: ["#eef3ed", "#f9fbf8", "#0b7f43", "#0c2116"], dark: ["#05070a", "#0a0e13", "#35f08a", "#cfe9da"] },
+  aurora: { light: ["#f2f6fc", "#ffffff", "#0277b6", "#0d1a2e"], dark: ["#070b18", "#0c1224", "#7dd3fc", "#e6edf7"] },
+};
+const SKIN_IDS = new Set<string>(SKINS.map(x => x.id));
+
 export const STORAGE_KEY = "opengsc_appearance";
-export const DEFAULT_APPEARANCE: Appearance = { palette: "standard", colors: {} };
+export const DEFAULT_APPEARANCE: Appearance = { skin: "opengsc", palette: "standard", colors: {} };
 
 const HEX = /^#[0-9a-f]{6}$/i;
 
 /** Anything that is not a known palette or a #rrggbb for a known metric is dropped. */
 export function sanitizeAppearance(input: unknown): Appearance {
-  const out: Appearance = { palette: "standard", colors: {} };
+  const out: Appearance = { skin: "opengsc", palette: "standard", colors: {} };
   if (!input || typeof input !== "object") return out;
-  const o = input as { palette?: unknown; colors?: unknown };
+  const o = input as { skin?: unknown; palette?: unknown; colors?: unknown };
+  if (typeof o.skin === "string" && SKIN_IDS.has(o.skin)) out.skin = o.skin as Skin;
   if (o.palette === "cvd") out.palette = "cvd";
   if (o.colors && typeof o.colors === "object") {
     for (const m of METRIC_KEYS) {
@@ -95,6 +123,8 @@ export function readAppearance(): Appearance {
 /** Paint an appearance onto an element (the page root, or a preview box). */
 export function applyAppearance(a: Appearance, el: HTMLElement = document.documentElement) {
   el.setAttribute("data-palette", a.palette);
+  if (a.skin === "opengsc") el.removeAttribute("data-skin");
+  else el.setAttribute("data-skin", a.skin);
   for (const m of METRIC_KEYS) {
     const c = a.colors[m];
     if (c) el.style.setProperty(`--metric-${m}`, c);
@@ -109,7 +139,7 @@ export function saveAppearance(a: Appearance) {
 }
 
 /**
- * Inline <head> script: theme + appearance before the first paint, so a colour-blind user
+ * Inline <head> script: theme, skin and palette before the first paint, so a colour-blind user
  * never sees a flash of red and green. Mirrors ThemeContext ("theme" key, dark by default)
  * and applyAppearance(); written defensively because it runs before any of our code.
  */
@@ -117,6 +147,7 @@ export const APPEARANCE_BOOT_SCRIPT = `(function(){try{var d=document.documentEl
 d.setAttribute("data-theme",localStorage.getItem("theme")==="light"?"light":"dark");
 var a=JSON.parse(localStorage.getItem("${STORAGE_KEY}")||"null")||{};
 d.setAttribute("data-palette",a.palette==="cvd"?"cvd":"standard");
+if(typeof a.skin==="string"&&${JSON.stringify(SKINS.map(x=>x.id).filter(x=>x!=="opengsc"))}.indexOf(a.skin)>=0)d.setAttribute("data-skin",a.skin);
 var c=a.colors||{},k=["clicks","impressions","ctr","position"];
 for(var i=0;i<k.length;i++){var v=c[k[i]];if(typeof v==="string"&&/^#[0-9a-f]{6}$/i.test(v))d.style.setProperty("--metric-"+k[i],v);}
 }catch(e){}})();`;

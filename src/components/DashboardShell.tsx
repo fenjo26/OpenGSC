@@ -491,12 +491,12 @@ function isNavActive(item: NavItem, pathname: string | null): boolean {
 
 function navAccent(key: string): { color: string; bg: string } {
   if (key === "seo-tools") return { color: "var(--color-accent-purple)", bg: "rgba(191,90,242,0.12)" };
-  if (key === "indexer") return { color: "var(--color-accent-blue)", bg: "rgba(41,151,255,0.12)" };
+  if (key === "indexer") return { color: "var(--color-accent-blue)", bg: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" };
   if (key === "digest") return { color: "var(--color-accent-green, #34c759)", bg: "rgba(52,199,89,0.12)" };
   if (key === "drops") return { color: "var(--color-accent-orange, #ff9f0a)", bg: "rgba(255,159,10,0.12)" };
   if (key === "serpmon") return { color: "var(--color-accent-teal, #30b0c7)", bg: "rgba(48,176,199,0.12)" };
   if (key === "magiclinks") return { color: "var(--color-accent-purple, #7c3aed)", bg: "rgba(124,58,237,0.12)" };
-  return { color: "var(--color-accent-blue)", bg: "rgba(59,130,246,0.12)" };
+  return { color: "var(--color-accent-blue)", bg: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" };
 }
 
 // ─── NavLinks component for top navigation ────────────────────────────────────

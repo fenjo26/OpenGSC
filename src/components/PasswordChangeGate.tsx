@@ -105,7 +105,7 @@ export default function PasswordChangeGate() {
       </span>}
 
       <button type="submit" disabled={busy || form.newPassword.length < 12}
-        style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "10px 14px", borderRadius: 9, border: 0, background: "var(--color-accent-blue)", color: "#fff", fontSize: 14, fontWeight: 650, cursor: "pointer" }}>
+        style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "10px 14px", borderRadius: 9, border: 0, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 14, fontWeight: 650, cursor: "pointer" }}>
         {busy ? <Loader2 className="spin" size={15} /> : null} {t("passwordChangeSubmit")}
       </button>
 

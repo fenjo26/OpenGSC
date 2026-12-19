@@ -236,7 +236,7 @@ export default function KeywordDrawer({ keywordId, onClose }: {
                 <button onClick={() => void loadCompare()} disabled={!selA || !selB || selA === selB || cmpBusy}
                   style={{
                     padding: "6px 14px", borderRadius: 8, border: "none", cursor: "pointer",
-                    background: "var(--color-accent-blue)", color: "#fff", fontSize: 12.5, fontWeight: 600,
+                    background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 12.5, fontWeight: 600,
                     opacity: !selA || !selB || selA === selB || cmpBusy ? 0.5 : 1,
                     display: "inline-flex", alignItems: "center", gap: 6,
                   }}>

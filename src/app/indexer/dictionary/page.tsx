@@ -262,7 +262,7 @@ export default function IndexerDictionaryPage() {
                 padding: "10px",
                 borderRadius: "8px",
                 background: "var(--color-accent-blue)",
-                color: "#fff",
+                color: "var(--color-on-accent)",
                 fontSize: "13px",
                 fontWeight: 600,
                 border: "none",

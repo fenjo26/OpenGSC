@@ -786,7 +786,7 @@ export default function SiteAuditPanel({ siteDbId }: { siteDbId: string }) {
             </button>
           )}
           {!guest && <button onClick={() => start()} disabled={starting || !!active}
-            style={{ display: "inline-flex", alignItems: "center", gap: "7px", padding: "10px 16px", borderRadius: "9px", border: "none", background: active ? "rgba(255,255,255,0.08)" : "var(--color-accent-blue)", color: active ? "var(--color-text-secondary)" : "#fff", fontSize: "13px", fontWeight: 600, cursor: active ? "default" : "pointer" }}>
+            style={{ display: "inline-flex", alignItems: "center", gap: "7px", padding: "10px 16px", borderRadius: "9px", border: "none", background: active ? "rgba(255,255,255,0.08)" : "var(--color-accent-blue)", color: active ? "var(--color-text-secondary)" : "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: active ? "default" : "pointer" }}>
             {running
               ? <><Loader2 size={14} className="spin" /> {t("auditRunning")} ({running.pagesCrawled})</>
               : queued

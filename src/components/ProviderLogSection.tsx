@@ -182,7 +182,7 @@ export default function ProviderLogSection() {
               {rows.map((r, i) => (
                 <Fragment key={r.id}>
                   <tr onClick={() => void toggle(r)}
-                    style={{ borderBottom: "1px solid var(--color-border)", cursor: "pointer", background: expanded === r.id ? "rgba(41,151,255,0.05)" : i % 2 === 1 ? "rgba(128,128,128,0.03)" : "transparent" }}>
+                    style={{ borderBottom: "1px solid var(--color-border)", cursor: "pointer", background: expanded === r.id ? "color-mix(in srgb, var(--color-accent-blue) 5%, transparent)" : i % 2 === 1 ? "rgba(128,128,128,0.03)" : "transparent" }}>
                     <td style={{ ...td, color: "var(--color-text-secondary)" }}>
                       <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
                         {expanded === r.id ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
@@ -223,7 +223,7 @@ export default function ProviderLogSection() {
                     </td>
                   </tr>
                   {expanded === r.id && (
-                    <tr style={{ borderBottom: "1px solid var(--color-border)", background: "rgba(41,151,255,0.03)" }}>
+                    <tr style={{ borderBottom: "1px solid var(--color-border)", background: "color-mix(in srgb, var(--color-accent-blue) 3%, transparent)" }}>
                       <td colSpan={7} style={{ padding: "12px 14px" }}>
                         <div style={{ fontSize: "11.5px", color: "var(--color-text-secondary)", fontFamily: "monospace", wordBreak: "break-all", marginBottom: "8px" }}>{r.endpoint}</div>
                         {r.error && (

@@ -163,7 +163,7 @@ export default function DigestPage() {
     cursor: "pointer",
     transition: "all 0.15s",
     background: active ? "var(--color-accent-blue)" : "rgba(255,255,255,0.06)",
-    color: active ? "#fff" : "var(--color-text-secondary)",
+    color: active ? "var(--color-on-accent)" : "var(--color-text-secondary)",
   });
 
   const actionBtn = (primary: boolean, disabled: boolean): React.CSSProperties => ({
@@ -178,7 +178,7 @@ export default function DigestPage() {
     cursor: disabled ? "not-allowed" : "pointer",
     opacity: disabled ? 0.5 : 1,
     background: primary ? "var(--color-accent-blue)" : "var(--color-card)",
-    color: primary ? "#fff" : "var(--color-text-primary)",
+    color: primary ? "var(--color-on-accent)" : "var(--color-text-primary)",
     transition: "all 0.15s",
   });
 

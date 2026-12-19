@@ -508,8 +508,8 @@ export default function OutlinePage() {
                   <span key={intent} style={{
                     fontSize: "11px", fontWeight: 700, padding: "4px 11px", borderRadius: "20px",
                     color: i === 0 ? "var(--color-accent-blue)" : "var(--color-text-secondary)",
-                    background: i === 0 ? "rgba(41,151,255,0.1)" : "transparent",
-                    border: `1px solid ${i === 0 ? "rgba(41,151,255,0.35)" : "var(--color-border)"}`,
+                    background: i === 0 ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent",
+                    border: `1px solid ${i === 0 ? "color-mix(in srgb, var(--color-accent-blue) 35%, transparent)" : "var(--color-border)"}`,
                   }}>
                     {t(INTENT_KEY[intent] || "seoIntentInfo")}{sorted.length > 1 ? ` (${n})` : ""}
                   </span>
@@ -530,8 +530,8 @@ export default function OutlinePage() {
                 <div key={s.url} onClick={() => toggle(s.url)} style={{
                   display: "grid", gridTemplateColumns: gridCols, gap: "10px", alignItems: "center",
                   padding: "10px 11px", borderRadius: "8px", cursor: "pointer",
-                  background: on ? "rgba(41,151,255,0.08)" : "transparent",
-                  border: `1px solid ${on ? "rgba(41,151,255,0.3)" : "var(--color-border)"}`,
+                  background: on ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "transparent",
+                  border: `1px solid ${on ? "color-mix(in srgb, var(--color-accent-blue) 30%, transparent)" : "var(--color-border)"}`,
                 }}>
                   <div style={{
                     width: 18, height: 18, borderRadius: "5px",

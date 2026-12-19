@@ -410,7 +410,7 @@ function MarketInput({ initialValue, onSave, onCancel, placeholder }: {
       <button
         disabled={!valid}
         onClick={e => { e.stopPropagation(); onSave(value.trim()); }}
-        style={{ padding: "5px 10px", borderRadius: "7px", border: "none", background: valid ? "var(--color-accent-blue)" : "var(--color-border)", color: "#fff", fontSize: "13px", fontWeight: 600, cursor: valid ? "pointer" : "default", flexShrink: 0 }}
+        style={{ padding: "5px 10px", borderRadius: "7px", border: "none", background: valid ? "var(--color-accent-blue)" : "var(--color-border)", color: "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: valid ? "pointer" : "default", flexShrink: 0 }}
       >✓</button>
       <button
         onClick={e => { e.stopPropagation(); onCancel(); }}
@@ -452,7 +452,7 @@ function TagInput({ initialValue, onSave, onCancel, placeholder }: {
       />
       <button
         onClick={e => { e.stopPropagation(); onSave(value); }}
-        style={{ padding: "5px 10px", borderRadius: "7px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "13px", fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
+        style={{ padding: "5px 10px", borderRadius: "7px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
       >✓</button>
       <button
         onClick={e => { e.stopPropagation(); onCancel(); }}
@@ -1978,8 +1978,8 @@ function PortfolioPageContent() {
                     title={isActive ? t("tagFilterRemove") : t("tagFilterApply")}
                     onClick={e => { e.preventDefault(); e.stopPropagation(); setActiveTag(isActive ? null : tag); }}
                     style={{fontSize:"10px",fontWeight:600,padding:"2px 6px",borderRadius:"4px",whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"80px",cursor:"pointer",transition:"all 0.15s",
-                      background: isActive ? "var(--color-accent-blue)" : "rgba(0,102,204,0.10)",
-                      color:      isActive ? "#fff" : "var(--color-accent-blue)",
+                      background: isActive ? "var(--color-accent-blue)" : "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)",
+                      color:      isActive ? "var(--color-on-accent)" : "var(--color-accent-blue)",
                       outline:    isActive ? "2px solid var(--color-accent-blue)" : "none",
                       outlineOffset: "1px",
                     }}>
@@ -1992,7 +1992,7 @@ function PortfolioPageContent() {
                     title={t("tagMoreHint").replace("{list}", rest.join(", "))}
                     onClick={e => { e.preventDefault(); e.stopPropagation(); setEditingTagSiteId(site.id); }}
                     style={{fontSize:"10px",fontWeight:600,padding:"2px 6px",borderRadius:"4px",whiteSpace:"nowrap",cursor:"pointer",flexShrink:0,transition:"all 0.15s",
-                      background:"rgba(0,102,204,0.10)",color:"var(--color-accent-blue)"}}>
+                      background:"color-mix(in srgb, var(--color-accent-blue) 10%, transparent)",color:"var(--color-accent-blue)"}}>
                     +{rest.length}
                   </span>
                 )] : []),

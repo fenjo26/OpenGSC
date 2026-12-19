@@ -139,7 +139,7 @@ function ConfirmBlock({ pending, busy, onConfirm, t }: { pending: PendingCall[];
         <button
           type="button" disabled={busy || keptCount === 0} onClick={() => onConfirm(true, pending.filter(p => skipped[p.id]).map(p => p.id))}
           data-testid="asst-approve"
-          style={{ padding: "6px 14px", borderRadius: 8, border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: 12, fontWeight: 600, cursor: busy || keptCount === 0 ? "default" : "pointer", opacity: busy || keptCount === 0 ? 0.6 : 1 }}
+          style={{ padding: "6px 14px", borderRadius: 8, border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 12, fontWeight: 600, cursor: busy || keptCount === 0 ? "default" : "pointer", opacity: busy || keptCount === 0 ? 0.6 : 1 }}
         >
           {t("asstConfirmRun")}
         </button>
@@ -333,7 +333,7 @@ export default function AssistantPanel(props: PanelProps) {
           if (m.type === "user") {
             return (
               <div key={i} style={{ display: "flex", justifyContent: "flex-end" }}>
-                <div data-testid="asst-user-msg" style={{ maxWidth: "88%", whiteSpace: "pre-wrap", overflowWrap: "anywhere", padding: "7px 11px", borderRadius: "14px 14px 4px 14px", background: "var(--color-accent-blue)", color: "#fff" }}>
+                <div data-testid="asst-user-msg" style={{ maxWidth: "88%", whiteSpace: "pre-wrap", overflowWrap: "anywhere", padding: "7px 11px", borderRadius: "14px 14px 4px 14px", background: "var(--color-accent-blue)", color: "var(--color-on-accent)" }}>
                   {m.text}
                 </div>
               </div>
@@ -400,7 +400,7 @@ export default function AssistantPanel(props: PanelProps) {
           />
           <button
             type="button" onClick={submit} disabled={busy || !input.trim()} title={t("asstSend")} aria-label={t("asstSend")} data-testid="asst-send"
-            style={{ width: 36, height: 36, borderRadius: 10, border: "none", background: "var(--color-accent-blue)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: busy || !input.trim() ? "default" : "pointer", opacity: busy || !input.trim() ? 0.6 : 1, flexShrink: 0 }}
+            style={{ width: 36, height: 36, borderRadius: 10, border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", display: "flex", alignItems: "center", justifyContent: "center", cursor: busy || !input.trim() ? "default" : "pointer", opacity: busy || !input.trim() ? 0.6 : 1, flexShrink: 0 }}
           >
             <Send size={15} />
           </button>

@@ -273,7 +273,7 @@ export default function PublishDialog({ historyId, fallbackTitle, fallbackMarkdo
             <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", padding: "8px 0" }}>{t("publishNoConnections")}</div>
           )}
           {connections?.map(c => (
-            <label key={c.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 10px", border: "1px solid var(--color-border)", borderRadius: "8px", marginBottom: "6px", cursor: "pointer", background: selected.has(c.id) ? "rgba(41,151,255,0.06)" : "transparent" }}>
+            <label key={c.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 10px", border: "1px solid var(--color-border)", borderRadius: "8px", marginBottom: "6px", cursor: "pointer", background: selected.has(c.id) ? "color-mix(in srgb, var(--color-accent-blue) 6%, transparent)" : "transparent" }}>
               <input type="checkbox" checked={selected.has(c.id)} onChange={() => toggle(c.id)} />
               <span style={{ flex: 1, minWidth: 0 }}>
                 <span style={{ display: "block", fontSize: "13px", fontWeight: 600, color: "var(--color-text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{c.label}</span>
@@ -532,4 +532,4 @@ export function StatusChip({ status }: { status: string }) {
 }
 
 const btnGhost: React.CSSProperties = { display: "flex", alignItems: "center", gap: "6px", padding: "8px 13px", borderRadius: "8px", border: "1px solid var(--color-border)", background: "var(--color-bg)", color: "var(--color-text-secondary)", fontSize: "12px", fontWeight: 600, cursor: "pointer", textDecoration: "none" };
-const btnPrimary: React.CSSProperties = { display: "flex", alignItems: "center", gap: "7px", padding: "8px 16px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "13px", fontWeight: 600, cursor: "pointer", textDecoration: "none" };
+const btnPrimary: React.CSSProperties = { display: "flex", alignItems: "center", gap: "7px", padding: "8px 16px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: "pointer", textDecoration: "none" };

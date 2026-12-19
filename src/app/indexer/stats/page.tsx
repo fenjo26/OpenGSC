@@ -214,8 +214,8 @@ export default function IndexerStatsPage() {
         <div style={{
           padding: "12px 16px",
           borderRadius: "8px",
-          background: "rgba(41,151,255,0.1)",
-          border: "1px solid rgba(41,151,255,0.2)",
+          background: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--color-accent-blue) 20%, transparent)",
           color: "var(--color-accent-blue)",
           fontSize: "13px",
           display: "flex",
@@ -234,7 +234,7 @@ export default function IndexerStatsPage() {
         gap: "16px"
       }}>
         {[
-          { key: "google", label: "Google", val: data?.summary.google ?? 0, color: "var(--color-accent-blue)", bg: "rgba(41,151,255,0.08)" },
+          { key: "google", label: "Google", val: data?.summary.google ?? 0, color: "var(--color-accent-blue)", bg: "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" },
           { key: "yandex", label: "Yandex", val: data?.summary.yandex ?? 0, color: "var(--color-accent-red)", bg: "rgba(255,69,58,0.08)" },
           { key: "bing", label: "Bing", val: data?.summary.bing ?? 0, color: "var(--color-accent-orange)", bg: "rgba(255,159,10,0.08)" },
           { key: "mailru", label: "Mail.ru", val: data?.summary.mailru ?? 0, color: "var(--color-text-secondary)", bg: "rgba(142,142,147,0.08)" },
@@ -315,7 +315,7 @@ export default function IndexerStatsPage() {
             width: "54px",
             height: "54px",
             borderRadius: "50%",
-            background: "rgba(41,151,255,0.1)",
+            background: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",

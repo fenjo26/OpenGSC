@@ -188,7 +188,7 @@ export default function ContentOperationsPage() {
         </div>
       </div>
 
-      <div style={{ padding: "12px 14px", borderRadius: 10, border: "1px solid rgba(41,151,255,.25)", background: "rgba(41,151,255,.07)", color: "var(--color-text-secondary)", fontSize: 12, lineHeight: 1.55, display: "flex", gap: 9 }}>
+      <div style={{ padding: "12px 14px", borderRadius: 10, border: "1px solid color-mix(in srgb, var(--color-accent-blue) 25%, transparent)", background: "color-mix(in srgb, var(--color-accent-blue) 7%, transparent)", color: "var(--color-text-secondary)", fontSize: 12, lineHeight: 1.55, display: "flex", gap: 9 }}>
         <ShieldCheck size={17} color="var(--color-accent-blue)" style={{ flexShrink: 0 }} />
         <span>{t("contentOpsBoundary")}</span>
       </div>
@@ -265,7 +265,7 @@ function CreateIdea({ history, onCreated, t }: { history: HistoryItem[]; onCreat
 
 function OperationRow({ operation, active, onClick, t }: { operation: Operation; active: boolean; onClick: () => void; t: (k: string) => string }) {
   const color = STATUS_COLORS[operation.status] || "#8e8e93";
-  return <button onClick={onClick} style={{ width: "100%", textAlign: "left", padding: "13px 15px", border: 0, borderBottom: "1px solid var(--color-border)", background: active ? "rgba(41,151,255,.07)" : "transparent", cursor: "pointer", display: "flex", gap: 10, alignItems: "center" }}>
+  return <button onClick={onClick} style={{ width: "100%", textAlign: "left", padding: "13px 15px", border: 0, borderBottom: "1px solid var(--color-border)", background: active ? "color-mix(in srgb, var(--color-accent-blue) 7%, transparent)" : "transparent", cursor: "pointer", display: "flex", gap: 10, alignItems: "center" }}>
     <span style={{ width: 8, height: 8, borderRadius: "50%", background: color, flexShrink: 0 }} />
     <span style={{ flex: 1, minWidth: 0 }}><span style={{ display: "block", fontSize: 13, fontWeight: 650, color: "var(--color-text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{operation.title}</span><span style={{ display: "block", marginTop: 3, fontSize: 11, color }}>{t(STATUS_KEYS[operation.status] || "contentOpsStatusIdea")}</span></span>
     <ChevronRight size={14} color="var(--color-text-tertiary)" />
@@ -474,7 +474,7 @@ const subStyle: React.CSSProperties = { fontSize: 13, color: "var(--color-text-s
 const sectionTitle: React.CSSProperties = { display: "flex", alignItems: "center", gap: 7, fontSize: 14, fontWeight: 700, color: "var(--color-text-primary)", margin: "0 0 8px" };
 const hintStyle: React.CSSProperties = { fontSize: 12, lineHeight: 1.5, color: "var(--color-text-secondary)", margin: "0 0 11px" };
 const labelStyle: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 5, fontSize: 11, fontWeight: 650, color: "var(--color-text-secondary)" };
-const primaryButton: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "8px 13px", borderRadius: 8, border: 0, background: "var(--color-accent-blue)", color: "#fff", fontSize: 12, fontWeight: 700, cursor: "pointer" };
+const primaryButton: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "8px 13px", borderRadius: 8, border: 0, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 12, fontWeight: 700, cursor: "pointer" };
 const ghostButton: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 7, padding: "8px 13px", borderRadius: 8, border: "1px solid var(--color-border)", background: "var(--color-bg)", color: "var(--color-text-primary)", fontSize: 12, fontWeight: 650, cursor: "pointer" };
 const iconButton: React.CSSProperties = { display: "inline-flex", alignItems: "center", justifyContent: "center", padding: 7, borderRadius: 7, border: "1px solid var(--color-border)", background: "var(--color-bg)", color: "var(--color-text-secondary)", cursor: "pointer" };
-function tabButton(active: boolean): React.CSSProperties { return { ...ghostButton, color: active ? "#fff" : "var(--color-text-secondary)", background: active ? "var(--color-accent-blue)" : "var(--color-card)", borderColor: active ? "var(--color-accent-blue)" : "var(--color-border)" }; }
+function tabButton(active: boolean): React.CSSProperties { return { ...ghostButton, color: active ? "var(--color-on-accent)" : "var(--color-text-secondary)", background: active ? "var(--color-accent-blue)" : "var(--color-card)", borderColor: active ? "var(--color-accent-blue)" : "var(--color-border)" }; }

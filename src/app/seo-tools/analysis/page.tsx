@@ -294,7 +294,7 @@ export default function AnalysisPage() {
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", color: "var(--color-text-secondary)" }}>
               <span>{Math.round(progress)}%</span><span>{stage}</span>
             </div>
-            <div style={{ marginTop: "16px", padding: "13px 15px", borderRadius: "10px", background: "rgba(41,151,255,0.06)", border: "1px solid rgba(41,151,255,0.25)", fontSize: "13px", color: "var(--color-text-secondary)" }}>
+            <div style={{ marginTop: "16px", padding: "13px 15px", borderRadius: "10px", background: "color-mix(in srgb, var(--color-accent-blue) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 25%, transparent)", fontSize: "13px", color: "var(--color-text-secondary)" }}>
               {t("seoCaAnalyzingHint")} · {t("seoCaElapsed")}: {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}
             </div>
           </div>

@@ -185,7 +185,7 @@ export default function CrawlerPage() {
         </div>
         {!scans.length && <div style={{ padding: 24, textAlign: "center", fontSize: 12, color: "var(--color-text-secondary)" }}>{t("crawlerNoScans")}</div>}
         {visibleScans.map(item => <div key={item.id} style={{ display: "flex", alignItems: "center", borderBottom: "1px solid var(--color-border)" }}>
-          <button onClick={() => open(item.id)} style={{ flex: 1, minWidth: 0, textAlign: "left", border: 0, background: item.id === current?.id ? "rgba(41,151,255,.07)" : "transparent", color: "var(--color-text-primary)", padding: "11px 14px", cursor: "pointer" }}>
+          <button onClick={() => open(item.id)} style={{ flex: 1, minWidth: 0, textAlign: "left", border: 0, background: item.id === current?.id ? "color-mix(in srgb, var(--color-accent-blue) 7%, transparent)" : "transparent", color: "var(--color-text-primary)", padding: "11px 14px", cursor: "pointer" }}>
             <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
               {item.status === "completed" ? <CheckCircle2 size={13} color={scoreColor(item.score ?? 0)} /> : <XCircle size={13} color="#ff453a" />}
               <b style={{ flex: 1, fontSize: 12, overflow: "hidden", textOverflow: "ellipsis" }}>{item.host}</b>
@@ -404,7 +404,7 @@ const ISSUE_KEYS: Record<string, string> = {
 function scoreColor(score: number) { return score >= 85 ? "#34c759" : score >= 65 ? "#ff9f0a" : "#ff453a"; }
 const hint: React.CSSProperties = { fontSize: 12, lineHeight: 1.55, color: "var(--color-text-secondary)", margin: 0 };
 const sectionTitle: React.CSSProperties = { display: "flex", alignItems: "center", gap: 7, fontSize: 14, fontWeight: 700, margin: "0 0 4px", color: "var(--color-text-primary)" };
-const primary: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 15px", borderRadius: 9, border: 0, background: "var(--color-accent-blue)", color: "#fff", fontSize: 13, fontWeight: 650, cursor: "pointer" };
+const primary: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 15px", borderRadius: 9, border: 0, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 13, fontWeight: 650, cursor: "pointer" };
 const ghost: React.CSSProperties = { padding: "5px 9px", borderRadius: 7, border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-text-secondary)", fontSize: 11, cursor: "pointer" };
 const cell: React.CSSProperties = { padding: "6px 10px 6px 0", borderBottom: "1px solid var(--color-border)", overflowWrap: "anywhere", verticalAlign: "top" };
 const ghostLarge: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 7, padding: "9px 13px", borderRadius: 9, border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-text-secondary)", fontSize: 12, fontWeight: 650, cursor: "pointer" };

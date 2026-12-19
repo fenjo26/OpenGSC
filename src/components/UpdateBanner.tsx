@@ -96,7 +96,7 @@ export default function UpdateBanner() {
           <span style={{ fontWeight: 600 }}>{t("updateAvailable")}</span>
           {info.behind ? <span style={{ fontSize: "12px", color: "var(--color-text-secondary)" }}>({info.behind} {t("updateCommitsBehind")})</span> : null}
           <span style={{ flex: 1 }} />
-          <button onClick={() => setOpen(true)} style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "6px 14px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "12px", fontWeight: 700, cursor: "pointer" }}>
+          <button onClick={() => setOpen(true)} style={{ display: "inline-flex", alignItems: "center", gap: "6px", padding: "6px 14px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "12px", fontWeight: 700, cursor: "pointer" }}>
             <Download size={13} /> {t("updateNow")}
           </button>
           <button onClick={dismiss} title={t("updateLater")} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-secondary)", padding: "4px", display: "flex" }}><X size={15} /></button>
@@ -133,7 +133,7 @@ export default function UpdateBanner() {
                 <div style={{ fontSize: "12px", color: "#f59e0b", marginBottom: "14px", display: "flex", alignItems: "flex-start", gap: "6px" }}>
                   <AlertTriangle size={14} style={{ flexShrink: 0, marginTop: "1px" }} /> {t("updateWarn")}
                 </div>
-                <button onClick={startUpdate} style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "11px 20px", borderRadius: "10px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "14px", fontWeight: 700, cursor: "pointer" }}>
+                <button onClick={startUpdate} style={{ display: "inline-flex", alignItems: "center", gap: "8px", padding: "11px 20px", borderRadius: "10px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "14px", fontWeight: 700, cursor: "pointer" }}>
                   <Download size={15} /> {t("updateStart")}
                 </button>
               </>

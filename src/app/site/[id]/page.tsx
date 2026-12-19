@@ -3710,8 +3710,8 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
             }}>
               <div style={{
                 width: 22, height: 22, borderRadius: "5px",
-                background: "linear-gradient(135deg, rgba(41,151,255,0.3), rgba(52,199,89,0.3))",
-                border: "1px solid rgba(41,151,255,0.4)",
+                background: "linear-gradient(135deg, color-mix(in srgb, var(--color-accent-blue) 30%, transparent), rgba(52,199,89,0.3))",
+                border: "1px solid color-mix(in srgb, var(--color-accent-blue) 40%, transparent)",
                 display: "flex", alignItems: "center", justifyContent: "center",
                 fontSize: "9px", fontWeight: 800, color: "var(--color-accent-blue)"
               }}>PF</div>
@@ -3751,7 +3751,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
                   padding: "6px 14px",
                   borderRadius: "7px",
                   border: "none",
-                  background: submittingToFarm ? "rgba(41,151,255,0.2)" : "rgba(41,151,255,0.85)",
+                  background: submittingToFarm ? "color-mix(in srgb, var(--color-accent-blue) 20%, transparent)" : "color-mix(in srgb, var(--color-accent-blue) 85%, transparent)",
                   color: "#fff",
                   fontSize: "12px",
                   fontWeight: 700,

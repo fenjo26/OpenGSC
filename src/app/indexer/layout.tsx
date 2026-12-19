@@ -42,8 +42,8 @@ export default function IndexerLayout({ children }: { children: React.ReactNode 
           width: 38,
           height: 38,
           borderRadius: "10px",
-          background: "rgba(41,151,255,0.14)",
-          border: "1px solid rgba(41,151,255,0.3)",
+          background: "color-mix(in srgb, var(--color-accent-blue) 14%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--color-accent-blue) 30%, transparent)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -80,7 +80,7 @@ export default function IndexerLayout({ children }: { children: React.ReactNode 
             <span>{t("indexerRiskConfirm")}</span>
           </label>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", marginTop: "16px" }}>
-            <button type="button" onClick={acknowledgeRisk} disabled={!accepted} style={{ padding: "9px 16px", border: "none", borderRadius: "8px", background: "var(--color-accent-blue)", color: "#fff", fontSize: "13px", fontWeight: 600, cursor: accepted ? "pointer" : "not-allowed", opacity: accepted ? 1 : 0.45 }}>
+            <button type="button" onClick={acknowledgeRisk} disabled={!accepted} style={{ padding: "9px 16px", border: "none", borderRadius: "8px", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: accepted ? "pointer" : "not-allowed", opacity: accepted ? 1 : 0.45 }}>
               {t("indexerRiskContinue")}
             </button>
             <button type="button" onClick={() => router.push("/")} style={{ padding: "9px 16px", border: "1px solid var(--color-border)", borderRadius: "8px", background: "transparent", color: "var(--color-text-primary)", fontSize: "13px", fontWeight: 600, cursor: "pointer" }}>

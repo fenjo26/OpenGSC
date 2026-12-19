@@ -345,7 +345,7 @@ export function SiteHealthPanel({ siteDbId }: { siteDbId: string }) {
           style={{
             display: "flex", alignItems: "center", gap: "6px",
             padding: "9px 18px", borderRadius: "8px",
-            background: "var(--color-accent-blue)", color: "#fff",
+            background: "var(--color-accent-blue)", color: "var(--color-on-accent)",
             fontSize: "13px", fontWeight: 600, border: "none", cursor: checking ? "not-allowed" : "pointer",
             opacity: checking || loading ? 0.7 : 1,
           }}

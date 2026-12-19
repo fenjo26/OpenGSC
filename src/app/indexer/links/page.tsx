@@ -194,7 +194,7 @@ export default function IndexerLinksPage() {
                 borderRadius: "10px",
                 padding: "12px",
                 cursor: "pointer",
-                background: topology === top.id ? "rgba(41,151,255,0.06)" : "transparent",
+                background: topology === top.id ? "color-mix(in srgb, var(--color-accent-blue) 6%, transparent)" : "transparent",
                 borderColor: topology === top.id ? "var(--color-accent-blue)" : "var(--color-border)",
                 transition: "all 0.15s",
                 display: "flex",
@@ -227,7 +227,7 @@ export default function IndexerLinksPage() {
             padding: "10px",
             borderRadius: "8px",
             background: "var(--color-accent-blue)",
-            color: "#fff",
+            color: "var(--color-on-accent)",
             fontSize: "13px",
             fontWeight: 600,
             border: "none",
@@ -295,7 +295,7 @@ export default function IndexerLinksPage() {
                 <path
                   key={edge.id}
                   d={`M ${edge.from.x} ${edge.from.y} L ${edge.to.x} ${edge.to.y}`}
-                  stroke="rgba(41,151,255,0.25)"
+                  stroke="color-mix(in srgb, var(--color-accent-blue) 25%, transparent)"
                   strokeWidth="1.5"
                   fill="none"
                   markerEnd="url(#arrow)"
@@ -313,7 +313,7 @@ export default function IndexerLinksPage() {
                   markerHeight="5"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 0 L 10 5 L 0 10 z" fill="rgba(41,151,255,0.6)" />
+                  <path d="M 0 0 L 10 5 L 0 10 z" fill="color-mix(in srgb, var(--color-accent-blue) 60%, transparent)" />
                 </marker>
               </defs>
 

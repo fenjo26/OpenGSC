@@ -145,7 +145,7 @@ export function OutlineStructure({ outline }: { outline: OutlineData }) {
               <div key={i} style={{ border: "1px solid var(--color-border)", borderRadius: "8px", overflow: "hidden" }}>
                 <div onClick={() => setOpen(o => ({ ...o, [i]: !o[i] }))} style={{ display: "flex", alignItems: "center", gap: "9px", padding: "10px 12px", cursor: "pointer" }}>
                   {open[i] ? <ChevronDown size={15} color="var(--color-text-secondary)" /> : <ChevronRight size={15} color="var(--color-text-secondary)" />}
-                  <span style={{ fontSize: "10px", fontWeight: 700, color: "var(--color-accent-blue)", background: "rgba(41,151,255,0.12)", padding: "2px 7px", borderRadius: "5px" }}>{sec.h_level}</span>
+                  <span style={{ fontSize: "10px", fontWeight: 700, color: "var(--color-accent-blue)", background: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)", padding: "2px 7px", borderRadius: "5px" }}>{sec.h_level}</span>
                   <span style={{ flex: 1, fontSize: "13px", fontWeight: 600, color: "var(--color-text-primary)" }}>{sec.heading}</span>
                   {Array.isArray(wc(sec)) && <span style={{ fontSize: "11px", color: "var(--color-text-tertiary)" }}>{wc(sec)[0]}–{wc(sec)[1]} {t("seoWordsShort")}</span>}
                   {sec.needs_real_experience && <span title={t("seoNeedExperience")} style={{ fontSize: "10px", color: "var(--color-accent-orange)" }}>● {t("seoNeedExperience")}</span>}
@@ -503,7 +503,7 @@ export function WireframeView({ wireframe, keyword }: { wireframe: { blocks?: Wi
 // at the generated wireframe below it.
 const HEAD_CHIP: Record<string, React.CSSProperties> = {
   H1: { background: "var(--color-bg)", color: "var(--color-text-secondary)" },
-  H2: { background: "rgba(41,151,255,0.12)", color: "var(--color-accent-blue)" },
+  H2: { background: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)", color: "var(--color-accent-blue)" },
   H3: { background: "rgba(52,199,89,0.14)", color: "var(--color-accent-green)" },
 };
 export function CompetitorSkeletons({ competitors }: { competitors: CompetitorSkeletonInfo[] }) {

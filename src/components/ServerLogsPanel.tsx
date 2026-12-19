@@ -111,7 +111,7 @@ export default function ServerLogsPanel({ siteDbId }: { siteDbId: string }) {
       </div>
 
       <div style={{ display: "flex", gap: "10px", flexWrap: "wrap", alignItems: "center" }}>
-        <label style={{ display: "inline-flex", alignItems: "center", gap: "7px", padding: "9px 14px", borderRadius: "9px", background: busy ? "rgba(255,255,255,0.08)" : "var(--color-accent-blue)", color: busy ? "var(--color-text-secondary)" : "#fff", fontSize: "13px", fontWeight: 600, cursor: busy ? "default" : "pointer" }}>
+        <label style={{ display: "inline-flex", alignItems: "center", gap: "7px", padding: "9px 14px", borderRadius: "9px", background: busy ? "rgba(255,255,255,0.08)" : "var(--color-accent-blue)", color: busy ? "var(--color-text-secondary)" : "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: busy ? "default" : "pointer" }}>
           {busy ? <Loader2 size={14} className="spin" /> : <Upload size={14} />} {busy || t("logsUpload")}
           <input type="file" accept=".log,.gz,.txt,text/plain,application/gzip" disabled={!!busy} style={{ display: "none" }}
             onChange={e => { const f = e.target.files?.[0]; e.target.value = ""; if (f) upload(f); }} />

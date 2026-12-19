@@ -266,7 +266,7 @@ export default function HistoryPage() {
               <button key={f.key} onClick={() => setFilter(f.key)} style={{
                 padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: on ? 700 : 500, cursor: "pointer",
                 border: "none", background: on ? "var(--color-accent-blue)" : "transparent",
-                color: on ? "#fff" : "var(--color-text-secondary)",
+                color: on ? "var(--color-on-accent)" : "var(--color-text-secondary)",
               }}>
                 {t(f.labelKey as Parameters<typeof t>[0])} ({f.count})
               </button>
@@ -283,7 +283,7 @@ export default function HistoryPage() {
           {visibleJobs.map(job => {
             const m = metaFor(job.type); const Icon = m.icon; const isErr = job.status === "error";
             return (
-              <div key={job.id} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "13px 4px", borderBottom: "1px solid var(--color-border)", background: isErr ? "rgba(255,69,58,0.04)" : "rgba(41,151,255,0.04)" }}>
+              <div key={job.id} style={{ display: "flex", alignItems: "center", gap: "12px", padding: "13px 4px", borderBottom: "1px solid var(--color-border)", background: isErr ? "rgba(255,69,58,0.04)" : "color-mix(in srgb, var(--color-accent-blue) 4%, transparent)" }}>
                 {isErr ? <AlertTriangle size={16} color="var(--color-accent-red)" style={{ flexShrink: 0 }} /> : <Loader2 size={16} className="spin" color="var(--color-accent-blue)" style={{ flexShrink: 0 }} />}
                 <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", fontSize: "11px", fontWeight: 700, padding: "3px 9px", borderRadius: "6px", color: m.color, background: `${m.color}1a`, flexShrink: 0 }}><Icon size={12} /> {m.labelKey ? t(m.labelKey as Parameters<typeof t>[0]) : job.type}</span>
                 <span style={{ flex: 1, minWidth: 0, fontSize: "14px", color: "var(--color-text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{job.keyword || "—"}</span>
@@ -366,7 +366,7 @@ function pageBtn(disabled: boolean, active?: boolean): React.CSSProperties {
     borderRadius: "8px", fontSize: "12px", fontWeight: active ? 700 : 500, cursor: disabled ? "default" : "pointer",
     border: `1px solid ${active ? "var(--color-accent-blue)" : "var(--color-border)"}`,
     background: active ? "var(--color-accent-blue)" : "var(--color-bg)",
-    color: active ? "#fff" : disabled ? "var(--color-text-tertiary)" : "var(--color-text-secondary)",
+    color: active ? "var(--color-on-accent)" : disabled ? "var(--color-text-tertiary)" : "var(--color-text-secondary)",
     opacity: disabled ? 0.5 : 1,
   };
 }

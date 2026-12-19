@@ -284,7 +284,7 @@ export default function AparserPage() {
         <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", maxHeight: "220px", overflowY: "auto" }}>
           {list.map(p => (
             <button key={p} onClick={() => setParser(p)} title={t("aparserUseInTest")}
-              style={{ padding: "4px 9px", borderRadius: "6px", border: "1px solid var(--color-border)", background: parser === p ? "rgba(41,151,255,0.12)" : "transparent", color: parser === p ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontSize: "11px", fontFamily: "monospace", cursor: "pointer" }}>
+              style={{ padding: "4px 9px", borderRadius: "6px", border: "1px solid var(--color-border)", background: parser === p ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent", color: parser === p ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontSize: "11px", fontFamily: "monospace", cursor: "pointer" }}>
               {p}
             </button>
           ))}

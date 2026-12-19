@@ -408,8 +408,8 @@ export default function LandingPage() {
                 <div key={s.url} onClick={() => toggle(s.url)} style={{
                   display: "flex", alignItems: "center", gap: "10px", padding: "9px 11px",
                   borderRadius: "8px", cursor: "pointer",
-                  background: on ? "rgba(41,151,255,0.08)" : "transparent",
-                  border: `1px solid ${on ? "rgba(41,151,255,0.3)" : "var(--color-border)"}`,
+                  background: on ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "transparent",
+                  border: `1px solid ${on ? "color-mix(in srgb, var(--color-accent-blue) 30%, transparent)" : "var(--color-border)"}`,
                 }}>
                   <div style={{
                     width: 18, height: 18, borderRadius: "5px", flexShrink: 0,

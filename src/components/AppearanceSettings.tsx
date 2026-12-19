@@ -12,7 +12,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useTheme } from "@/lib/ThemeContext";
 import {
   type Appearance, type MetricKey, type Palette,
-  METRIC_KEYS, MV, PALETTES, STORAGE_KEY, SWATCHES, TREND,
+  type Skin, METRIC_KEYS, MV, PALETTES, SKINS, SKIN_THUMBS, STORAGE_KEY, SWATCHES, TREND,
   metricLineClass, sanitizeAppearance, saveAppearance, tint,
 } from "@/lib/appearance";
 
@@ -69,7 +69,7 @@ function OptionCard({ on, onClick, children, testId }: { on: boolean; onClick: (
       }}>
       {on && (
         <span style={{ position: "absolute", top: 8, right: 8, width: 18, height: 18, borderRadius: "50%", background: "var(--color-accent-blue)", display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
-          <Check size={12} color="#fff" strokeWidth={3} />
+          <Check size={12} color="var(--color-on-accent)" strokeWidth={3} />
         </span>
       )}
       {children}
@@ -77,17 +77,34 @@ function OptionCard({ on, onClick, children, testId }: { on: boolean; onClick: (
   );
 }
 
-/** A miniature app window in the given theme — the theme cards show what they switch to. */
-function ThemeThumb({ dark }: { dark: boolean }) {
-  const bg = dark ? "#000" : "#f5f5f7", card = dark ? "#1c1c1e" : "#fff", line = dark ? "#3a3a3c" : "#e5e5ea";
+/** A miniature app window: [page, card, accent, text] of one half of a skin. */
+function MiniWindow({ c, bars = true }: { c: string[]; bars?: boolean }) {
+  const [page, card, accent, text] = c;
   return (
-    <div style={{ height: 64, borderRadius: 8, background: bg, border: `1px solid ${line}`, padding: 6, display: "flex", gap: 5, marginBottom: 10 }}>
-      <div style={{ width: 16, borderRadius: 4, background: card }} />
-      <div style={{ flex: 1, borderRadius: 4, background: card, padding: 5, display: "flex", alignItems: "flex-end", gap: 3 }}>
-        {[MV.clicks, MV.impressions, MV.ctr, MV.position].map((c, i) => (
-          <div key={i} style={{ flex: 1, height: `${35 + i * 15}%`, borderRadius: 2, background: c, opacity: 0.85 }} />
-        ))}
+    <div style={{ flex: 1, height: "100%", background: page, padding: 5, display: "flex", gap: 4 }}>
+      <div style={{ width: 10, borderRadius: 3, background: card }} />
+      <div style={{ flex: 1, borderRadius: 4, background: card, padding: 5, display: "flex", flexDirection: "column", gap: 4 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+          <span style={{ width: 18, height: 6, borderRadius: 3, background: accent }} />
+          <span style={{ flex: 1, height: 3, borderRadius: 2, background: text, opacity: 0.35 }} />
+        </div>
+        {bars && (
+          <div style={{ flex: 1, display: "flex", alignItems: "flex-end", gap: 2 }}>
+            {[MV.clicks, MV.impressions, MV.ctr, MV.position].map((m, i) => (
+              <div key={i} style={{ flex: 1, height: `${35 + i * 15}%`, borderRadius: 2, background: m, opacity: 0.85 }} />
+            ))}
+          </div>
+        )}
       </div>
+    </div>
+  );
+}
+
+/** The day/night cards: the current skin's light or dark half. */
+function ThemeThumb({ skin, dark }: { skin: Skin; dark: boolean }) {
+  return (
+    <div style={{ height: 64, borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)", display: "flex", marginBottom: 10 }}>
+      <MiniWindow c={SKIN_THUMBS[skin][dark ? "dark" : "light"]} />
     </div>
   );
 }
@@ -114,7 +131,8 @@ export default function AppearanceSettings() {
   const effective = (m: MetricKey) => appearance.colors[m] ?? paletteColor(appearance.palette, m);
   const hasCustom = METRIC_KEYS.some(m => appearance.colors[m]);
 
-  const pickPalette = (p: Palette) => { setAppearance({ palette: p, colors: {} }); setOpenPicker(null); };
+  const pickPalette = (p: Palette) => { setAppearance({ ...appearance, palette: p, colors: {} }); setOpenPicker(null); };
+  const pickSkin = (skin: Skin) => setAppearance({ ...appearance, skin });
   const pickColor = (m: MetricKey, hex: string | null) => {
     const colors = { ...appearance.colors };
     if (hex) colors[m] = hex; else delete colors[m];
@@ -127,15 +145,38 @@ export default function AppearanceSettings() {
   ];
 
   return (
+    <div style={{ display: "flex", flexDirection: "column", gap: "22px" }}>
+      {/* ── Themes: each a light + dark pair; the night-mode switch keeps the scheme ── */}
+      <div>
+        <div style={label}>{t("appearanceTheme")}</div>
+        <div style={{ ...muted, marginTop: -4, marginBottom: 10 }}>{t("appearanceThemeHint")}</div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(175px, 1fr))", gap: "10px" }}>
+          {SKINS.map(({ id, decor }) => (
+            <OptionCard key={id} on={appearance.skin === id} onClick={() => pickSkin(id)} testId={`appearance-skin-${id}`}>
+              <div style={{ height: 58, borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)", display: "flex", marginBottom: 8 }}>
+                <MiniWindow c={SKIN_THUMBS[id].light} />
+                <MiniWindow c={SKIN_THUMBS[id].dark} />
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "13px", fontWeight: 600, paddingRight: 18 }}>
+                <span style={{ width: 9, height: 9, borderRadius: "50%", background: SKIN_THUMBS[id][dark ? "dark" : "light"][2], border: "1px solid var(--color-border)", flexShrink: 0 }} />
+                {t(`skin_${id}`)}
+                {decor && <span style={{ fontSize: "10px", fontWeight: 600, padding: "1px 6px", borderRadius: 999, background: tint("var(--color-accent-blue)", 14), color: "var(--color-accent-blue)" }}>{t("appearanceEffects")}</span>}
+              </div>
+              <div style={{ ...muted, fontSize: "11px", marginTop: 3 }}>{t(`skin_${id}_desc`)}</div>
+            </OptionCard>
+          ))}
+        </div>
+      </div>
+
     <div className="appearance-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "20px", alignItems: "start" }}>
       {/* ── Controls ── */}
       <div style={{ display: "flex", flexDirection: "column", gap: "18px", minWidth: 0 }}>
         <div>
-          <div style={label}>{t("appearanceTheme")}</div>
+          <div style={label}>{t("appearanceMode")}</div>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
             {([[true, t("appearanceDark"), <Moon key="m" size={14} />], [false, t("appearanceLight"), <Sun key="s" size={14} />]] as const).map(([isDark, name, icon]) => (
               <OptionCard key={String(isDark)} on={dark === isDark} onClick={() => setDark(isDark)} testId={`appearance-theme-${isDark ? "dark" : "light"}`}>
-                <ThemeThumb dark={isDark} />
+                <ThemeThumb skin={appearance.skin} dark={isDark} />
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "13px", fontWeight: 600 }}>{icon}{name}</span>
               </OptionCard>
             ))}
@@ -287,6 +328,7 @@ export default function AppearanceSettings() {
         </div>
         <div style={{ ...muted, fontSize: "11px", marginTop: 8 }}>{vision === "normal" ? t("appearanceSavedLocally") : t("appearanceViewAsHint")}</div>
       </div>
+    </div>
     </div>
   );
 }

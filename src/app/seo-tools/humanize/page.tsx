@@ -259,7 +259,7 @@ function AnalyzeTab({ active }: { active: StoredModel | null }) {
               A permanent "this lever is weak" note gets tuned out; a message that appears precisely
               when the rewrite failed to deliver is read, because it explains what just happened. */}
           {hz.after - hz.before > -10 && (
-            <div style={{ border: "1px solid rgba(41,151,255,0.35)", background: "rgba(41,151,255,0.07)", borderRadius: "10px", padding: "12px 14px", display: "flex", gap: "10px", alignItems: "flex-start" }}>
+            <div style={{ border: "1px solid color-mix(in srgb, var(--color-accent-blue) 35%, transparent)", background: "color-mix(in srgb, var(--color-accent-blue) 7%, transparent)", borderRadius: "10px", padding: "12px 14px", display: "flex", gap: "10px", alignItems: "flex-start" }}>
               <Info size={16} color="var(--color-accent-blue)" style={{ flexShrink: 0, marginTop: "1px" }} />
               <div style={{ fontSize: "12px", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>
                 {t("hmWeakDelta")}{" "}

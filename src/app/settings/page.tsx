@@ -211,7 +211,7 @@ function BingAccountsManager() {
             <label style={{ fontSize: "11px", color: "var(--color-text-secondary)", display: "block", marginBottom: "4px" }}>API Key</label>
             <input type="password" value={newKey} onChange={e => setNewKey(e.target.value)} placeholder="Bing API key..." style={{ width: "100%", padding: "7px 10px", borderRadius: "6px", border: "1px solid var(--color-border)", background: "var(--color-bg)", color: "var(--color-text-primary)", fontSize: "12px", outline: "none" }} />
           </div>
-          <button onClick={addAccount} disabled={!newKey.trim()} style={{ padding: "8px 14px", borderRadius: "6px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "12px", fontWeight: 600, cursor: "pointer", opacity: newKey.trim() ? 1 : 0.5 }}>{t("seAdd")}</button>
+          <button onClick={addAccount} disabled={!newKey.trim()} style={{ padding: "8px 14px", borderRadius: "6px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "12px", fontWeight: 600, cursor: "pointer", opacity: newKey.trim() ? 1 : 0.5 }}>{t("seAdd")}</button>
         </div>
       </div>
     </div>
@@ -283,7 +283,7 @@ function YandexAccountsManager() {
             <label style={{ fontSize: "11px", color: "var(--color-text-secondary)", display: "block", marginBottom: "4px" }}>OAuth Token</label>
             <input type="password" value={newKey} onChange={e => setNewKey(e.target.value)} placeholder="Yandex token..." style={{ width: "100%", padding: "7px 10px", borderRadius: "6px", border: "1px solid var(--color-border)", background: "var(--color-bg)", color: "var(--color-text-primary)", fontSize: "12px", outline: "none" }} />
           </div>
-          <button onClick={addAccount} disabled={!newKey.trim()} style={{ padding: "8px 14px", borderRadius: "6px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "12px", fontWeight: 600, cursor: "pointer", opacity: newKey.trim() ? 1 : 0.5 }}>{t("seAdd")}</button>
+          <button onClick={addAccount} disabled={!newKey.trim()} style={{ padding: "8px 14px", borderRadius: "6px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "12px", fontWeight: 600, cursor: "pointer", opacity: newKey.trim() ? 1 : 0.5 }}>{t("seAdd")}</button>
         </div>
       </div>
     </div>
@@ -660,7 +660,7 @@ http_headers = { "Authorization" = "Bearer ${shownToken}" }`,
   // `border` is spelled out rather than derived from `color` with an alpha suffix, because
   // one of these colours is a CSS variable and `var(--x)33` is not a colour.
   const TIERS: { key: "local" | "quota" | "net" | "paid"; label: string; color: string; bg: string; border: string }[] = [
-    { key: "local", label: t("mcpTierLocal"), color: "var(--color-accent-blue)", bg: "rgba(59,130,246,0.08)", border: "rgba(59,130,246,0.2)" },
+    { key: "local", label: t("mcpTierLocal"), color: "var(--color-accent-blue)", bg: "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)", border: "color-mix(in srgb, var(--color-accent-blue) 20%, transparent)" },
     { key: "quota", label: t("mcpTierQuota"), color: "#FCD34D", bg: "rgba(252,211,77,0.08)", border: "rgba(252,211,77,0.25)" },
     { key: "net", label: t("mcpTierNet"), color: "#FCD34D", bg: "rgba(252,211,77,0.08)", border: "rgba(252,211,77,0.25)" },
     { key: "paid", label: t("mcpTierPaid"), color: "#f87171", bg: "rgba(239,68,68,0.08)", border: "rgba(239,68,68,0.25)" },
@@ -696,7 +696,7 @@ http_headers = { "Authorization" = "Bearer ${shownToken}" }`,
               {!fresh && <div style={{ fontSize: "12px", color: "var(--color-text-secondary)" }}>{usageLine(usage?.lastUsedAt ?? null, usage?.lastIp ?? null)}</div>}
             </div>
           ) : (
-            <button onClick={generate} disabled={busy} style={{ padding: "10px 18px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "13px", fontWeight: 600, cursor: "pointer" }}>
+            <button onClick={generate} disabled={busy} style={{ padding: "10px 18px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: "pointer" }}>
               {busy ? "…" : t("mcpGenerate")}
             </button>
           )}
@@ -752,7 +752,7 @@ http_headers = { "Authorization" = "Bearer ${shownToken}" }`,
                   <input type="checkbox" checked={linkSpend} onChange={e => setLinkSpend(e.target.checked)} /> {t("mcpLinkAllowSpend")}
                 </label>
                 <div>
-                  <button onClick={createLink} disabled={busy} style={{ padding: "8px 16px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "#fff", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>{t("mcpLinkCreate")}</button>
+                  <button onClick={createLink} disabled={busy} style={{ padding: "8px 16px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>{t("mcpLinkCreate")}</button>
                 </div>
                 {linkError && <div style={{ fontSize: "12px", color: "#f87171" }}>{linkError}</div>}
               </div>
@@ -1079,7 +1079,7 @@ function NotificationsSection() {
               <input value={botToken} onChange={e => setBotToken(e.target.value)} placeholder="123456789:AA..." type="password"
                 style={{ flex: 1, minWidth: "220px", padding: "9px 12px", borderRadius: "8px", border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-text-primary)", fontSize: "12px", fontFamily: "monospace" }} />
               <button onClick={() => tgAction("save", { botToken })} disabled={!botToken.trim() || !!tgBusy}
-                style={{ ...smallBtn, background: "var(--color-accent-blue)", color: "#fff", border: "none" }}>{tgBusy === "save" ? "…" : t("tgSaveToken")}</button>
+                style={{ ...smallBtn, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", border: "none" }}>{tgBusy === "save" ? "…" : t("tgSaveToken")}</button>
             </div>
             {tg?.botTokenMasked && !tg.chatId && (
               <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
@@ -1120,7 +1120,7 @@ function NotificationsSection() {
               <input value={slackWebhook} onChange={e => setSlackWebhook(e.target.value)} placeholder="https://hooks.slack.com/services/..." type="password"
                 style={{ flex: 1, minWidth: "220px", padding: "9px 12px", borderRadius: "8px", border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-text-primary)", fontSize: "12px", fontFamily: "monospace" }} />
               <button onClick={() => slackAction("save", { webhookUrl: slackWebhook })} disabled={!slackWebhook.trim() || !!slackBusy}
-                style={{ ...smallBtn, background: "var(--color-accent-blue)", color: "#fff", border: "none" }}>{slackBusy === "save" ? "…" : t("tgSaveToken")}</button>
+                style={{ ...smallBtn, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", border: "none" }}>{slackBusy === "save" ? "…" : t("tgSaveToken")}</button>
             </div>
           </div>
         )}
@@ -1845,7 +1845,7 @@ function IndexApiSection({ part }: { part: "indexing" | "xmlriver" }) {
     borderRadius: "9999px",
     border: primary ? "none" : "1px solid var(--color-border)",
     background: primary ? "var(--color-accent-blue)" : "transparent",
-    color: primary ? "#ffffff" : "var(--color-text-primary)",
+    color: primary ? "var(--color-on-accent)" : "var(--color-text-primary)",
     fontSize: "13px", fontWeight: 500, cursor: "pointer", whiteSpace: "nowrap",
     transition: "opacity 0.15s, background 0.15s",
   });

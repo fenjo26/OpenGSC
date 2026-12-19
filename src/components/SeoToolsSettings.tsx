@@ -735,7 +735,7 @@ function CustomProviderCard() {
         <input style={inp} placeholder="https://api.kie.ai/v1" value={baseUrl} onChange={e => setBaseUrl(e.target.value)} />
         <input style={inp} type="password" placeholder={t("seoCustomKeyPh")} value={key} onChange={e => setKey(e.target.value)} />
         <input style={inp} placeholder={t("seoCustomModelPh")} value={model} onChange={e => setModel(e.target.value)} />
-        <button onClick={save} style={{ alignSelf: "flex-start", padding: "8px 16px", borderRadius: "8px", border: "none", background: saved ? "rgba(16,185,129,0.2)" : "var(--color-accent-blue)", color: saved ? "#10B981" : "#fff", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>{saved ? `✓ ${t("seoModelSaved")}` : t("seoSave")}</button>
+        <button onClick={save} style={{ alignSelf: "flex-start", padding: "8px 16px", borderRadius: "8px", border: "none", background: saved ? "rgba(16,185,129,0.2)" : "var(--color-accent-blue)", color: saved ? "#10B981" : "var(--color-on-accent)", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>{saved ? `✓ ${t("seoModelSaved")}` : t("seoSave")}</button>
       </div>
     </div>
   );
@@ -902,7 +902,7 @@ function providerPillStyle(isActive: boolean): React.CSSProperties {
   return {
     padding: "7px 14px", borderRadius: "8px", fontSize: "12px", fontWeight: 600, cursor: "pointer",
     border: `1px solid ${isActive ? "var(--color-accent-blue)" : "var(--color-border)"}`,
-    background: isActive ? "rgba(41,151,255,0.1)" : "transparent",
+    background: isActive ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent",
     color: isActive ? "var(--color-accent-blue)" : "var(--color-text-secondary)",
   };
 }

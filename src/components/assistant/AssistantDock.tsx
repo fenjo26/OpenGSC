@@ -367,7 +367,7 @@ function DockBody({ initialStatus }: { initialStatus: AssistantStatus }) {
             onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerCancel}
             onClick={e => { if (e.detail === 0) toggleOpen(); }}
             title={t("asstButtonHint")} aria-label={t("asstButton")} aria-expanded={open} data-testid="asst-button"
-            style={{ width: "100%", height: "100%", borderRadius: "50%", border: "none", background: "var(--color-accent-blue)", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", cursor: drag ? "grabbing" : "pointer", boxShadow: "0 6px 20px rgba(0,0,0,0.28)", userSelect: "none", pointerEvents: "auto", touchAction: "none", position: "relative" }}
+            style={{ width: "100%", height: "100%", borderRadius: "50%", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", display: "flex", alignItems: "center", justifyContent: "center", cursor: drag ? "grabbing" : "pointer", boxShadow: "0 6px 20px rgba(0,0,0,0.28)", userSelect: "none", pointerEvents: "auto", touchAction: "none", position: "relative" }}
           >
             {open ? <X size={22} /> : <Sparkles size={22} />}
             {!open && pending > 0 && (

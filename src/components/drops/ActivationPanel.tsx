@@ -114,7 +114,7 @@ async function copyText(text: string): Promise<boolean> {
 
 const primaryBtn: CSSProperties = {
   display: "flex", alignItems: "center", gap: 7, padding: "7px 14px", borderRadius: 9,
-  border: "none", background: "var(--color-accent-blue)", color: "#fff",
+  border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)",
   fontSize: 12.5, fontWeight: 600, cursor: "pointer",
 };
 

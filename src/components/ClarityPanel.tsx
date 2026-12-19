@@ -127,7 +127,7 @@ function SetupGuide() {
               <div key={s.n} style={{ display: "flex", alignItems: "flex-start", gap: "10px" }}>
                 <div style={{
                   minWidth: "22px", height: "22px", borderRadius: "50%",
-                  background: "var(--color-accent-blue)", color: "#fff",
+                  background: "var(--color-accent-blue)", color: "var(--color-on-accent)",
                   fontSize: "11px", fontWeight: 700,
                   display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
                 }}>
@@ -563,7 +563,7 @@ Summary metrics (aggregated over ${view.daysCovered} day(s)): ${JSON.stringify(v
           <button onClick={handleSave} disabled={saving || (!tokenInput.trim() && !projectIdInput.trim())} style={{
             display: "flex", alignItems: "center", gap: "6px",
             padding: "8px 18px", borderRadius: "9999px",
-            background: "var(--color-accent-blue)", color: "#fff",
+            background: "var(--color-accent-blue)", color: "var(--color-on-accent)",
             border: "none", fontSize: "13px", fontWeight: 500, cursor: "pointer",
             opacity: saving || (!tokenInput.trim() && !projectIdInput.trim()) ? 0.5 : 1,
           }}>
@@ -719,7 +719,7 @@ Summary metrics (aggregated over ${view.daysCovered} day(s)): ${JSON.stringify(v
                 <button onClick={handleAiAnalysis} disabled={aiLoading} style={{
                   display: "flex", alignItems: "center", gap: "6px",
                   padding: "7px 16px", borderRadius: "9999px",
-                  background: "var(--color-accent-blue)", color: "#fff",
+                  background: "var(--color-accent-blue)", color: "var(--color-on-accent)",
                   border: "none", fontSize: "12px", fontWeight: 500, cursor: "pointer",
                   opacity: aiLoading ? 0.6 : 1,
                 }}>

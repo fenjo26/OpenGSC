@@ -202,7 +202,7 @@ export default function TextGenPage() {
                   {pageOutlines.map(o => {
                     const on = structureId === o.id;
                     return (
-                      <button key={o.id} onClick={() => setStructureId(o.id)} style={{ textAlign: "left", padding: "10px 12px", borderRadius: "8px", cursor: "pointer", border: `1.5px solid ${on ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: on ? "rgba(41,151,255,0.08)" : "var(--color-bg)" }}>
+                      <button key={o.id} onClick={() => setStructureId(o.id)} style={{ textAlign: "left", padding: "10px 12px", borderRadius: "8px", cursor: "pointer", border: `1.5px solid ${on ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: on ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "var(--color-bg)" }}>
                         <div style={{ fontSize: "13px", fontWeight: 600, color: "var(--color-text-primary)" }}>{o.keyword}</div>
                         <div style={{ fontSize: "11px", color: "var(--color-text-tertiary)" }}>{new Date(o.createdAt).toLocaleString()} · ID: {o.id.slice(0, 12)}…</div>
                       </button>
@@ -265,7 +265,7 @@ export default function TextGenPage() {
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
             {textHistory.map(item => (
-              <div key={item.id} onClick={() => item.status === "completed" && router.push(`/seo-tools/history/${item.id}`)} style={{ padding: "14px 16px", borderRadius: "10px", border: "1px solid var(--color-border)", background: item.status === "processing" ? "rgba(41,151,255,0.05)" : "var(--color-bg)", cursor: item.status === "completed" ? "pointer" : "default", display: "flex", alignItems: "flex-start", gap: "12px" }}>
+              <div key={item.id} onClick={() => item.status === "completed" && router.push(`/seo-tools/history/${item.id}`)} style={{ padding: "14px 16px", borderRadius: "10px", border: "1px solid var(--color-border)", background: item.status === "processing" ? "color-mix(in srgb, var(--color-accent-blue) 5%, transparent)" : "var(--color-bg)", cursor: item.status === "completed" ? "pointer" : "default", display: "flex", alignItems: "flex-start", gap: "12px" }}>
                 <StatusIcon status={item.status} />
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>

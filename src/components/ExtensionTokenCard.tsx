@@ -23,7 +23,7 @@ const btn: React.CSSProperties = {
   background: "transparent", color: "var(--color-text-primary)", fontWeight: 600,
 };
 const btnPrimary: React.CSSProperties = {
-  ...btn, border: "none", background: "var(--color-accent-blue)", color: "#fff",
+  ...btn, border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)",
 };
 
 // Where the extension's source lives on GitHub (also the fallback when a trimmed deployment

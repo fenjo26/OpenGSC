@@ -253,7 +253,7 @@ function ChannelRow({ view, draft, setDraft, busy, msg, onSave, onTest, onToggle
               })}
             </div>
             <span style={{ flex: 1 }} />
-            <button type="button" onClick={onSave} disabled={!!busy} style={{ ...smallBtn, background: "var(--color-accent-blue)", color: "#fff", border: "none", opacity: busy ? 0.5 : 1 }}>
+            <button type="button" onClick={onSave} disabled={!!busy} style={{ ...smallBtn, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", border: "none", opacity: busy ? 0.5 : 1 }}>
               {busy === "save" ? "…" : "Save"}
             </button>
             <button type="button" onClick={onTest} disabled={!!busy || !view.configured} style={{ ...smallBtn, opacity: busy || !view.configured ? 0.5 : 1 }}>

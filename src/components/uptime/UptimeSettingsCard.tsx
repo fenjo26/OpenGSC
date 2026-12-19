@@ -131,7 +131,7 @@ export default function UptimeSettingsCard() {
       <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
         <button
           onClick={save} disabled={busy}
-          style={{ padding: "7px 14px", borderRadius: "8px", border: "none", cursor: "pointer", fontWeight: 600, fontSize: "13px", background: "var(--color-accent-blue)", color: "#fff" }}
+          style={{ padding: "7px 14px", borderRadius: "8px", border: "none", cursor: "pointer", fontWeight: 600, fontSize: "13px", background: "var(--color-accent-blue)", color: "var(--color-on-accent)" }}
         >
           {busy ? "…" : t("claritySave")}
         </button>

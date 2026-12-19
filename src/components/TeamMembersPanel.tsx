@@ -415,6 +415,6 @@ const card: React.CSSProperties = { background: "var(--color-card)", border: "1p
 const h2: React.CSSProperties = { fontSize: 15, fontWeight: 700, color: "var(--color-text-primary)", margin: "0 0 4px" };
 const hint: React.CSSProperties = { fontSize: 12, lineHeight: 1.55, color: "var(--color-text-secondary)", margin: 0 };
 const label: React.CSSProperties = { display: "flex", flexDirection: "column", gap: 5, fontSize: 11, fontWeight: 650, color: "var(--color-text-secondary)" };
-const primary: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 7, marginTop: 12, padding: "8px 14px", borderRadius: 8, border: 0, background: "var(--color-accent-blue)", color: "#fff", fontSize: 13, fontWeight: 650, cursor: "pointer" };
+const primary: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 7, marginTop: 12, padding: "8px 14px", borderRadius: 8, border: 0, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 13, fontWeight: 650, cursor: "pointer" };
 const ghost: React.CSSProperties = { display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 10px", borderRadius: 8, border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-text-secondary)", fontSize: 12, cursor: "pointer" };
 const badge = (color: string): React.CSSProperties => ({ display: "inline-flex", alignItems: "center", gap: 5, padding: "4px 10px", borderRadius: 20, background: `${color}1a`, border: `1px solid ${color}33`, color, fontSize: 12, fontWeight: 600 });

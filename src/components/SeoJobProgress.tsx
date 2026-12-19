@@ -80,7 +80,7 @@ export default function SeoJobProgress({ jobId, keyword, onDone, onError, onCanc
         </span>
         <span>{t("seoCaElapsed")}: {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}</span>
       </div>
-      <div style={{ marginTop: "16px", padding: "13px 15px", borderRadius: "10px", background: "rgba(41,151,255,0.06)", border: "1px solid rgba(41,151,255,0.25)", fontSize: "13px", color: "var(--color-text-secondary)", display: "flex", gap: "9px", alignItems: "flex-start" }}>
+      <div style={{ marginTop: "16px", padding: "13px 15px", borderRadius: "10px", background: "color-mix(in srgb, var(--color-accent-blue) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 25%, transparent)", fontSize: "13px", color: "var(--color-text-secondary)", display: "flex", gap: "9px", alignItems: "flex-start" }}>
         <Info size={16} color="var(--color-accent-blue)" style={{ flexShrink: 0, marginTop: "1px" }} /> {t("seoJobMinimizeNote")}
       </div>
       <div style={{ display: "flex", gap: "10px", marginTop: "14px", flexWrap: "wrap" }}>

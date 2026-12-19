@@ -40,7 +40,7 @@ const btn: React.CSSProperties = {
   padding: "7px 14px", borderRadius: "8px", fontSize: "13px", fontWeight: 600, cursor: "pointer",
   border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-text-primary)",
 };
-const primaryBtn: React.CSSProperties = { ...btn, background: "var(--color-accent-blue)", color: "#fff", border: "none" };
+const primaryBtn: React.CSSProperties = { ...btn, background: "var(--color-accent-blue)", color: "var(--color-on-accent)", border: "none" };
 
 function mb(bytes: number): string {
   if (bytes >= 1024 * 1024 * 1024) return `${(bytes / 1024 / 1024 / 1024).toFixed(2)} GB`;

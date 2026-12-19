@@ -170,7 +170,7 @@ export default function StormsTab({ projectId, runs, version }: {
         <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", marginBottom: 6 }}>
           <b style={{ fontSize: 13, color: "var(--color-text-primary)" }}>{tr("serpmonBaseline")}</b>
           <span style={{ fontSize: 11, display: "inline-flex", alignItems: "center", gap: 5, color: "var(--color-text-secondary)" }}>
-            <span style={{ width: 10, height: 10, borderRadius: 2, background: "rgba(41,151,255,0.25)", display: "inline-block" }} />
+            <span style={{ width: 10, height: 10, borderRadius: 2, background: "color-mix(in srgb, var(--color-accent-blue) 25%, transparent)", display: "inline-block" }} />
             {tr("serpmonGoogleUpdates")}
           </span>
         </div>
