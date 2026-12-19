@@ -1,0 +1,129 @@
+# Publishes the Docker image to GitHub Container Registry: ghcr.io/fenjo26/opengsc
+#
+# Every release tag (v1.20.0, …) builds the image for amd64 and arm64 and pushes it as
+# `1.20.0`, `1.20` and `latest`. With a prebuilt image nobody has to build OpenGSC on their own
+# machine — the Turbopack build peaks around 2.4 GB, which is exactly what small VPS boxes and
+# default Docker Desktop VMs don't have. Install becomes "download compose.yaml, fill .env, up".
+#
+# The tags come from package.json rather than the git ref, so a manual run (Actions → Docker
+# image → Run workflow) can rebuild an existing release: pick its tag as the ref, not main.
+#
+# One-time setup: GHCR creates the package as private on the first push. Open the repository's
+# Packages → opengsc → Package settings → Change visibility → Public, or `docker pull` asks
+# everyone for a login.
+name: Docker image
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: docker-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  IMAGE: ghcr.io/${{ github.repository_owner }}/opengsc
+
+jobs:
+  # Each architecture builds on its own native runner. Under QEMU emulation the arm64
+  # Turbopack build and better-sqlite3's native compile take the better part of an hour.
+  build:
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - platform: linux/amd64
+            runner: ubuntu-24.04
+          - platform: linux/arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lowercase image name
+        # GHCR refuses upper-case repository names; the owner may contain them.
+        run: echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build and push by digest
+        id: build
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: ${{ matrix.platform }}
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.description=OpenGSC — self-hosted Google Search Console dashboard
+            org.opencontainers.image.licenses=MIT
+          outputs: type=image,name=${{ env.IMAGE }},push-by-digest=true,name-canonical=true,push=true
+          cache-from: type=gha,scope=${{ matrix.platform }}
+          cache-to: type=gha,mode=max,scope=${{ matrix.platform }}
+
+      - name: Export digest
+        run: |
+          mkdir -p "$RUNNER_TEMP/digests"
+          digest="${{ steps.build.outputs.digest }}"
+          touch "$RUNNER_TEMP/digests/${digest#sha256:}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: digest-${{ matrix.runner }}
+          path: ${{ runner.temp }}/digests/*
+          if-no-files-found: error
+          retention-days: 1
+
+  # Stitch both single-arch images into one multi-arch tag, so `docker pull` picks the right
+  # one on a Raspberry Pi, an Apple Silicon Mac or a plain x86 VPS without anyone choosing.
+  merge:
+    needs: build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lowercase image name
+        run: echo "IMAGE=${IMAGE,,}" >> "$GITHUB_ENV"
+
+      - name: Tags from package.json
+        id: version
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./package.json').version")
+          minor=${version%.*}
+          echo "tags=-t $IMAGE:$version -t $IMAGE:$minor -t $IMAGE:latest" >> "$GITHUB_OUTPUT"
+          echo "Publishing $version, $minor and latest"
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/digests
+          pattern: digest-*
+          merge-multiple: true
+
+      - uses: docker/setup-buildx-action@v3
+
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Create and push the multi-arch manifest
+        working-directory: ${{ runner.temp }}/digests
+        run: |
+          set -euo pipefail
+          docker buildx imagetools create ${{ steps.version.outputs.tags }} \
+            $(printf "$IMAGE@sha256:%s " *)
+
+      - name: Inspect
+        run: docker buildx imagetools inspect "$IMAGE:latest"
