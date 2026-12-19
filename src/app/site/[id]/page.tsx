@@ -54,17 +54,14 @@ import {
   ComposedChart, LineChart, Area, Line, BarChart, Bar, XAxis, YAxis, CartesianGrid,
   Tooltip, ResponsiveContainer, ReferenceLine, ReferenceArea,
 } from "recharts";
+import { MV, TREND, tint, metricLineClass } from "@/lib/appearance";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 type Metric = "clicks" | "impressions" | "ctr" | "position";
 
 // ─── Colors ───────────────────────────────────────────────────────────────────
-const C = {
-  clicks:      "#3B82F6",
-  impressions: "#8B5CF6",
-  ctr:         "#10B981",
-  position:    "#F59E0B",
-};
+// CSS variables, not hex: Settings → Preferences → Appearance repaints them (src/lib/appearance.ts).
+const C = MV;
 
 // ─── Period options (module-level so all sub-components can reference) ────────
 // `label` holds an i18n KEY, not display text — the constant is module-level (above any React
@@ -250,10 +247,10 @@ function Change({ pct, invert = false }: { pct: number | null; invert?: boolean 
   const { t } = useLanguage();
   // null = up from zero. That growth has no percentage; "+100%" read like a doubling.
   if (pct === null) {
-    return <span style={{ fontSize: "11px", color: "#10B981", fontWeight: 500, marginLeft: "3px" }}>{t("chgNew")}</span>;
+    return <span style={{ fontSize: "11px", color: TREND.up, fontWeight: 500, marginLeft: "3px" }}>{t("chgNew")}</span>;
   }
   const good = invert ? pct <= 0 : pct >= 0;
-  const color = good ? "#10B981" : "#EF4444";
+  const color = good ? TREND.up : TREND.down;
   const sign = pct >= 0 ? "+" : "";
   return (
     <span style={{ fontSize: "11px", color, fontWeight: 500, marginLeft: "3px" }}>
@@ -665,7 +662,7 @@ function ClusterTable({ title, data, blur = false }: { title: string; data: Clus
     if (chg === 0) return null;
     const good = invert ? chg < 0 : chg > 0;
     return (
-      <span style={{ fontSize: '10px', fontWeight: 600, color: good ? '#10B981' : '#EF4444', marginLeft: '4px' }}>
+      <span style={{ fontSize: '10px', fontWeight: 600, color: good ? TREND.up : TREND.down, marginLeft: '4px' }}>
         {chg > 0 ? '↑' : '↓'}{Math.abs(chg)}%
       </span>
     );
@@ -1465,7 +1462,7 @@ function AioTooltip({ active, payload, label }: {
           <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: color, flexShrink: 0, display: "inline-block" }} />
           <span style={{ color: "var(--color-text-secondary)", flex: 1 }}>{l}</span>
           <span style={{ fontWeight: 600 }}>{(row[rawKey] ?? 0).toLocaleString()}</span>
-          <span style={{ color: d[idxKey] >= 100 ? "#10B981" : "#EF4444", fontWeight: 700, minWidth: "44px", textAlign: "right" }}>{d[idxKey]}%</span>
+          <span style={{ color: d[idxKey] >= 100 ? TREND.up : TREND.down, fontWeight: 700, minWidth: "44px", textAlign: "right" }}>{d[idxKey]}%</span>
         </div>
       ))}
       <div style={{ fontSize: "10px", color: "var(--color-text-secondary)", marginTop: "5px" }}>{t("aioBaseNote")}</div>
@@ -2114,7 +2111,7 @@ function GA4Tab({ domain, period, setPeriod, periodOptions, customDays }: {
                   <span style={{ fontSize: "22px", fontWeight: 700, color: "var(--color-text-primary)" }}>
                     {fmtMetric(m.key, val)}
                   </span>
-                  <span style={{ fontSize: "12px", color: delta >= 0 ? "#10B981" : "#EF4444", fontWeight: 600 }}>
+                  <span style={{ fontSize: "12px", color: delta >= 0 ? TREND.up : TREND.down, fontWeight: 600 }}>
                     {delta >= 0 ? "+" : ""}{delta}%
                   </span>
                 </div>
@@ -4807,10 +4804,10 @@ function AnnotationsTab({ period, setPeriod, periodOptions, customDays, onSetupB
         {/* Metric icons */}
         <div style={{ display: "flex", gap: "4px" }}>
           {([
-            { m: "clicks" as Metric,      icon: <Sparkles size={13}/>, color: C.clicks,      bg: "rgba(59,130,246,0.12)"  },
-            { m: "impressions" as Metric, icon: <Eye size={13}/>,      color: C.impressions, bg: "rgba(139,92,246,0.12)"  },
-            { m: "ctr" as Metric,         icon: <Percent size={13}/>,  color: C.ctr,         bg: "rgba(16,185,129,0.12)"  },
-            { m: "position" as Metric,    icon: <MoveUp size={13}/>,   color: C.position,    bg: "rgba(245,158,11,0.12)"  },
+            { m: "clicks" as Metric,      icon: <Sparkles size={13}/>, color: C.clicks,      bg: tint(C.clicks, 12)  },
+            { m: "impressions" as Metric, icon: <Eye size={13}/>,      color: C.impressions, bg: tint(C.impressions, 12)  },
+            { m: "ctr" as Metric,         icon: <Percent size={13}/>,  color: C.ctr,         bg: tint(C.ctr, 12)  },
+            { m: "position" as Metric,    icon: <MoveUp size={13}/>,   color: C.position,    bg: tint(C.position, 12)  },
           ]).map(({ m, icon, color, bg }) => {
             const active = activeMetrics.has(m);
             return (
@@ -4888,13 +4885,13 @@ function AnnotationsTab({ period, setPeriod, periodOptions, customDays, onSetupB
                   strokeWidth={1.8} dot={false} name={t("clicks")} />
               )}
               {activeMetrics.has("ctr") && (
-                <Line yAxisId="left" type="monotone" dataKey="ctr" stroke={C.ctr}
+                <Line className={metricLineClass("ctr")} yAxisId="left" type="monotone" dataKey="ctr" stroke={C.ctr}
                   strokeWidth={1.5} dot={false} name="CTR" />
               )}
               {/* Position is inverted: rank 1 belongs at the top of the chart, and the default
                   scale would draw an improvement as a fall. */}
               {activeMetrics.has("position") && (
-                <Line yAxisId="pos" type="monotone" dataKey={(d: { position: number }) => d.position > 0 ? d.position : null} stroke={C.position}
+                <Line className={metricLineClass("position")} yAxisId="pos" type="monotone" dataKey={(d: { position: number }) => d.position > 0 ? d.position : null} stroke={C.position}
                   strokeWidth={1.5} dot={false} connectNulls name={t("avgPosition")} />
               )}
               {renderAlgoMarkers(algoMarkers ?? [], t as never)}
@@ -4957,7 +4954,7 @@ function AnnotationsTab({ period, setPeriod, periodOptions, customDays, onSetupB
                 // reports its delta as before − after, so positive means improved everywhere.
                 const good = change !== null && change > 0;
                 const colour = noData || change === null || change === 0
-                  ? "var(--color-text-secondary)" : good ? "#10B981" : "#EF4444";
+                  ? "var(--color-text-secondary)" : good ? TREND.up : TREND.down;
                 const label = noData ? t("annAwaitingData")
                   : change === null ? "—"
                   : `${change > 0 ? "+" : ""}${change}${isPct ? "%" : ""}`;
@@ -5300,7 +5297,7 @@ function WlList({ items, positive, blur, onTrack, tracked, emptyKey, link }: {
 }) {
   const { t } = useLanguage();
   const maxAbs = Math.max(1, ...items.map(x => Math.abs(x.delta)));
-  const color = positive ? "#10B981" : "#EF4444";
+  const color = positive ? TREND.up : TREND.down;
   if (!items.length) {
     return <div style={{ padding: "24px", fontSize: "12px", color: "var(--color-text-secondary)", textAlign: "center" }}>{t(emptyKey)}</div>;
   }
@@ -6200,10 +6197,10 @@ export default function SitePage({
             </>}
             {/* Metric toggles — shared across Google, Bing and Yandex charts */}
             {([
-              { m: "clicks"      as Metric, icon: <Sparkles size={13}/>, color: C.clicks,      bg: "rgba(59,130,246,0.12)"  },
-              { m: "impressions" as Metric, icon: <Eye      size={13}/>, color: C.impressions, bg: "rgba(139,92,246,0.12)"  },
-              { m: "ctr"         as Metric, icon: <Percent  size={13}/>, color: C.ctr,         bg: "rgba(16,185,129,0.12)"  },
-              { m: "position"    as Metric, icon: <MoveUp   size={13}/>, color: C.position,    bg: "rgba(245,158,11,0.12)"  },
+              { m: "clicks"      as Metric, icon: <Sparkles size={13}/>, color: C.clicks,      bg: tint(C.clicks, 12)  },
+              { m: "impressions" as Metric, icon: <Eye      size={13}/>, color: C.impressions, bg: tint(C.impressions, 12)  },
+              { m: "ctr"         as Metric, icon: <Percent  size={13}/>, color: C.ctr,         bg: tint(C.ctr, 12)  },
+              { m: "position"    as Metric, icon: <MoveUp   size={13}/>, color: C.position,    bg: tint(C.position, 12)  },
             ]).map(({ m, icon, color, bg }) => {
               const on = activeMetrics.has(m);
               return (
@@ -6305,8 +6302,8 @@ export default function SitePage({
                   {activeMetrics.has("position")    && <Line yAxisId="pos"   type="monotone" dataKey={(d: { positionC: number }) => d.positionC > 0 ? d.positionC : null} stroke={C.position}      strokeWidth={1}   strokeDasharray="4 3" dot={false} legendType="none" name={t("avgPosition")} />}
                   {activeMetrics.has("clicks")      && <Area yAxisId="left"  type="monotone" dataKey="clicks"      stroke={C.clicks}       strokeWidth={2}   fill={`url(#sg-clicks)`}      dot={false} />}
                   {activeMetrics.has("impressions") && <Area yAxisId="right" type="monotone" dataKey="impressions" stroke={C.impressions}   strokeWidth={2}   fill={`url(#sg-impressions)`} dot={false} />}
-                  {activeMetrics.has("ctr")         && <Line yAxisId="left"  type="monotone" dataKey="ctr"         stroke={C.ctr}           strokeWidth={1.5} dot={false} />}
-                  {activeMetrics.has("position")    && <Line yAxisId="pos"   type="monotone" dataKey={(d: { position: number }) => d.position > 0 ? d.position : null} stroke={C.position}    strokeWidth={1.5} dot={false} connectNulls name={t("avgPosition")} />}
+                  {activeMetrics.has("ctr")         && <Line className={metricLineClass("ctr")} yAxisId="left"  type="monotone" dataKey="ctr"         stroke={C.ctr}           strokeWidth={1.5} dot={false} />}
+                  {activeMetrics.has("position")    && <Line className={metricLineClass("position")} yAxisId="pos"   type="monotone" dataKey={(d: { position: number }) => d.position > 0 ? d.position : null} stroke={C.position}    strokeWidth={1.5} dot={false} connectNulls name={t("avgPosition")} />}
                 </>
               )}
               {/* Google algorithm update markers (core / spam / discover) */}

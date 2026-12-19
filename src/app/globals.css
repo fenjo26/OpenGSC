@@ -147,6 +147,51 @@
   --shadow-frosted: 0 1px 0 rgba(0, 0, 0, 0.08);         /* sticky nav hairline */
 }
 
+/* ─── Metric + trend colours (src/lib/appearance.ts) ─────────────────────────
+   Charts, chips and column headers read these, never a hex of their own, so the
+   palette switch in Settings → Preferences repaints everything at once. Per-metric
+   picks are written inline on <html> and beat all four blocks below. */
+:root,
+[data-theme="dark"],
+[data-theme="light"] {
+  --metric-clicks:      #3b82f6;
+  --metric-impressions: #8b5cf6;
+  --metric-ctr:         #10b981;
+  --metric-position:    #f59e0b;
+  --trend-up:   #10b981;
+  --trend-down: #ef4444;
+  --trend-flat: #94a3b8;
+}
+
+/* Okabe–Ito: stays distinguishable under protanopia, deuteranopia and tritanopia.
+   Better / worse leaves green / red for blue / vermillion. */
+[data-palette="cvd"] {
+  --metric-clicks:      #56b4e9;
+  --metric-impressions: #cc79a7;
+  --metric-ctr:         #009e73;
+  --metric-position:    #e69f00;
+  --trend-up:   #56b4e9;
+  --trend-down: #d55e00;
+  --trend-flat: #999999;
+}
+[data-theme="light"][data-palette="cvd"] {
+  --metric-clicks:      #0072b2;
+  --trend-up:           #0072b2;
+}
+
+/* …and hue is never the only cue: CTR and position get their own dash pattern. */
+[data-palette="cvd"] .metric-line-ctr .recharts-line-curve,
+[data-palette="cvd"] .metric-line-ctr .recharts-area-curve,
+[data-palette="cvd"] .metric-line-ctr.metric-dash {
+  stroke-dasharray: 8 3 2 3;
+}
+[data-palette="cvd"] .metric-line-position .recharts-line-curve,
+[data-palette="cvd"] .metric-line-position .recharts-area-curve,
+[data-palette="cvd"] .metric-line-position.metric-dash {
+  stroke-dasharray: 2 3;
+  stroke-linecap: round;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;

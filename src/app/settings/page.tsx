@@ -4,7 +4,7 @@ import RybbitSettingsCard from "@/components/RybbitSettingsCard";
 import { useEffect, useState } from "react";
 import { signIn, useSession } from "next-auth/react";
 import {
-  Activity, AlertCircle, ArrowLeft, BarChart3, Bell, CheckCircle, ChevronDown, Copy, DatabaseBackup, Eye, Globe, Key, Plus, RefreshCw, ScrollText, Settings, Sparkles, Users, X, Zap,
+  Activity, AlertCircle, ArrowLeft, BarChart3, Bell, CheckCircle, ChevronDown, Copy, DatabaseBackup, Eye, Globe, Key, Plus, RefreshCw, ScrollText, Settings, Sparkles, Palette, Users, X, Zap,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
@@ -25,6 +25,7 @@ import ReportBrandingCard from "@/components/reports/ReportBrandingCard";       
 import WidgetSettingsCard from "@/components/leads/WidgetSettingsCard";             // N9
 import ExtensionTokenCard from "@/components/ExtensionTokenCard";                   // N11
 import AssistantSettings from "@/components/assistant/AssistantSettings";
+import AppearanceSettings from "@/components/AppearanceSettings";
 
 // One tab per integration or concern — each setting lives in exactly one place. Grouped in the
 // sidebar as: data sources · providers · notifications & integrations · instance.
@@ -837,6 +838,12 @@ function PreferencesSection() {
     <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
       <SectionCard>
         <SectionTitle title={t("singleOperatorTitle")} sub={t("singleOperatorDesc")} />
+      </SectionCard>
+
+      {/* Appearance — theme, metric palette (incl. colour-blind safe), per-metric colours, live preview. */}
+      <SectionCard>
+        <SectionTitle icon={<Palette size={17} color="var(--metric-impressions)" />} title={t("appearanceTitle")} sub={t("appearanceSub")} />
+        <div style={{ marginTop: "16px" }}><AppearanceSettings /></div>
       </SectionCard>
 
       {/* Language */}

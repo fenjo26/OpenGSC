@@ -20,6 +20,7 @@
 
 import { useId, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { ComposedChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { TREND } from "@/lib/appearance";
 import type { CandleRow, MetricCandle, Ohlc } from "@/lib/chartCandles";
 import { candleImproved, pctChange, readChartTypePref, type ChartTypePref } from "@/lib/chartCandles";
 
@@ -34,10 +35,10 @@ export function useChartTypePref(): ChartTypePref {
 }
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
-const GOOD = "#10B981";
-const BAD = "#EF4444";
+const GOOD = TREND.up;
+const BAD = TREND.down;
 /** Flat candle (doji). Mid grey so it reads on both themes and is clearly "no change", not a gap. */
-const FLAT = "#94a3b8";
+const FLAT = TREND.flat;
 
 export type CandleMetricKind = "count" | "pct" | "pos";
 

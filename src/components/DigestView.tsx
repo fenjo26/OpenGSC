@@ -12,6 +12,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import RankFoundAt from "@/components/RankFoundAt";
 import AssistantAskButton from "@/components/assistant/AssistantAskButton";
 import type { DigestData } from "@/lib/digest";
+import { TREND } from "@/lib/appearance";
 
 // The engine tab now reuses the full engine portfolio (per-site summary with period-over-period
 // change), so it can show the same gainers/losers/attention sections as Google.
@@ -47,7 +48,7 @@ const td: React.CSSProperties = { padding: "6px 14px", textAlign: "right", color
 function Delta({ n, invert = false }: { n: number; invert?: boolean }) {
   if (!n) return null;
   const good = invert ? n < 0 : n > 0;
-  return <span style={{ fontSize: "11px", fontWeight: 500, marginLeft: "4px", color: good ? "#10B981" : "#EF4444" }}>{sign(n)}%</span>;
+  return <span style={{ fontSize: "11px", fontWeight: 500, marginLeft: "4px", color: good ? TREND.up : TREND.down }}>{sign(n)}%</span>;
 }
 
 // A titled table that starts collapsed to `initial` rows with a "show all" toggle + CSV.
@@ -236,7 +237,7 @@ export default function DigestView({ data, engines, fetchEngine }: {
                     </div>
                   )}
                 </td>
-                <td style={{ ...td, color: m.d > 0 ? "#10B981" : "#EF4444", fontWeight: 600, whiteSpace: "nowrap" }}>{m.from} → {m.to}</td>
+                <td style={{ ...td, color: m.d > 0 ? TREND.up : TREND.down, fontWeight: 600, whiteSpace: "nowrap" }}>{m.from} → {m.to}</td>
               </tr>
             ))}
           </Section>

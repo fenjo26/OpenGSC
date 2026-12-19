@@ -20,6 +20,7 @@ import KeywordWeightsBar from "@/components/KeywordWeightsBar";
 import RankFoundAt from "@/components/RankFoundAt";
 import { rankErrorKey } from "@/lib/rankError";
 import { useKeywordWeights } from "@/lib/seo/useKeywordWeights";
+import { TREND } from "@/lib/appearance";
 
 type KwRow = {
   id: string; keyword: string; country: string; lang: string; device: string;
@@ -44,7 +45,7 @@ function PosDelta({ position, prev }: { position: number | null; prev: number | 
   const up = position < prev; // lower = better
   const diff = Math.abs(prev - position);
   return (
-    <span style={{ fontSize: "11px", fontWeight: 700, color: up ? "#10B981" : "#EF4444", marginLeft: "6px" }}>
+    <span style={{ fontSize: "11px", fontWeight: 700, color: up ? TREND.up : TREND.down, marginLeft: "6px" }}>
       {up ? "▲" : "▼"}{diff}
     </span>
   );
@@ -66,7 +67,7 @@ function PosSparkline({ history }: { history: { date: string; position: number |
   const improving = pts[pts.length - 1].position <= pts[0].position;
   return (
     <svg width={w} height={h} style={{ display: "block" }}>
-      <polyline points={xy.join(" ")} fill="none" stroke={improving ? "#10B981" : "#EF4444"} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+      <polyline points={xy.join(" ")} fill="none" stroke={improving ? TREND.up : TREND.down} strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }

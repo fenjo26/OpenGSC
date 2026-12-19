@@ -15,6 +15,7 @@ import {
   btnGhost, btnGhostDisabled, ErrorLine, fmtDate, getJson, sendJson, tdNum, tdStyle,
   thStyle, trOf,
 } from "./shared";
+import { TREND } from "@/lib/appearance";
 
 const DEFAULT_PAGE_SIZE = 50;
 const PRESETS = ["all", "new", "young", "rising", "falling", "bounced"] as const;
@@ -324,7 +325,7 @@ export default function DomainsTab({ projectId, version, onOpenDomain }: {
                       {delta !== 0 && (
                         <span style={{
                           marginLeft: 5, fontSize: 11, fontWeight: 600,
-                          color: delta > 0 ? "var(--color-success)" : "var(--color-danger)",
+                          color: delta > 0 ? TREND.up : TREND.down,
                         }}>
                           {delta > 0 ? "+" : "−"}{Math.abs(delta)}
                         </span>

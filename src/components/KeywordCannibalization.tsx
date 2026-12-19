@@ -18,6 +18,7 @@ import UrlCell from "@/components/UrlCell";
 import SitePicker, { SelectedSiteChips, type SiteOption } from "@/components/SitePicker";
 import { Pager, WindowNote, chipBtn, downloadCsv, fileSlug, ghostBtn, idsKey, selectStyle, PAGE_SIZES, type DataWindow } from "@/components/report/ReportKit";
 import { toCsv } from "@/lib/decay/logic";
+import { TREND } from "@/lib/appearance";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 interface CannibalPage {
@@ -352,7 +353,7 @@ function CannibalizationTable({ siteDbId, sites, onSelectSites }: {
                         borderTop: "1px solid var(--color-border)", alignItems: "center", fontSize: "13px", fontVariantNumeric: "tabular-nums",
                       }}>
                         <div style={{ display: "flex", alignItems: "center", gap: "8px", minWidth: 0 }}>
-                          <div style={{ width: "6px", height: "6px", borderRadius: "50%", flexShrink: 0, background: isWinner ? "#10B981" : "#EF4444" }} />
+                          <div style={{ width: "6px", height: "6px", borderRadius: "50%", flexShrink: 0, background: isWinner ? TREND.up : TREND.down }} />
                           <span style={{ minWidth: 0, display: "flex", flex: "0 1 auto" }}><UrlCell label={p.url} href={p.fullUrl} /></span>
                           {isWinner && (
                             <span title={t("kcDominantHint")} style={{ fontSize: "10px", fontWeight: 700, color: "#10B981", background: "rgba(16,185,129,0.1)", padding: "1px 6px", borderRadius: "10px", flexShrink: 0 }}>
@@ -360,7 +361,7 @@ function CannibalizationTable({ siteDbId, sites, onSelectSites }: {
                             </span>
                           )}
                           <div title={t("kcShareHint")} style={{ flex: "0 0 60px", height: "4px", background: "var(--color-border)", borderRadius: "2px", overflow: "hidden" }}>
-                            <div style={{ height: "100%", width: `${p.share}%`, background: isWinner ? "#10B981" : "#EF4444", borderRadius: "2px" }} />
+                            <div style={{ height: "100%", width: `${p.share}%`, background: isWinner ? TREND.up : TREND.down, borderRadius: "2px" }} />
                           </div>
                           <span style={{ fontSize: "11px", color: "var(--color-text-secondary)", flexShrink: 0 }}>{p.share}%</span>
                         </div>

@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from "react";
 import { withShare, isGuestView } from "@/lib/shareParam";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { ShieldCheck, ShieldAlert, Lock, Unlock, Zap, ZapOff, Bug, AlertTriangle, RefreshCw, ExternalLink, Info, CheckCircle, XCircle, Clock } from "lucide-react";
+import { TREND } from "@/lib/appearance";
 
 // ─── Types ────────────────────────────────────────────────────────────────────
 interface SslData {
@@ -66,7 +67,7 @@ function MetricPill({ label, value, unit = "", good }: { label: string; value: n
   return (
     <div style={{ textAlign: "center" }}>
       <div style={{ fontSize: "11px", color: "var(--color-text-secondary)", marginBottom: "2px" }}>{label}</div>
-      <div style={{ fontSize: "14px", fontWeight: 700, color: good === undefined ? "var(--color-text-primary)" : good ? "#10B981" : "#EF4444" }}>
+      <div style={{ fontSize: "14px", fontWeight: 700, color: good === undefined ? "var(--color-text-primary)" : good ? TREND.up : TREND.down }}>
         {value >= 1000 ? (value / 1000).toFixed(1) + "s" : value + (unit || "ms")}
       </div>
     </div>

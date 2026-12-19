@@ -8,6 +8,7 @@ import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
 import { PrivacyProvider } from "@/lib/PrivacyContext";
 import { ThemeProvider } from "@/lib/ThemeContext";
 import { LayoutProvider } from "@/lib/LayoutContext";
+import { APPEARANCE_BOOT_SCRIPT } from "@/lib/appearance";
 
 // N10 (docs/tasks/wave-nov/N10-pwa-push.md) — PWA plumbing through the Next Metadata API
 // (Next 16: manifest + appleWebApp here, themeColor in the separate viewport export — the
@@ -48,6 +49,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Theme + metric palette before first paint (src/lib/appearance.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: APPEARANCE_BOOT_SCRIPT }} />
+      </head>
       <body className="antialiased" suppressHydrationWarning>
         <ClientSessionProvider>
           <ThemeProvider>

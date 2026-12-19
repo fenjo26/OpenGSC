@@ -14,10 +14,11 @@ import { useState } from "react";
 import type { HostChange } from "@/lib/serpmon/types";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { trOf, type Tr } from "./shared";
+import { TREND } from "@/lib/appearance";
 
 /** Colour semantics of a change: enter/up are gains (green), exit/down are losses (red). */
 function chipColor(kind: HostChange["kind"]): string {
-  return kind === "enter" || kind === "up" ? "var(--color-success)" : "var(--color-danger)";
+  return kind === "enter" || kind === "up" ? TREND.up : TREND.down;
 }
 
 const OUTSIDE = "—";

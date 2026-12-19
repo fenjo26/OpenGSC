@@ -20,6 +20,7 @@ import { ChangeChips } from "./ChangeChip";
 import {
   ErrorLine, fmtDate, fmtDateTime, getJson, StatusChip, problemLabel, trOf, VolBar,
 } from "./shared";
+import { TREND } from "@/lib/appearance";
 
 // Ten host series need ten distinguishable colours; chart palettes are data ink, not theme.
 const SERIES_COLORS = ["#2997ff", "#ff9f0a", "#34c759", "#bf5af2", "#ff453a", "#5e5ce6", "#30b0c7", "#ffd60a", "#ff375f", "#98989d"];
@@ -292,7 +293,7 @@ export default function KeywordDrawer({ keywordId, onClose }: {
                               {cur && moves.get(cur.host) && (
                                 <span style={{
                                   marginLeft: 6, fontWeight: 700,
-                                  color: moves.get(cur.host) === "up" ? "var(--color-success)" : "var(--color-danger)",
+                                  color: moves.get(cur.host) === "up" ? TREND.up : TREND.down,
                                 }}>
                                   {moves.get(cur.host) === "up" ? "↑" : "↓"}
                                 </span>

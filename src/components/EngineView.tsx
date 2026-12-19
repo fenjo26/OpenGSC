@@ -9,6 +9,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ComposedChart, Line, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from "recharts";
+import { MV, metricLineClass } from "@/lib/appearance";
 import { Loader2, AlertTriangle, ChevronLeft, ChevronRight, Download } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { severityMeta, problemLabel } from "@/lib/yandexDiagnostics";
@@ -90,12 +91,7 @@ function downloadCsv(filename: string, headers: string[], rows: (string | number
 }
 
 // Same metric colors as the Google (GSC) chart so the Bing/Yandex view feels identical.
-const EC: Record<EngineMetric, string> = {
-  clicks: "#3B82F6",       // blue
-  impressions: "#8B5CF6",  // purple
-  ctr: "#10B981",          // green
-  position: "#F59E0B",     // amber
-};
+const EC: Record<EngineMetric, string> = MV;
 
 type SortKey = "key" | "clicks" | "impressions" | "ctr" | "position";
 
@@ -415,8 +411,8 @@ export default function EngineView({ engine, domain, siteDbId, refreshKey, metri
               {anyCmp && active.has("position") && anyPos && <Line yAxisId="pos" type="monotone" dataKey={(d: CmpPoint) => d.positionC ?? null} stroke={EC.position} strokeWidth={1} strokeDasharray="4 3" dot={false} connectNulls legendType="none" />}
               {active.has("clicks") && <Area yAxisId="left" type="monotone" dataKey="clicks" name={t("clicks")} stroke={EC.clicks} strokeWidth={2} fill="url(#eng-clicks)" dot={false} />}
               {active.has("impressions") && <Area yAxisId="right" type="monotone" dataKey="impressions" name={t("impressions")} stroke={EC.impressions} strokeWidth={2} fill="url(#eng-impressions)" dot={false} />}
-              {active.has("ctr") && <Line yAxisId="left" type="monotone" dataKey="ctr" name="CTR" stroke={EC.ctr} strokeWidth={1.5} dot={false} />}
-              {active.has("position") && anyPos && <Line yAxisId="pos" type="monotone" dataKey={(d: CmpPoint) => d.position ?? null} name={t("avgPosition")} stroke={EC.position} strokeWidth={1.5} dot={false} connectNulls />}
+              {active.has("ctr") && <Line className={metricLineClass("ctr")} yAxisId="left" type="monotone" dataKey="ctr" name="CTR" stroke={EC.ctr} strokeWidth={1.5} dot={false} />}
+              {active.has("position") && anyPos && <Line className={metricLineClass("position")} yAxisId="pos" type="monotone" dataKey={(d: CmpPoint) => d.position ?? null} name={t("avgPosition")} stroke={EC.position} strokeWidth={1.5} dot={false} connectNulls />}
               </>
             </ComposedChart>
           </ResponsiveContainer>

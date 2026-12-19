@@ -11,6 +11,7 @@ import {
   Download, Tag, X, Loader2, 
 } from "lucide-react";
 import { AreaChart, Area, ResponsiveContainer, Tooltip } from "recharts";
+import { MV, TREND, tint, metricLineClass } from "@/lib/appearance";
 import { buildCandleRows } from "@/lib/chartCandles";
 import { CandlePanes, useChartTypePref } from "@/components/CandleChartParts";
 import { drSeriesText, type DrPoint } from "@/components/DrSparkline";
@@ -49,11 +50,12 @@ type BrandedFilter = "all" | "branded" | "nonbranded";
 type UptimeFilter = "all" | "issues" | "down" | "up";
 
 // ─── Metric config ────────────────────────────────────────────────────────────
+// CSS variables, not hex: Settings → Preferences → Appearance repaints them (src/lib/appearance.ts).
 const MC = {
-  clicks:      { color: "#3B82F6", bg: "rgba(59,130,246,0.12)"  },
-  impressions: { color: "#8B5CF6", bg: "rgba(139,92,246,0.12)" },
-  ctr:         { color: "#10B981", bg: "rgba(16,185,129,0.12)" },
-  position:    { color: "#F59E0B", bg: "rgba(245,158,11,0.12)" },
+  clicks:      { color: MV.clicks,      bg: tint(MV.clicks, 12)      },
+  impressions: { color: MV.impressions, bg: tint(MV.impressions, 12) },
+  ctr:         { color: MV.ctr,         bg: tint(MV.ctr, 12)         },
+  position:    { color: MV.position,    bg: tint(MV.position, 12)    },
 } as const;
 
 // ─── Mock data ────────────────────────────────────────────────────────────────
@@ -299,7 +301,7 @@ function ChartTooltip({ active, payload }: { active?: boolean; payload?: { paylo
           </div>
           <div style={{ textAlign: "right", fontWeight: 600 }}>
             {curr}
-            {pct && <span style={{ fontSize: "10px", marginLeft: "3px", color: pct.startsWith("↑") ? "#10B981" : "#EF4444" }}> {pct}</span>}
+            {pct && <span style={{ fontSize: "10px", marginLeft: "3px", color: pct.startsWith("↑") ? TREND.up : TREND.down }}> {pct}</span>}
           </div>
           <div style={{ textAlign: "right", color: "#999" }}>{prev}</div>
         </div>
@@ -367,7 +369,7 @@ function MultiMetricChart({ data, activeMetrics, prevTrend = true, candles = fal
             fill="none" dot={false} isAnimationActive={false} legendType="none" />
         ))}
         {metrics.map(({ m, nKey }) => activeMetrics.has(m) && (
-          <Area key={m} type="monotone" dataKey={nKey}
+          <Area key={m} className={metricLineClass(m)} type="monotone" dataKey={nKey}
             stroke={MC[m].color} strokeWidth={1.5}
             fill={`url(#g-${m})`} dot={false} isAnimationActive={false} />
         ))}
@@ -1824,7 +1826,7 @@ function PortfolioPageContent() {
                   </span>
                   <span style={{fontWeight:600,filter:blur?"blur(5px)":"none",transition:"filter 0.25s"}}>{fmtVal(m,value)}</span>
                   {change !== 0 && showPct && comparison !== "disabled" && (
-                    <span style={{fontSize:"10px",color:good?"#10B981":"#EF4444",fontWeight:500,filter:blur?"blur(5px)":"none",transition:"filter 0.25s"}}>
+                    <span style={{fontSize:"10px",color:good?TREND.up:TREND.down,fontWeight:500,filter:blur?"blur(5px)":"none",transition:"filter 0.25s"}}>
                       {arrow}{Math.abs(change)}%
                     </span>
                   )}
@@ -2149,10 +2151,10 @@ function PortfolioPageContent() {
 
         {/* Metric toggles with text labels — same icons as on cards */}
         {([
-          {m:"clicks"      as Metric, icon:"✦", label:t("clicks"),      color:"#3B82F6", bg:"rgba(59,130,246,0.12)"},
-          {m:"impressions" as Metric, icon:"◉", label:t("impressions"), color:"#8B5CF6", bg:"rgba(139,92,246,0.12)"},
-          {m:"ctr"         as Metric, icon:"%", label:"CTR",             color:"#10B981", bg:"rgba(16,185,129,0.12)"},
-          {m:"position"    as Metric, icon:"↑", label:t("avgPosition"),  color:"#F59E0B", bg:"rgba(245,158,11,0.12)"},
+          {m:"clicks"      as Metric, icon:"✦", label:t("clicks"),      color:MC.clicks.color, bg:MC.clicks.bg},
+          {m:"impressions" as Metric, icon:"◉", label:t("impressions"), color:MC.impressions.color, bg:MC.impressions.bg},
+          {m:"ctr"         as Metric, icon:"%", label:"CTR",             color:MC.ctr.color, bg:MC.ctr.bg},
+          {m:"position"    as Metric, icon:"↑", label:t("avgPosition"),  color:MC.position.color, bg:MC.position.bg},
         ]).map(({m, icon, label, color, bg}) => {
           const active = activeMetrics.has(m);
           return (
@@ -2324,10 +2326,10 @@ function PortfolioPageContent() {
       {!loading && visibleForTotals.length > 0 && (
         <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"8px",marginTop:"12px"}}>
           {([
-            {label:t("totalClicks"),      icon:"✦", color:"#3B82F6", bg:"rgba(59,130,246,0.06)", value: fmtK(totalClicks),          sub: t("fromNSites").replace("{n}", String(visibleForTotals.length))},
-            {label:t("totalImpressions"), icon:"◉", color:"#8B5CF6", bg:"rgba(139,92,246,0.06)", value: fmtK(totalImpressions),      sub: t("fromNSites").replace("{n}", String(visibleForTotals.length))},
-            {label:t("averageCTR"),       icon:"%", color:"#10B981", bg:"rgba(16,185,129,0.06)", value: `${avgCtr}%`,                sub: withCtr.length > 0 ? t("acrossNSites").replace("{n}", String(withCtr.length)) : t("noData")},
-            {label:t("averagePosition"),  icon:"↑", color:"#F59E0B", bg:"rgba(245,158,11,0.06)", value: avgPos > 0 ? String(avgPos) : "—", sub: withPos.length > 0 ? t("acrossNSites").replace("{n}", String(withPos.length)) : t("noData")},
+            {label:t("totalClicks"),      icon:"✦", color:MC.clicks.color, bg:tint(MC.clicks.color, 6), value: fmtK(totalClicks),          sub: t("fromNSites").replace("{n}", String(visibleForTotals.length))},
+            {label:t("totalImpressions"), icon:"◉", color:MC.impressions.color, bg:tint(MC.impressions.color, 6), value: fmtK(totalImpressions),      sub: t("fromNSites").replace("{n}", String(visibleForTotals.length))},
+            {label:t("averageCTR"),       icon:"%", color:MC.ctr.color, bg:tint(MC.ctr.color, 6), value: `${avgCtr}%`,                sub: withCtr.length > 0 ? t("acrossNSites").replace("{n}", String(withCtr.length)) : t("noData")},
+            {label:t("averagePosition"),  icon:"↑", color:MC.position.color, bg:tint(MC.position.color, 6), value: avgPos > 0 ? String(avgPos) : "—", sub: withPos.length > 0 ? t("acrossNSites").replace("{n}", String(withPos.length)) : t("noData")},
           ]).map(({label, icon, color, value, sub}) => (
             <div key={label} style={{padding:"12px 16px",borderRadius:"12px",background:"var(--color-card)",border:"1px solid var(--color-border)"}}>
               <div style={{display:"flex",alignItems:"center",gap:"6px",marginBottom:"6px"}}>
