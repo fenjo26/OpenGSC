@@ -6371,5 +6371,7 @@
   "skin_terminal": "Terminal",
   "skin_terminal_desc": "Fosforgroen; 's nachts scanlines en een beeldbuisvignet",
   "skin_aurora": "Aurora",
-  "skin_aurora_desc": "Koel licht dat over de pagina drijft"
+  "skin_aurora_desc": "Koel licht dat over de pagina drijft",
+  "appearanceAuto": "Auto",
+  "appearanceAutoHint": "Volgt het systeem"
 }

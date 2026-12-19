@@ -6371,5 +6371,7 @@
   "skin_terminal": "Terminal",
   "skin_terminal_desc": "荧光绿；夜间带扫描线和显像管暗角",
   "skin_aurora": "Aurora",
-  "skin_aurora_desc": "在页面上缓缓流动的冷光"
+  "skin_aurora_desc": "在页面上缓缓流动的冷光",
+  "appearanceAuto": "自动",
+  "appearanceAutoHint": "跟随系统"
 }

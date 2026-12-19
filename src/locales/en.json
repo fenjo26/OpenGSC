@@ -6371,5 +6371,7 @@
   "skin_terminal": "Terminal",
   "skin_terminal_desc": "Phosphor green, scanlines and a CRT vignette at night",
   "skin_aurora": "Aurora",
-  "skin_aurora_desc": "Cold light drifting over the page"
+  "skin_aurora_desc": "Cold light drifting over the page",
+  "appearanceAuto": "Auto",
+  "appearanceAutoHint": "Follows your system"
 }

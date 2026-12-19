@@ -6371,5 +6371,7 @@
   "skin_terminal": "Terminal",
   "skin_terminal_desc": "Vert phosphore ; lignes de balayage et vignette CRT la nuit",
   "skin_aurora": "Aurora",
-  "skin_aurora_desc": "Une lumière froide qui dérive sur la page"
+  "skin_aurora_desc": "Une lumière froide qui dérive sur la page",
+  "appearanceAuto": "Auto",
+  "appearanceAutoHint": "Suit le système"
 }

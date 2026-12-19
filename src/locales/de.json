@@ -6371,5 +6371,7 @@
   "skin_terminal": "Terminal",
   "skin_terminal_desc": "Phosphorgrün; nachts Scanlines und Röhren-Vignette",
   "skin_aurora": "Aurora",
-  "skin_aurora_desc": "Kaltes Licht, das über die Seite zieht"
+  "skin_aurora_desc": "Kaltes Licht, das über die Seite zieht",
+  "appearanceAuto": "Auto",
+  "appearanceAutoHint": "Folgt dem System"
 }

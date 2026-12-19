@@ -6371,5 +6371,7 @@
   "skin_terminal": "Terminal",
   "skin_terminal_desc": "Фосфорный зелёный, ночью — сканлайны и виньетка кинескопа",
   "skin_aurora": "Aurora",
-  "skin_aurora_desc": "Холодное сияние, плывущее по странице"
+  "skin_aurora_desc": "Холодное сияние, плывущее по странице",
+  "appearanceAuto": "Авто",
+  "appearanceAutoHint": "Как в системе"
 }

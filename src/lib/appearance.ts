@@ -140,11 +140,12 @@ export function saveAppearance(a: Appearance) {
 
 /**
  * Inline <head> script: theme, skin and palette before the first paint, so a colour-blind user
- * never sees a flash of red and green. Mirrors ThemeContext ("theme" key, dark by default)
+ * never sees a flash of red and green. Mirrors ThemeContext ("theme" key: dark / light / auto, dark by default)
  * and applyAppearance(); written defensively because it runs before any of our code.
  */
 export const APPEARANCE_BOOT_SCRIPT = `(function(){try{var d=document.documentElement;
-d.setAttribute("data-theme",localStorage.getItem("theme")==="light"?"light":"dark");
+var th=localStorage.getItem("theme");if(th==="auto")th=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+d.setAttribute("data-theme",th==="light"?"light":"dark");
 var a=JSON.parse(localStorage.getItem("${STORAGE_KEY}")||"null")||{};
 d.setAttribute("data-palette",a.palette==="cvd"?"cvd":"standard");
 if(typeof a.skin==="string"&&${JSON.stringify(SKINS.map(x=>x.id).filter(x=>x!=="opengsc"))}.indexOf(a.skin)>=0)d.setAttribute("data-skin",a.skin);

@@ -6371,5 +6371,7 @@
   "skin_terminal": "Terminal",
   "skin_terminal_desc": "Verde fósforo; líneas de barrido y viñeta CRT de noche",
   "skin_aurora": "Aurora",
-  "skin_aurora_desc": "Luz fría que se desliza por la página"
+  "skin_aurora_desc": "Luz fría que se desliza por la página",
+  "appearanceAuto": "Auto",
+  "appearanceAutoHint": "Sigue al sistema"
 }

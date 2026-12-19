@@ -7,7 +7,7 @@
 
 import { useMemo, useState, useSyncExternalStore } from "react";
 import { ComposedChart, Area, Line, ResponsiveContainer, XAxis, YAxis } from "recharts";
-import { Check, Eye, Moon, Palette as PaletteIcon, RotateCcw, Sun } from "lucide-react";
+import { Check, Eye, Moon, Palette as PaletteIcon, RotateCcw, Sun, SunMoon } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { useTheme } from "@/lib/ThemeContext";
 import {
@@ -109,6 +109,16 @@ function ThemeThumb({ skin, dark }: { skin: Skin; dark: boolean }) {
   );
 }
 
+/** "Auto": both halves, light on the left — the system picks one at any given moment. */
+function AutoThumb({ skin }: { skin: Skin }) {
+  return (
+    <div style={{ height: 64, borderRadius: 8, overflow: "hidden", border: "1px solid var(--color-border)", display: "flex", marginBottom: 10 }}>
+      <MiniWindow c={SKIN_THUMBS[skin].light} />
+      <MiniWindow c={SKIN_THUMBS[skin].dark} />
+    </div>
+  );
+}
+
 function TrendChip({ up, text }: { up: boolean; text: string }) {
   const c = up ? TREND.up : TREND.down;
   return (
@@ -121,7 +131,7 @@ function TrendChip({ up, text }: { up: boolean; text: string }) {
 // ── The section ─────────────────────────────────────────────────────────────────
 export default function AppearanceSettings() {
   const { t } = useLanguage();
-  const { dark, setDark } = useTheme();
+  const { dark, mode, setMode } = useTheme();
   const [appearance, setAppearance] = useAppearance();
   const [openPicker, setOpenPicker] = useState<MetricKey | null>(null);
   const [vision, setVision] = useState<Vision>("normal");
@@ -174,10 +184,15 @@ export default function AppearanceSettings() {
         <div>
           <div style={label}>{t("appearanceMode")}</div>
           <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            {([[true, t("appearanceDark"), <Moon key="m" size={14} />], [false, t("appearanceLight"), <Sun key="s" size={14} />]] as const).map(([isDark, name, icon]) => (
-              <OptionCard key={String(isDark)} on={dark === isDark} onClick={() => setDark(isDark)} testId={`appearance-theme-${isDark ? "dark" : "light"}`}>
-                <ThemeThumb skin={appearance.skin} dark={isDark} />
+            {([["dark", t("appearanceDark"), <Moon key="m" size={14} />], ["light", t("appearanceLight"), <Sun key="s" size={14} />], ["auto", t("appearanceAuto"), <SunMoon key="a" size={14} />]] as const).map(([m, name, icon]) => (
+              <OptionCard key={m} on={mode === m} onClick={() => setMode(m)} testId={`appearance-theme-${m}`}>
+                {m === "auto" ? <AutoThumb skin={appearance.skin} /> : <ThemeThumb skin={appearance.skin} dark={m === "dark"} />}
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: "13px", fontWeight: 600 }}>{icon}{name}</span>
+                {m === "auto" && (
+                  <div style={{ ...muted, fontSize: "11px", marginTop: 3 }}>
+                    {t("appearanceAutoHint")} · {dark ? t("appearanceDark") : t("appearanceLight")}
+                  </div>
+                )}
               </OptionCard>
             ))}
           </div>
