@@ -20,6 +20,7 @@ This wiki is the user manual. It explains how to install OpenGSC, what each scre
 | [Installation](Installation) | One-line installer, requirements, manual install, swap on small VPSes |
 | [Docker](Docker) | Running with `docker compose`, volumes, reverse proxy |
 | [Configuration Reference](Configuration-Reference) | Every environment variable in `.env` |
+| [Appearance and Themes](Appearance-and-Themes) | Ten light/dark themes, auto mode, colour-blind palette, metric colours |
 | [Updating and Backups](Updating-and-Backups) | The UI updater, `update.sh`, scheduled encrypted backups, restoring |
 
 ## Using OpenGSC

@@ -5,6 +5,7 @@
 - [Google Cloud Setup](Google-Cloud-Setup)
 - [First Login and Team](First-Login-and-Team)
 - [What Needs What](What-Needs-What)
+- [Appearance and Themes](Appearance-and-Themes)
 
 **Install and run**
 - [Installation](Installation)

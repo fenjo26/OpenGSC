@@ -75,7 +75,7 @@ Settings is grouped into four blocks. Old links such as `?tab=api-keys` still re
 | Notifications & integrations | **Notifications** | Telegram, Slack, Discord, Teams, e-mail, webhook, web push; alert rules |
 | | **Integrations** | MCP token, audit widget, browser-extension token |
 | Instance | **Team Members** | Members and roles, your password |
-| | **Preferences** | Language, chart style, report branding |
+| | **Preferences** | Language, [appearance and themes](Appearance-and-Themes), chart style, report branding |
 | | **Sync** | Daily automatic GSC sync (off by default) |
 | | **Uptime** | Uptime monitor defaults, heartbeat URL |
 | | **Backups** | Scheduled, encrypted, offsite backups (owner only) |

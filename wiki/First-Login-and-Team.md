@@ -85,6 +85,6 @@ The secret is shown once. If it's lost, issue a new one. Members can be **suspen
 
 ## Workspace preferences
 
-**Settings → Preferences**: interface language (also on the login screen), chart style and client-report branding. Telegram/Slack alerts and digests are sent in the language you choose.
+**Settings → Preferences**: interface language (also on the login screen), [appearance and themes](Appearance-and-Themes), chart style and client-report branding. Telegram/Slack alerts and digests are sent in the language you choose.
 
 Supported languages: English, Русский, Українська, Français, Español, Deutsch, 简体中文, Nederlands.
