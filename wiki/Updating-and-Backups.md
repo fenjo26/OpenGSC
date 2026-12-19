@@ -48,7 +48,7 @@ pm2 restart opengsc --update-env
 
 ### Docker
 
-`git pull && docker compose up -d --build`. The UI update button refuses on non-git installs. See [Docker](Docker#updating).
+Prebuilt image: `docker compose pull && docker compose up -d`. Source build: `git pull && docker compose up -d --build`. The UI update button refuses on non-git installs. See [Docker](Docker#updating).
 
 ### When an update hangs or fails
 

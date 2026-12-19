@@ -3,6 +3,17 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [Unreleased]
+
+### Added — Docker without building
+
+- **A prebuilt image on every release:** `ghcr.io/fenjo26/opengsc` for amd64 and arm64, tagged with the version, the minor line and `latest`. Install is `deploy/compose.yaml` plus `.env` and `docker compose up -d` — no `git clone`, no Node, and no 2.4 GB Turbopack build, so a 1 GB VPS, a NAS or a default Docker Desktop on Windows or macOS is enough. Update with `docker compose pull && docker compose up -d`; `OPENGSC_VERSION` pins a release.
+- **Cloudflare Tunnel in both compose files:** an optional `cloudflared` service (`COMPOSE_PROFILES=tunnel` + `CLOUDFLARE_TUNNEL_TOKEN`) gives the instance a public HTTPS hostname with no open ports and no reverse proxy. Setup in [`docs/DOCKER-SETUP.md`](docs/DOCKER-SETUP.md#cloudflare-tunnel-https-without-a-reverse-proxy).
+
+### Fixed
+
+- **`PORT` in `.env` no longer breaks a Docker install.** It used to reach `next start` inside the container too, so the app listened on the new port while Compose still forwarded to 3000. The container now always listens on 3000 and `PORT` only picks the host port.
+
 ## [1.19.0] — 2026-12-11
 
 **Database:** new tables `AiDailyMetric`, `CreatorProfile`, `CreatorAiDaily` — run `npx prisma db push` (`update.sh` and the in-app update do it). No new settings and no new Google permissions.

@@ -628,7 +628,7 @@ Tested on **Ubuntu 22.04 LTS**; other Debian-based distros also work. CentOS/RHE
 
 ## 🚀 Installation
 
-> **Prefer Docker?** `cp .env.template .env`, fill it in, `docker compose up -d` — full guide in [`docs/DOCKER-SETUP.md`](docs/DOCKER-SETUP.md). The steps below cover the recommended one-line VPS install.
+> **Prefer Docker?** A prebuilt image (amd64 + arm64) needs no clone and no build: download [`deploy/compose.yaml`](deploy/compose.yaml) and `.env.template` as `.env`, fill it in, `docker compose up -d`. Works on Windows and macOS with Docker Desktop, and an optional Cloudflare Tunnel gives public HTTPS without a reverse proxy — full guide in [`docs/DOCKER-SETUP.md`](docs/DOCKER-SETUP.md). The steps below cover the recommended one-line VPS install.
 
 ### 1. Create a Google OAuth app (~5 minutes)
 

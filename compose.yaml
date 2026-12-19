@@ -1,4 +1,7 @@
-# OpenGSC — Docker Compose deployment.
+# OpenGSC — Docker Compose deployment, built from this checkout.
+# Don't want to build? deploy/compose.yaml runs the prebuilt image from ghcr.io instead —
+# one file plus .env, no git clone and no 2.4 GB build (docs/DOCKER-SETUP.md).
+#
 # 1) cp .env.template .env  and fill in NEXTAUTH_SECRET, NEXTAUTH_URL, GOOGLE_CLIENT_ID/SECRET
 #    (DATABASE_URL is set by the container — leave it out or it will be overridden below)
 # 2) docker compose up -d
@@ -10,8 +13,6 @@
 services:
   opengsc:
     build: .
-    # Or use a prebuilt image instead of build:
-    # image: ghcr.io/fenjo26/opengsc:latest
     restart: unless-stopped
     ports:
       - "${PORT:-3000}:3000"
@@ -20,8 +21,24 @@ services:
     environment:
       # Inside the container the DB always lives on the volume — overrides .env
       DATABASE_URL: "file:/data/prod.db"
+      # PORT in .env picks the HOST port (mapping above); the app inside always listens on 3000.
+      PORT: "3000"
     volumes:
       - opengsc-data:/data
+
+  # Cloudflare Tunnel: public HTTPS without opening ports or running a reverse proxy.
+  # Off unless the `tunnel` profile is active — set CLOUDFLARE_TUNNEL_TOKEN and
+  # COMPOSE_PROFILES=tunnel in .env, and point the tunnel's public hostname at
+  # http://opengsc:3000 in the Cloudflare dashboard (docs/DOCKER-SETUP.md).
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    profiles: ["tunnel"]
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:-}
+    depends_on:
+      - opengsc
 
 volumes:
   opengsc-data:

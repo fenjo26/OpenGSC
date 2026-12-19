@@ -457,6 +457,16 @@ curl -fsSL https://raw.githubusercontent.com/fenjo26/opengsc/main/install.sh | s
 ```
 Скрипт спросит домен, установит Node.js 24 LTS, PM2, Nginx, выпустит SSL Let's Encrypt, настроит файрвол и запустит приложение.
 
+**Через Docker** (Linux, Windows и macOS с Docker Desktop) — готовый образ под amd64 и arm64, без `git clone` и без сборки, хватает 1 ГБ памяти:
+```bash
+mkdir opengsc && cd opengsc
+curl -fsSLO https://raw.githubusercontent.com/fenjo26/OpenGSC/main/deploy/compose.yaml
+curl -fsSL https://raw.githubusercontent.com/fenjo26/OpenGSC/main/.env.template -o .env
+# заполните NEXTAUTH_SECRET, NEXTAUTH_URL, GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET в .env
+docker compose up -d
+```
+Обновление: `docker compose pull && docker compose up -d`. Опционально — Cloudflare Tunnel: публичный HTTPS без открытых портов и nginx. Подробности в [docs/DOCKER-SETUP.md](docs/DOCKER-SETUP.md).
+
 Проще всего обновляться прямо из панели: **Настройки → баннер новой версии → «Обновить»**. Скрипт сам сделает бэкап SQLite, `git pull`, установку зависимостей, миграцию схемы, сборку и рестарт, с живым логом в интерфейсе.
 
 **Если обновление через UI зависло или упало** — зайдите по SSH и запустите тот же скрипт напрямую, так вы увидите полный вывод в своём терминале и не будете зависеть от стабильности стрима в браузере:
