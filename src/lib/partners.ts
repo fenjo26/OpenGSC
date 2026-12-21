@@ -288,3 +288,55 @@ export const SUPPORT_PARTNERS: readonly PartnerEntry<PartnerId>[] = PARTNERS;
 // Donation address of the "Support Developer" view — shared by the modal and /partners
 // so the two surfaces can never drift apart.
 export const USDT_ADDRESS = "TN7v2NArTXd5J2eMuGFpXmgzAFsoZpWcZu";
+
+// Recommended affiliate programs — shown above the partner wall on /partners and as a
+// logo row in the "Support Developer" modal. Same programs and referral links as the
+// Orbitra "Affiliate networks" page. Text keys: recProg<Id> and recProg<Id>Tag.
+type RecommendedProgram<Id extends string = string> = {
+  id: Id;
+  name: string;
+  href: string;
+  logo: string;
+  imgStyle: CSSProperties;
+};
+
+const RECOMMENDED = [
+  {
+    id: "Mapgroup",
+    name: "MapGroup",
+    href: "https://mapgroup.affise.com/v2/sign/up?ref=15",
+    logo: "/partners/mapgroup-logo.png",
+    imgStyle: { maxWidth: "80px", maxHeight: "22px" } as CSSProperties,
+  },
+  {
+    id: "Travelpayouts",
+    name: "Travelpayouts",
+    href: "https://www.travelpayouts.com/?marker=764046",
+    logo: "/partners/travelpayouts-logo.svg",
+    imgStyle: { maxWidth: "80px", maxHeight: "16px" } as CSSProperties,
+  },
+  {
+    id: "Advertisenet",
+    name: "Advertise.net",
+    href: "https://advertise.net/?ref=155178#signup",
+    logo: "/partners/advertise-net-logo.png",
+    imgStyle: { maxHeight: "36px" } as CSSProperties,
+  },
+  {
+    id: "Pinup",
+    name: "PIN-UP Partners",
+    href: "https://partners-pu.com/?referral=pexd87k3n1",
+    logo: "/partners/pinup-partners-logo.svg",
+    imgStyle: { maxWidth: "76px", maxHeight: "30px" } as CSSProperties,
+  },
+] as const satisfies readonly RecommendedProgram[];
+
+export type RecommendedProgramId = (typeof RECOMMENDED)[number]["id"];
+export const RECOMMENDED_PROGRAMS: readonly RecommendedProgram<RecommendedProgramId>[] = RECOMMENDED;
+
+// Card / PayPal / GitHub Sponsors — the same links as .github/FUNDING.yml.
+export const DONATION_LINKS = [
+  { id: "Github", name: "GitHub Sponsors", href: "https://github.com/sponsors/fenjo26", icon: "💖" },
+  { id: "Wise", name: "Wise", href: "https://wise.com/pay/me/ruslanl238", icon: "🏦" },
+  { id: "Paypal", name: "PayPal", href: "https://www.paypal.com/ncp/payment/BGPK42QQZRR5W", icon: "💳" },
+] as const;

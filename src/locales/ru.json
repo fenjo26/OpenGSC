@@ -6373,5 +6373,20 @@
   "skin_aurora": "Aurora",
   "skin_aurora_desc": "Холодное сияние, плывущее по странице",
   "appearanceAuto": "Авто",
-  "appearanceAutoHint": "Как в системе"
+  "appearanceAutoHint": "Как в системе",
+  "recProgramsTitle": "Рекомендованные партнёрские программы",
+  "recProgramsSubtitle": "Сервисы для разных вертикалей и гео. Это партнёрские ссылки — переход по ним помогает развивать OpenGSC.",
+  "recProgMapgroupTag": "iGaming",
+  "recProgMapgroup": "Большой выбор гео и возможностей. Magic link сам направляет трафик на лучший оффер — без ручной ротации. Стабильные выплаты.",
+  "recProgTravelpayoutsTag": "Туризм",
+  "recProgTravelpayouts": "Отели, eSIM, аренда авто и экскурсии в одной партнёрской программе — удобно для туристического трафика.",
+  "recProgAdvertisenetTag": "Разные вертикали",
+  "recProgAdvertisenet": "Партнёрская сеть с 2015 года: Betting, Gambling, Finance, Dating, E-commerce и Games — офферы почти под любую сферу.",
+  "recProgPinupTag": "Беттинг и iGaming",
+  "recProgPinup": "Широкий выбор гео для беттинг- и iGaming-трафика. Подробности и условия — в партнёрском кабинете.",
+  "donateOtherTitle": "Другие способы поддержать",
+  "donateOtherDesc": "Разово или ежемесячно — любая сумма помогает OpenGSC оставаться бесплатной.",
+  "donateGithubDesc": "Ежемесячно или разово через GitHub",
+  "donateWiseDesc": "Картой или банковским переводом через Wise",
+  "donatePaypalDesc": "Картой или с баланса PayPal"
 }

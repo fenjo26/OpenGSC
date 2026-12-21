@@ -3,9 +3,14 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
-## [1.21.0] — 2026-12-19
+## [1.21.0] — 2026-12-21
 
 **Database:** no schema changes. No new settings and no new Google permissions.
+
+### Added — Support the project
+
+- **Recommended affiliate programs** on the Partners page and in the "Support developer" window: MapGroup (iGaming, magic link), Travelpayouts (travel: hotels, eSIM, car rental, tours), Advertise.net (betting, gambling, finance, dating, e-commerce, games) and PIN-UP Partners (betting and iGaming), with descriptions in all 8 languages. The block says plainly that these are affiliate links that support OpenGSC.
+- **More ways to donate:** GitHub Sponsors, Wise and PayPal next to the USDT address, and a `.github/FUNDING.yml` that shows the "Sponsor" button on the GitHub repository.
 
 ### Added — Appearance and themes
 

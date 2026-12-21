@@ -6373,5 +6373,20 @@
   "skin_aurora": "Aurora",
   "skin_aurora_desc": "Koel licht dat over de pagina drijft",
   "appearanceAuto": "Auto",
-  "appearanceAutoHint": "Volgt het systeem"
+  "appearanceAutoHint": "Volgt het systeem",
+  "recProgramsTitle": "Aanbevolen affiliateprogramma's",
+  "recProgramsSubtitle": "Diensten voor verschillende verticals en geo's. Dit zijn affiliatelinks — als je ze gebruikt, steun je de ontwikkeling.",
+  "recProgMapgroupTag": "iGaming",
+  "recProgMapgroup": "Een ruime keuze aan geo's en mogelijkheden. Magic links sturen verkeer automatisch naar de best converterende offer — zonder handmatige rotatie. Stabiele uitbetalingen.",
+  "recProgTravelpayoutsTag": "Reizen",
+  "recProgTravelpayouts": "Hotels, eSIM's, autoverhuur en excursies in één affiliateprogramma — handig voor reisverkeer.",
+  "recProgAdvertisenetTag": "Meerdere verticals",
+  "recProgAdvertisenet": "Affiliatenetwerk sinds 2015: Betting, Gambling, Finance, Dating, E-commerce en Games — offers voor bijna elke niche.",
+  "recProgPinupTag": "Betting & iGaming",
+  "recProgPinup": "Een ruime keuze aan geo's voor betting- en iGaming-verkeer. Details en voorwaarden staan in je partneraccount.",
+  "donateOtherTitle": "Meer manieren om te steunen",
+  "donateOtherDesc": "Eenmalig of maandelijks — elk bedrag helpt om het project gratis te houden.",
+  "donateGithubDesc": "Maandelijks of eenmalig via GitHub",
+  "donateWiseDesc": "Per kaart of bankoverschrijving via Wise",
+  "donatePaypalDesc": "Per kaart of PayPal-saldo"
 }

@@ -12,7 +12,7 @@ import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { aparserConfiguredLocally, isAparserConfigured, resetAparserConfiguredCache } from "@/lib/seo/aparserConfigured";
 import UpdateBanner from "@/components/UpdateBanner";
 import SchemaBanner from "@/components/SchemaBanner";
-import { SUPPORT_PARTNERS, USDT_ADDRESS } from "@/lib/partners";
+import { DONATION_LINKS, RECOMMENDED_PROGRAMS, SUPPORT_PARTNERS, USDT_ADDRESS } from "@/lib/partners";
 import AssistantDock from "@/components/assistant/AssistantDock";
 
 // ─── Popup menu helpers ───────────────────────────────────────────────────────
@@ -286,6 +286,67 @@ function FeedbackModal({ mode, onClose }: { mode: "feedback" | "thanks"; onClose
                 </div>
                 <div style={{ fontSize: "11px", color: "var(--color-text-secondary)", marginTop: "6px" }}>
                   {t("usdtNote")}
+                </div>
+              </div>
+
+              {/* Card / PayPal / GitHub Sponsors */}
+              <div style={{ marginTop: "16px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 600, color: "var(--color-text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "8px" }}>
+                  {t("donateOtherTitle")}
+                </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "8px" }}>
+                  {DONATION_LINKS.map(d => (
+                    <a
+                      key={d.id}
+                      href={d.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      title={t(`donate${d.id}Desc`)}
+                      style={{
+                        display: "flex", alignItems: "center", justifyContent: "center", gap: "6px",
+                        padding: "9px 6px", borderRadius: "8px",
+                        background: "rgba(255,255,255,0.04)",
+                        border: "1px solid var(--color-border)",
+                        fontSize: "12px", fontWeight: 600, color: "var(--color-text-primary)",
+                        textDecoration: "none", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
+                        transition: "border-color 0.15s",
+                      }}
+                      onMouseOver={e => (e.currentTarget.style.borderColor = "var(--color-accent-purple)")}
+                      onMouseOut={e => (e.currentTarget.style.borderColor = "var(--color-border)")}
+                    >
+                      <span aria-hidden="true">{d.icon}</span>{d.id === "Github" ? "GitHub" : d.name}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              {/* Recommended affiliate programs — logos only here; descriptions on /partners. */}
+              <div style={{ marginTop: "20px" }}>
+                <div style={{ fontSize: "11px", fontWeight: 600, color: "var(--color-text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em", marginBottom: "8px" }}>
+                  {t("recProgramsTitle")}
+                </div>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
+                  {RECOMMENDED_PROGRAMS.map(p => (
+                    <a
+                      key={p.id}
+                      href={p.href}
+                      target="_blank"
+                      rel="sponsored noopener noreferrer"
+                      title={`${p.name} — ${t(`recProg${p.id}Tag`)}`}
+                      style={{
+                        width: "92px", height: "44px", borderRadius: "8px",
+                        background: "#ffffff",
+                        border: "1px solid var(--color-border)",
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                        textDecoration: "none",
+                        transition: "border-color 0.15s",
+                      }}
+                      onMouseOver={e => (e.currentTarget.style.borderColor = "var(--color-accent-purple)")}
+                      onMouseOut={e => (e.currentTarget.style.borderColor = "var(--color-border)")}
+                    >
+                      <img src={p.logo} alt={p.name} style={{ display: "block", ...p.imgStyle }} />
+                    </a>
+                  ))}
                 </div>
               </div>
 

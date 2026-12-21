@@ -6373,5 +6373,20 @@
   "skin_aurora": "Aurora",
   "skin_aurora_desc": "在页面上缓缓流动的冷光",
   "appearanceAuto": "自动",
-  "appearanceAutoHint": "跟随系统"
+  "appearanceAutoHint": "跟随系统",
+  "recProgramsTitle": "推荐联盟计划",
+  "recProgramsSubtitle": "覆盖不同垂直领域和地区的服务。这些是联盟链接，使用它们有助于支持 OpenGSC。",
+  "recProgMapgroupTag": "iGaming",
+  "recProgMapgroup": "覆盖大量地区和功能。Magic link 会自动将流量引导至表现最佳的 offer，无需手动轮换。付款稳定。",
+  "recProgTravelpayoutsTag": "旅游",
+  "recProgTravelpayouts": "酒店、eSIM、租车和游览项目集于一个联盟计划，适合旅游流量。",
+  "recProgAdvertisenetTag": "多垂直领域",
+  "recProgAdvertisenet": "自 2015 年运营的联盟网络：Betting、Gambling、Finance、Dating、E-commerce 和 Games，几乎涵盖所有细分领域。",
+  "recProgPinupTag": "博彩与 iGaming",
+  "recProgPinup": "面向博彩和 iGaming 流量的广泛地区选择。详情和条款请查看合作伙伴账户。",
+  "donateOtherTitle": "更多支持方式",
+  "donateOtherDesc": "一次性或每月——任何金额都能帮助 OpenGSC 保持免费。",
+  "donateGithubDesc": "通过 GitHub 按月或一次性赞助",
+  "donateWiseDesc": "通过 Wise 使用银行卡或银行转账",
+  "donatePaypalDesc": "使用银行卡或 PayPal 余额"
 }

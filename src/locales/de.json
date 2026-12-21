@@ -6373,5 +6373,20 @@
   "skin_aurora": "Aurora",
   "skin_aurora_desc": "Kaltes Licht, das über die Seite zieht",
   "appearanceAuto": "Auto",
-  "appearanceAutoHint": "Folgt dem System"
+  "appearanceAutoHint": "Folgt dem System",
+  "recProgramsTitle": "Empfohlene Affiliate-Programme",
+  "recProgramsSubtitle": "Dienste für verschiedene Verticals und Geos. Dies sind Affiliate-Links — wenn du sie nutzt, unterstützt du OpenGSC.",
+  "recProgMapgroupTag": "iGaming",
+  "recProgMapgroup": "Große Auswahl an Geos und Funktionen. Magic Links leiten den Traffic automatisch zum besten Offer — ohne manuelle Rotation. Zuverlässige Auszahlungen.",
+  "recProgTravelpayoutsTag": "Reisen",
+  "recProgTravelpayouts": "Hotels, eSIMs, Mietwagen und Touren in einem Affiliate-Programm — praktisch für Reisetraffic.",
+  "recProgAdvertisenetTag": "Mehrere Verticals",
+  "recProgAdvertisenet": "Ein Affiliate-Netzwerk seit 2015: Betting, Gambling, Finance, Dating, E-commerce und Games — Angebote für fast jede Nische.",
+  "recProgPinupTag": "Betting & iGaming",
+  "recProgPinup": "Große Auswahl an Geos für Betting- und iGaming-Traffic. Details und Bedingungen findest du im Partnerkonto.",
+  "donateOtherTitle": "Weitere Möglichkeiten zu unterstützen",
+  "donateOtherDesc": "Einmalig oder monatlich — jeder Betrag hilft, OpenGSC kostenlos zu halten.",
+  "donateGithubDesc": "Monatlich oder einmalig über GitHub",
+  "donateWiseDesc": "Per Karte oder Banküberweisung über Wise",
+  "donatePaypalDesc": "Per Karte oder PayPal-Guthaben"
 }
