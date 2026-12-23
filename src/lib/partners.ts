@@ -14,7 +14,7 @@ type PartnerEntry<Id extends string = string> = {
   tileBg: string;
   imgStyle: CSSProperties;
   /** Translation key of a running promo badge; omit when the partner has none. */
-  promo?: "partnersPromoMarket369" | "partnersPromoZooproxy" | "partnersPromoLoopway" | "partnersPromoZikcards" | "partnersPromoPsbproxy" | "partnersPromoProxylane" | "partnersPromoXcloak" | "partnersPromoLyraproxy";
+  promo?: "partnersPromoMarket369" | "partnersPromoZooproxy" | "partnersPromoLoopway" | "partnersPromoZikcards" | "partnersPromoPsbproxy" | "partnersPromoProxylane" | "partnersPromoXcloak" | "partnersPromoLyraproxy" | "partnersPromoDidglobal";
   /** Per-partner link rel override. Default at the render sites is "noopener noreferrer";
    *  set this only when the partner marked OUR links the same way (mirrored treatment). */
   rel?: string;
@@ -274,6 +274,16 @@ const PARTNERS = [
     logo: "/partners/gooproxy-logo.png",
     tileBg: "#ffffff",
     imgStyle: { maxHeight: "40px" } as CSSProperties,
+  },
+  {
+    id: "Didglobal",
+    name: "DID Global",
+    // Homepage until DG Partners issues the referral link — swap href then.
+    href: "https://didglobal.biz/?utm_source=opengsc",
+    logo: "/partners/didglobal-logo.svg",
+    tileBg: "#0b0e16",
+    imgStyle: { maxWidth: "76px", maxHeight: "38px" } as CSSProperties,
+    promo: "partnersPromoDidglobal",
   },
 ] as const satisfies readonly PartnerEntry[];
 
