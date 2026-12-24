@@ -7,6 +7,7 @@ import { decode } from "next-auth/jwt";
 import { PrismaAdapter } from "@next-auth/prisma-adapter";
 import { prisma, dbAny } from "./prisma";
 import { ownerAuthState } from "./team/owner";
+import { GOOGLE_DATA_SCOPES } from "./googleConnect/policy";
 import { decideGoogleSignIn, envFlag, parseEmailList } from "./googleSignIn";
 import { clientIpFromHeaders, loginAttempts } from "./auth/loginRateLimit";
 import { defaultPasswordLookup, enforcePasswordRevision } from "./auth/sessionRevocation";
@@ -112,8 +113,7 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
       authorization: {
         params: {
-          scope:
-            "openid email profile https://www.googleapis.com/auth/webmasters.readonly https://www.googleapis.com/auth/analytics.readonly",
+          scope: GOOGLE_DATA_SCOPES,
           prompt: "consent",
           access_type: "offline",
           response_type: "code",

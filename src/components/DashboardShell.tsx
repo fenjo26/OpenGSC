@@ -989,7 +989,7 @@ function TopBar() {
 // iframe, and the client report link (N8, /share/report/<token>) opens for a customer. Both
 // must render with zero app chrome. /share/report/ is already covered by the "/share" prefix;
 // "/embed" is new.
-const AUTH_PATHS = ["/login", "/share", "/join", "/embed"];
+const AUTH_PATHS = ["/login", "/share", "/join", "/connect", "/embed"];
 
 function Shell({ children }: { children: React.ReactNode }) {
   // Shell no longer reads the layout context: page width is applied through CSS custom properties

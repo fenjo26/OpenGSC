@@ -3170,6 +3170,26 @@ model McpLink {
   @@index([userId])
 }
 
+/// A one-time link a client uses to attach their own Google account (issue #46). Revoking deletes
+/// the row; a used row stays as a record of who connected.
+model GoogleConnectLink {
+  id             String    @id @default(cuid())
+  userId         String
+  /// Only this Google address may use the link; empty = any
+  email          String    @default("")
+  /// SHA-256 of the token; the token itself is never stored
+  tokenHash      String    @unique
+  /// SHA-256 of the OAuth state of the attempt in progress, cleared by the first callback
+  stateHash      String?
+  stateExpiresAt DateTime?
+  createdAt      DateTime  @default(now())
+  expiresAt      DateTime
+  usedAt         DateTime?
+  usedEmail      String?
+
+  @@index([userId])
+}
+
 // ─── Assistant ─────────────────────────────────────────────────────────────────
 // One row per conversation with the built-in assistant (src/lib/assistant). Personal to the
 // person who had it: userId is the signed-in member, not the workspace owner, so two members

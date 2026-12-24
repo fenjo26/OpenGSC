@@ -5,6 +5,12 @@ All notable changes to OpenGSC. Dates are release dates; the version shown in
 
 ## [Unreleased]
 
+**Database:** one new table, `GoogleConnectLink` (`npx prisma db push`; the updater does it for you). No new settings, no new Google permissions, and no new redirect URI to register.
+
+### Added
+
+- **Connect a client's Google account with a one-time link** (#46): Settings → My Google Accounts → "Send connect link". The client opens it without an OpenGSC account, sees who is asking and for what, and consents at Google; the account is attached to your workspace and the client gets no session. A link can be limited to one address, expires after 1, 7 or 30 days, works once and can be revoked. If your Google OAuth app is in Testing mode, add the client as a test user first.
+
 ### Fixed
 
 - **Team members can open a site's dashboard and GA4 tab:** the site was looked up by the member's own id instead of the workspace owner's, so these requests answered 401 for everyone but the owner.

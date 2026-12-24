@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import { defaultModelFor, OLLAMA_CLOUD_BASE_URL, OLLAMA_LOCAL_BASE_URL, OMNIROUTE_LOCAL_BASE_URL } from "@/lib/providerDefaults";
 import { readChartTypePref, writeChartTypePref } from "@/lib/chartCandles";
+import GoogleConnectLinks from "@/components/GoogleConnectLinks";
 import TeamMembersPanel from "@/components/TeamMembersPanel";
 import {
   SeoProviderKeysSection, AeoProviderKeysSection, AiGenerationSettings, SerpProviderPicker,
@@ -408,6 +409,8 @@ function AccountsSection({ user, accounts, loadingAccounts, removing, onAdd, onR
             ><Plus size={13} /> {t("addAccount")}</button>
           </div>
         </div>
+
+        <GoogleConnectLinks />
 
         {/* OAuth Test Users warning */}
         <div style={{ padding: "12px 14px", background: "rgba(245,158,11,0.08)", border: "1px solid rgba(245,158,11,0.25)", borderRadius: "8px", marginBottom: "16px" }}>

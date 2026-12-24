@@ -71,6 +71,9 @@ export default withAuth(
         if (pathname.startsWith("/.well-known/")) return true;
         // Accepting an invitation happens before the account exists, so it cannot require a session.
         if (pathname === "/join" || pathname === "/api/team/accept") return true;
+        // A client opening a one-time Google connect link has no account and never gets one. The page
+        // is an empty shell; both API routes check the link's token themselves (lib/googleConnect).
+        if (pathname === "/connect" || pathname === "/api/connect-google" || pathname === "/api/connect-google/start") return true;
         if (pathname.startsWith("/share/")) return true;
         if (pathname.startsWith("/api/") && searchParams.has("shareToken")) return true;
         // ─── wave-nov public prefixes (CONTRACT.md §4) ────────────────────────────────
