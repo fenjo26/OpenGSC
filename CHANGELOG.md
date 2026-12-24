@@ -15,6 +15,10 @@ All notable changes to OpenGSC. Dates are release dates; the version shown in
 
 - **Team members can open a site's dashboard and GA4 tab:** the site was looked up by the member's own id instead of the workspace owner's, so these requests answered 401 for everyone but the owner.
 
+### Changed
+
+- **Ownership transfer is switched off for now** (Settings → Team Members). It handed over the owner role but not the sites, Google accounts, keys and history, so the new owner landed in an empty workspace. If you already used it, nothing was deleted: the data still belongs to the previous owner's account.
+
 ## [1.21.0] — 2026-12-21
 
 **Database:** no schema changes. No new settings and no new Google permissions.

@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 import {
-  deltaFor, effectiveCapabilities, toggleableFor, TUNABLE_CAPABILITIES, type Capability,
+  deltaFor, effectiveCapabilities, OWNERSHIP_TRANSFER_ENABLED, toggleableFor, TUNABLE_CAPABILITIES, type Capability,
 } from "@/lib/team/roles";
 
 type Role = "viewer" | "editor" | "admin";
@@ -253,7 +253,7 @@ export default function TeamMembersPanel() {
             >
               <SlidersHorizontal size={13} />
             </button>
-            {member.role === "admin" && member.status === "active" && !member.invitePending &&
+            {OWNERSHIP_TRANSFER_ENABLED && member.role === "admin" && member.status === "active" && !member.invitePending &&
               <button style={{ ...ghost, color: "#F59E0B" }} disabled={!!busy} title={t("teamTransfer")}
                 onClick={() => { setTransfer(member); setTransferInput(""); }}>
                 <ArrowLeftRight size={13} />

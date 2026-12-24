@@ -3661,6 +3661,7 @@
   "teamTransferGo": "Alles übertragen",
   "teamTransferCancel": "Abbrechen",
   "teamError_invalid_capabilities": "Diese Berechtigungsänderung ist für diese Rolle nicht erlaubt.",
+  "teamError_transfer_unavailable": "Die Eigentumsübertragung ist vorübergehend deaktiviert: Websites und Schlüssel gingen nicht auf den neuen Eigentümer über.",
   "teamError_transfer_requires_active_admin": "Eigentum kann nur an einen aktiven Admin übertragen werden.",
   "teamError_confirmation_required": "Diese Aktion erfordert eine Bestätigung.",
   "loginMemberToggle": "Teammitglied? Mit Passwort anmelden",

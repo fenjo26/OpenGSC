@@ -3661,6 +3661,7 @@
   "teamTransferGo": "全部转让",
   "teamTransferCancel": "取消",
   "teamError_invalid_capabilities": "该权限更改不适用于此角色。",
+  "teamError_transfer_unavailable": "所有权转让已暂时停用：站点和密钥未能转移给新所有者。",
   "teamError_transfer_requires_active_admin": "所有权只能转让给活跃的管理员。",
   "teamError_confirmation_required": "此操作需要确认。",
   "loginMemberToggle": "团队成员？使用密码登录",

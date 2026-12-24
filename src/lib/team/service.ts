@@ -3,7 +3,7 @@ import { createHash, randomBytes } from "node:crypto";
 import bcrypt from "bcryptjs";
 import { prisma, dbAny } from "@/lib/prisma";
 import {
-  assignableRoles, canManageMember, isTeamRole, normalizeEmail, parseCapabilityDelta,
+  assignableRoles, canManageMember, isTeamRole, normalizeEmail, OWNERSHIP_TRANSFER_ENABLED, parseCapabilityDelta,
   passwordProblem, sanitizeDelta, type TeamRole, type WorkspaceRole,
 } from "./roles";
 import { workspaceOwner, type WorkspaceContext } from "./workspace";
@@ -304,6 +304,7 @@ export async function changeOwnPassword(actorId: string, currentPassword: string
  */
 export async function transferOwnership(ws: WorkspaceContext, membershipId: string) {
   if (ws.role !== "owner") throw new TeamError("forbidden", 403);
+  if (!OWNERSHIP_TRANSFER_ENABLED) throw new TeamError("transfer_unavailable", 409);
   const row = await memberships().findFirst({ where: { id: membershipId, ownerId: ws.ownerId } });
   if (!row) throw new TeamError("member_not_found", 404);
   if (row.role !== "admin" || row.status !== "active" || !row.userId) throw new TeamError("transfer_requires_active_admin");

@@ -3661,6 +3661,7 @@
   "teamTransferGo": "Передать всё",
   "teamTransferCancel": "Отмена",
   "teamError_invalid_capabilities": "Такое изменение прав недопустимо для этой роли.",
+  "teamError_transfer_unavailable": "Передача владения временно отключена: сайты и ключи не переходили к новому владельцу.",
   "teamError_transfer_requires_active_admin": "Владение можно передать только активному админу.",
   "teamError_confirmation_required": "Для этого действия нужно подтверждение.",
   "loginMemberToggle": "Участник команды? Войти по паролю",

@@ -92,7 +92,7 @@ try {
       await prisma.user.update({ where: { id: existingOwner.id }, data: { isOwner: false } });
       console.warn(
         `\nNOTE: ${existingOwner.email} still owns every site and metric on this instance.\n` +
-        `      Use Settings → Members → transfer ownership for a complete handover.\n`,
+        `      Ownership transfer is switched off until it can move that data too.\n`,
       );
     }
   } else {

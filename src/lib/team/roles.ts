@@ -25,6 +25,13 @@ export type TeamRole = typeof TEAM_ROLES[number];
 /** The owner is not a membership row — it is the account that owns the data. */
 export type WorkspaceRole = TeamRole | "owner";
 
+/**
+ * Off until a transfer also moves the data. Every table is scoped by the owner's user id, and the
+ * keys and settings sit on that User row; the transfer only moves the `isOwner` mark, so the new
+ * owner lands in an empty workspace. Read by the service (refusal) and the members panel (button).
+ */
+export const OWNERSHIP_TRANSFER_ENABLED: boolean = false;
+
 export const MEMBER_STATUSES = ["active", "invited", "suspended"] as const;
 export type MemberStatus = typeof MEMBER_STATUSES[number];
 

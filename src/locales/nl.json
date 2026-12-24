@@ -3661,6 +3661,7 @@
   "teamTransferGo": "Alles overdragen",
   "teamTransferCancel": "Annuleren",
   "teamError_invalid_capabilities": "Die rechtenwijziging is voor deze rol niet toegestaan.",
+  "teamError_transfer_unavailable": "Eigendomsoverdracht is tijdelijk uitgeschakeld: websites en sleutels gingen niet mee naar de nieuwe eigenaar.",
   "teamError_transfer_requires_active_admin": "Eigendom kan alleen aan een actieve admin worden overgedragen.",
   "teamError_confirmation_required": "Deze actie vereist een bevestiging.",
   "loginMemberToggle": "Teamlid? Inloggen met een wachtwoord",

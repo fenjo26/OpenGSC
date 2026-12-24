@@ -42,11 +42,14 @@ extension resolve through the same effective capabilities, so an agent and a sig
 never disagree about what is allowed. Ownership transfer is a distinct owner-only action
 (`POST /api/team/transfer`, `transferOwnership` in `src/lib/team/service.ts`) that swaps
 `User.isOwner`, re-points every membership row, and demotes the previous owner to an admin.
+It is switched off (`OWNERSHIP_TRANSFER_ENABLED` in `roles.ts`): it moves none of the rows keyed by the
+owner's id, so the new owner would see an empty workspace.
 
 **Identity is not Google.** Accounts authenticate through the Credentials provider; the owner is
 created from the console (`scripts/create-owner.mjs`) and recovered the same way
 (`scripts/set-password.mjs`). Google OAuth exists to attach an `Account` row — the grant behind
-Search Console and Analytics reads — and linking one requires an active owner session. Google may
+Search Console and Analytics reads — and linking one requires an active owner session
+or a one-time link the owner issued to a client (`src/lib/googleConnect`). Google may
 still be used to sign in while the owner has no password, which is the bootstrap state of a fresh
 install and of every instance created before this release; `googleLoginStillAllowed()` in
 `src/lib/auth.ts` encodes that as a state rather than a setting, so there is no migration flag and

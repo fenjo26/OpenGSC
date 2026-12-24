@@ -3661,6 +3661,7 @@
   "teamTransferGo": "Tout transférer",
   "teamTransferCancel": "Annuler",
   "teamError_invalid_capabilities": "Ce changement de permissions n'est pas permis pour ce rôle.",
+  "teamError_transfer_unavailable": "Le transfert de propriété est temporairement désactivé : les sites et les clés ne passaient pas au nouveau propriétaire.",
   "teamError_transfer_requires_active_admin": "La propriété ne peut être transférée qu'à un admin actif.",
   "teamError_confirmation_required": "Cette action nécessite une confirmation.",
   "loginMemberToggle": "Membre de l'équipe ? Se connecter avec un mot de passe",

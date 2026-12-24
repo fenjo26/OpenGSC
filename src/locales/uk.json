@@ -3661,6 +3661,7 @@
   "teamTransferGo": "Передати все",
   "teamTransferCancel": "Скасувати",
   "teamError_invalid_capabilities": "Така зміна прав недопустима для цієї ролі.",
+  "teamError_transfer_unavailable": "Передачу володіння тимчасово вимкнено: сайти й ключі не переходили до нового власника.",
   "teamError_transfer_requires_active_admin": "Володіння можна передати лише активному адміну.",
   "teamError_confirmation_required": "Для цієї дії потрібне підтвердження.",
   "loginMemberToggle": "Учасник команди? Увійти за паролем",

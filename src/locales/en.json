@@ -3661,6 +3661,7 @@
   "teamTransferGo": "Transfer everything",
   "teamTransferCancel": "Cancel",
   "teamError_invalid_capabilities": "That permission change is not allowed for this role.",
+  "teamError_transfer_unavailable": "Ownership transfer is temporarily switched off: it did not move the sites and keys to the new owner.",
   "teamError_transfer_requires_active_admin": "Ownership can only be transferred to an active admin.",
   "teamError_confirmation_required": "Confirmation is required for this action.",
   "loginMemberToggle": "Team member? Sign in with a password",
