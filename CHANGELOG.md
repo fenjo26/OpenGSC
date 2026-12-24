@@ -3,6 +3,12 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [Unreleased]
+
+### Fixed
+
+- **Team members can open a site's dashboard and GA4 tab:** the site was looked up by the member's own id instead of the workspace owner's, so these requests answered 401 for everyone but the owner.
+
 ## [1.21.0] — 2026-12-21
 
 **Database:** no schema changes. No new settings and no new Google permissions.

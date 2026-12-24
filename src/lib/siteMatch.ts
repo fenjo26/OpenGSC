@@ -13,7 +13,8 @@ export function siteWhere(identifier: string): { OR: [{ id: string }, { url: str
 }
 
 export interface SiteAccessDeps {
-  getSession: () => Promise<{ user?: { id?: string } } | null>;
+  /** The workspace the signed-in person may read — the OWNER's id, for members too. Null = no access. */
+  getWorkspaceUserId: () => Promise<string | null>;
   findFirst: (args: { where: Record<string, unknown> }) => Promise<unknown>;
 }
 
@@ -22,8 +23,8 @@ export interface SiteAccessDeps {
  * Contract (covered by src/lib/siteMatch.test.ts):
  *  - share token: site must match identifier AND shareToken AND shareEnabled — owner id comes
  *    from the site itself (a share is scoped to that one site, never a session);
- *  - session: site must match identifier AND belong to the logged-in user — another user's
- *    site (by id OR domain) does not resolve;
+ *  - session: site must match identifier AND belong to the caller's workspace. Sites carry the
+ *    owner's id, so a team member's own id never matches one — resolve the workspace first;
  *  - no session and no/invalid token, or a nonexistent identifier: null.
  */
 export async function resolveSiteAccess(
@@ -31,8 +32,7 @@ export async function resolveSiteAccess(
   siteIdOrDomain: string,
   deps: SiteAccessDeps,
 ): Promise<{ userId: string; site: unknown } | null> {
-  const session = await deps.getSession();
-  const loggedInUserId = session?.user?.id;
+  const workspaceUserId = await deps.getWorkspaceUserId();
 
   const { searchParams } = new URL(req.url);
   const shareToken = searchParams.get('shareToken') ?? undefined;
@@ -44,11 +44,11 @@ export async function resolveSiteAccess(
     if (site) return { userId: (site as { userId: string }).userId, site };
   }
 
-  if (loggedInUserId) {
+  if (workspaceUserId) {
     const site = await deps.findFirst({
-      where: { userId: loggedInUserId, ...siteWhere(siteIdOrDomain) },
+      where: { userId: workspaceUserId, ...siteWhere(siteIdOrDomain) },
     });
-    if (site) return { userId: loggedInUserId, site };
+    if (site) return { userId: workspaceUserId, site };
   }
 
   return null;

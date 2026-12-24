@@ -1,5 +1,4 @@
-import { getServerSession } from 'next-auth';
-import { authOptions } from '@/lib/auth';
+import { workspaceUserId } from '@/lib/team/workspace';
 import { prisma } from '@/lib/prisma';
 import type { Site } from '@/generated/prisma';
 import { resolveSiteAccess } from '@/lib/siteMatch';
@@ -14,7 +13,7 @@ export async function verifyAuthOrShare(
   _isDomain = false
 ): Promise<{ userId: string; site: Site } | null> {
   const r = await resolveSiteAccess(req, siteIdOrDomain, {
-    getSession: () => getServerSession(authOptions),
+    getWorkspaceUserId: () => workspaceUserId(),
     findFirst: (args) => prisma.site.findFirst(args as Parameters<typeof prisma.site.findFirst>[0]),
   });
   return r as { userId: string; site: Site } | null;

@@ -30,12 +30,12 @@ function makeDb(sites: Record<string, unknown>[]) {
     Promise.resolve(sites.find(s => matches(s, args.where)) ?? null);
 }
 
-function makeDeps(sites: Record<string, unknown>[], sessionUserId?: string) {
+function makeDeps(sites: Record<string, unknown>[], workspaceUserId?: string) {
   const calls: { where: Record<string, unknown> }[] = [];
   return {
     calls,
     deps: {
-      getSession: () => Promise.resolve(sessionUserId ? { user: { id: sessionUserId } } : null),
+      getWorkspaceUserId: () => Promise.resolve(workspaceUserId ?? null),
       findFirst: (args: { where: Record<string, unknown> }) => { calls.push(args); return makeDb(sites)(args); },
     },
   };
@@ -90,7 +90,7 @@ test("wrong share token does NOT resolve", async () => {
 });
 
 // ── unauthorized / nonexistent ──────────────────────────────────────────────────────────────
-test("another user's session cannot resolve a site they do not own (id OR domain)", async () => {
+test("another workspace cannot resolve a site they do not own (id OR domain)", async () => {
   const { deps } = makeDeps([SITE, OTHER], "user-intruder");
   assert.equal(await resolveSiteAccess(reqWith(""), SITE.id, deps), null);
   assert.equal(await resolveSiteAccess(reqWith(""), SITE.url, deps), null);
