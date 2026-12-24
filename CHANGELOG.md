@@ -3,9 +3,9 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
-## [Unreleased]
+## [1.21.1] — 2026-12-24
 
-**Database:** one new table, `GoogleConnectLink` (`npx prisma db push`; the updater does it for you). No new settings, no new Google permissions, and no new redirect URI to register.
+**Database:** one new table, `GoogleConnectLink` (`npx prisma db push`; the updater and the Docker image do it for you). No new settings, no new Google permissions, and no new redirect URI to register.
 
 ### Added
 

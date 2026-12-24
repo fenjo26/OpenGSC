@@ -7,7 +7,7 @@
 #   3) docker compose up -d   →  http://localhost:3000
 #
 # Update:   docker compose pull && docker compose up -d
-# Pin a version instead of following latest:  OPENGSC_VERSION=1.21.0 in .env
+# Pin a version instead of following latest:  OPENGSC_VERSION=1.21.1 in .env
 #
 # Cloudflare Tunnel (public HTTPS without opening ports or running a reverse proxy):
 # set CLOUDFLARE_TUNNEL_TOKEN and COMPOSE_PROFILES=tunnel in .env — see docs/DOCKER-SETUP.md.

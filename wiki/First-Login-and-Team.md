@@ -58,6 +58,8 @@ Failed logins are rate-limited per e-mail and per IP over a 15-minute window.
 
 **Settings → My Google Accounts → Add.** Every Search Console property of every connected account appears on the dashboard. Add as many accounts as you have.
 
+To connect a **client's** account without their password, use **Send connect link** in the same section. The client opens the one-time link, consents at Google, and the account is attached to your workspace; they get no login and see no data. If your Google OAuth app is in Testing mode, add the client as a test user first.
+
 - Each account shows **GSC ✓** and, if Analytics is granted, **GA4 ✓**.
 - **Reconnect** an account when its badge is missing, when Google revoked the token, or after enabling the GA4 APIs.
 - If accounts keep disconnecting about once a week, your OAuth app is still in *Testing* mode. See [Google Cloud Setup](Google-Cloud-Setup#testing-vs-in-production-read-this).
