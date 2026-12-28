@@ -96,11 +96,11 @@ function downloadCsv(name: string, csv: string) {
 
 // ─── small pieces ────────────────────────────────────────────────────────────────
 
-const chipBtn = (active: boolean, color = "#3B82F6"): React.CSSProperties => ({
+const chipBtn = (active: boolean, color = "var(--color-accent-blue)"): React.CSSProperties => ({
   display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 11px", borderRadius: 999,
   fontSize: 12, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
   border: `1px solid ${active ? color : "var(--color-border)"}`,
-  background: active ? `${color}1a` : "transparent",
+  background: active ? `color-mix(in srgb, ${color} 10%, transparent)` : "transparent",
   color: active ? color : "var(--color-text-secondary)",
 });
 const selectStyle: React.CSSProperties = {
@@ -140,7 +140,7 @@ function HttpCell({ r, onCheck, busy, canCheck }: { r: HttpResult | undefined; o
       <span title={title} style={{
         display: "inline-flex", alignItems: "center", gap: 4, padding: "2px 8px", borderRadius: 6,
         fontSize: 11.5, fontWeight: 700, fontVariantNumeric: "tabular-nums", whiteSpace: "nowrap",
-        color, background: `${color}18`, border: `1px solid ${color}40`,
+        color, background: `color-mix(in srgb, ${color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 25%, transparent)`,
       }}>
         {label}{hops > 1 && <span style={{ fontWeight: 600, opacity: 0.8 }}>×{hops}</span>}
       </span>

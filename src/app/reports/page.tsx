@@ -20,7 +20,7 @@ const btn: React.CSSProperties = {
   borderRadius: 8, fontSize: 12, fontWeight: 600, cursor: "pointer",
   border: "1px solid var(--color-border)", background: "var(--color-card)", color: "var(--color-text-primary)",
 };
-const btnPrimary: React.CSSProperties = { ...btn, border: "1px solid transparent", background: "#2563eb", color: "#fff" };
+const btnPrimary: React.CSSProperties = { ...btn, border: "1px solid transparent", background: "var(--color-accent-blue)", color: "var(--color-on-accent)" };
 const btnDanger: React.CSSProperties = { ...btn, color: "var(--color-accent-red, #dc2626)" };
 
 const fmtDateTime = (iso: string | null): string =>

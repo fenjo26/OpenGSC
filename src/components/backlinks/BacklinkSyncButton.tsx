@@ -246,8 +246,8 @@ export default function BacklinkSyncButton({
         style={{
           display: "inline-flex", alignItems: "center", gap: "6px",
           padding: compact ? "5px 12px" : "7px 13px", borderRadius: compact ? "6px" : "8px",
-          border: compact ? "1px solid rgba(59,130,246,0.35)" : "none",
-          background: compact ? "transparent" : "#6366F1", color: compact ? "#60a5fa" : "#fff",
+          border: compact ? "1px solid color-mix(in srgb, var(--color-accent-blue) 35%, transparent)" : "none",
+          background: compact ? "transparent" : "#6366F1", color: compact ? "var(--color-accent-blue)" : "#fff",
           fontSize: compact ? "11px" : "12px", fontWeight: 600,
           cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.6 : 1,
         }}

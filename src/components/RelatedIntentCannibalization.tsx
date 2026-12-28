@@ -111,7 +111,7 @@ export default function RelatedIntentCannibalization({ siteDbId, sites = null, o
     <div style={{ display: "flex", flexDirection: "column" }}>
       <div style={{ padding: "20px 28px", borderBottom: "1px solid var(--color-border)", background: "var(--color-card)", display: "flex", flexDirection: "column", gap: "10px" }}>
         <div style={{ display: "flex", gap: "10px", alignItems: "flex-start" }}>
-          <ShieldCheck size={18} color="#60a5fa" style={{ marginTop: "2px", flexShrink: 0 }} />
+          <ShieldCheck size={18} color="var(--color-accent-blue)" style={{ marginTop: "2px", flexShrink: 0 }} />
           <div>
             <div style={{ color: "var(--color-text-primary)", fontWeight: 700, fontSize: "14px" }}>{t("kcIntentTitle")}</div>
             <div style={{ color: "var(--color-text-secondary)", fontSize: "12px", lineHeight: 1.55, marginTop: "3px" }}>{t("kcIntentDescription")}</div>
@@ -128,7 +128,7 @@ export default function RelatedIntentCannibalization({ siteDbId, sites = null, o
             <option value="high">{t("kcIntentConfidenceHigh")}</option>
             <option value="medium">{t("kcIntentConfidenceMediumPlus")}</option>
           </select>
-          {loading && <Loader2 className="spin" size={16} color="#60a5fa" />}
+          {loading && <Loader2 className="spin" size={16} color="var(--color-accent-blue)" />}
         </div>
 
         {error && <div style={{ display: "flex", gap: "7px", alignItems: "center", color: "#f87171", fontSize: "12px" }}><AlertTriangle size={13} /> {error}</div>}
@@ -160,7 +160,7 @@ export default function RelatedIntentCannibalization({ siteDbId, sites = null, o
         {!loading && (
           <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(130px,1fr))", gap: "8px" }}>
             {([
-              [filtered.length, "kcIntentClusters", "#60a5fa"],
+              [filtered.length, "kcIntentClusters", "var(--color-accent-blue)"],
               [filtered.reduce((sum, group) => sum + group.pages.length, 0), "kcCompetingPages", "#f59e0b"],
               [filtered.reduce((sum, group) => sum + group.totalImpressions, 0).toLocaleString(language), "impressions", "#a78bfa"],
               [filtered.filter(group => group.confidenceLevel === "high").length, "kcIntentHighConfidence", "#ef4444"],
@@ -191,7 +191,7 @@ export default function RelatedIntentCannibalization({ siteDbId, sites = null, o
                       <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--color-text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{group.primaryQuery}</div>
                       <div style={{ fontSize: "10px", color: "var(--color-text-tertiary)", marginTop: "3px" }}>{group.siteName} · {group.queries.length} {t("kcQueries")} · {t(intentKey[group.intent] as Parameters<typeof t>[0])}</div>
                     </div>
-                    <span style={{ fontSize: "10px", fontWeight: 700, color, background: `${color}18`, border: `1px solid ${color}55`, borderRadius: "20px", padding: "3px 8px" }}>{group.confidence}% · {t(`kcIntentConfidence${group.confidenceLevel[0].toUpperCase()}${group.confidenceLevel.slice(1)}` as Parameters<typeof t>[0])}</span>
+                    <span style={{ fontSize: "10px", fontWeight: 700, color, background: `color-mix(in srgb, ${color} 9%, transparent)`, border: `1px solid color-mix(in srgb, ${color} 33%, transparent)`, borderRadius: "20px", padding: "3px 8px" }}>{group.confidence}% · {t(`kcIntentConfidence${group.confidenceLevel[0].toUpperCase()}${group.confidenceLevel.slice(1)}` as Parameters<typeof t>[0])}</span>
                     <span style={{ fontSize: "10px", fontWeight: 700, color: "#a78bfa", background: "rgba(167,139,250,.12)", borderRadius: "20px", padding: "3px 8px" }}>{t(recommendationKey[group.recommendation] as Parameters<typeof t>[0])}</span>
                   </button>
 
@@ -211,7 +211,7 @@ export default function RelatedIntentCannibalization({ siteDbId, sites = null, o
                           <th style={{ padding: "7px 6px" }}>URL</th><th>{t("kcIntentPageRole")}</th><th>{t("kcQueries")}</th><th style={{ textAlign: "right" }}>{t("impressions")}</th><th style={{ textAlign: "right" }}>{t("clicks")}</th><th style={{ textAlign: "right" }}>{t("position")}</th><th style={{ textAlign: "right" }}>{t("kcIntentShare")}</th>
                         </tr></thead>
                         <tbody>{group.pages.map(page => <tr key={page.fullUrl} style={{ borderBottom: "1px solid var(--color-border)" }}>
-                          <td style={{ padding: "8px 6px", maxWidth: "280px" }}><span style={{ display: "flex", minWidth: 0 }}><UrlCell label={page.url} href={page.fullUrl} fontSize={11} color="#60a5fa" /></span></td>
+                          <td style={{ padding: "8px 6px", maxWidth: "280px" }}><span style={{ display: "flex", minWidth: 0 }}><UrlCell label={page.url} href={page.fullUrl} fontSize={11} color="var(--color-accent-blue)" /></span></td>
                           <td style={{ color: "var(--color-text-secondary)" }}>{t(roleKey[page.role] as Parameters<typeof t>[0])}</td>
                           <td style={{ color: "var(--color-text-secondary)", maxWidth: "200px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{page.queries.slice(0, 3).join(" · ")}</td>
                           <td style={{ textAlign: "right" }}>{page.impressions.toLocaleString(language)}</td><td style={{ textAlign: "right" }}>{page.clicks}</td><td style={{ textAlign: "right" }}>{page.position.toFixed(1)}</td><td style={{ textAlign: "right", fontWeight: 700 }}>{page.share}%</td>

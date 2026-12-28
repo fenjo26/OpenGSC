@@ -96,46 +96,46 @@ const SKIN_IDS = new Set<string>(SKINS.map(x => x.id));
 type MetricSet = Record<MetricKey, string>;
 /**
  * Each skin's own metric colours (palette "standard"), as Orbitra does it: clicks — the line
- * everyone reads first — takes the skin's accent, and the other three are picked to sit with it
- * while staying apart from each other. Mirrored in globals.css ([data-skin] blocks; a unit test
+ * everyone reads first — takes the skin's accent, and the other three come from Orbitra's fixed
+ * chart set (purple, sky blue, green, amber), skipping whichever would blend into that accent. Mirrored in globals.css ([data-skin] blocks; a unit test
  * keeps the two in step). The colour-blind palette and per-metric picks both win over these.
  */
 export const SKIN_METRICS: Record<Exclude<Skin, "opengsc">, { light: MetricSet; dark: MetricSet }> = {
   orbitra: {
     light: { clicks: "#f05a3e", impressions: "#8b5cf6", ctr: "#10b981", position: "#0ea5e9" },
-    dark:  { clicks: "#f05a3e", impressions: "#a78bfa", ctr: "#34d399", position: "#38bdf8" },
+    dark:  { clicks: "#f05a3e", impressions: "#8b5cf6", ctr: "#10b981", position: "#0ea5e9" },
   },
   cobalt: {
-    light: { clicks: "#0070d1", impressions: "#6e56cf", ctr: "#00a88f", position: "#f5a623" },
-    dark:  { clicks: "#53b1ff", impressions: "#9f8cf0", ctr: "#2fd4b4", position: "#ffbe55" },
+    light: { clicks: "#0070d1", impressions: "#8b5cf6", ctr: "#10b981", position: "#f59e0b" },
+    dark:  { clicks: "#0070d1", impressions: "#8b5cf6", ctr: "#10b981", position: "#f59e0b" },
   },
   indigo: {
-    light: { clicks: "#5865f2", impressions: "#eb459e", ctr: "#23a55a", position: "#f0b232" },
-    dark:  { clicks: "#7984f5", impressions: "#f47fbf", ctr: "#57f287", position: "#fee75c" },
+    light: { clicks: "#5865f2", impressions: "#0ea5e9", ctr: "#10b981", position: "#f59e0b" },
+    dark:  { clicks: "#5865f2", impressions: "#0ea5e9", ctr: "#35ed7e", position: "#f59e0b" },
   },
   canary: {
-    light: { clicks: "#1c1c1e", impressions: "#d39e00", ctr: "#2f80ed", position: "#eb5757" },
-    dark:  { clicks: "#ffd02f", impressions: "#a78bfa", ctr: "#4fd1c5", position: "#ff8a65" },
+    light: { clicks: "#1c1c1e", impressions: "#8b5cf6", ctr: "#10b981", position: "#0ea5e9" },
+    dark:  { clicks: "#ffd02f", impressions: "#8b5cf6", ctr: "#00b473", position: "#0ea5e9" },
   },
   parchment: {
-    light: { clicks: "#141413", impressions: "#cf4500", ctr: "#2b7a78", position: "#b08d57" },
-    dark:  { clicks: "#f3f0ee", impressions: "#f37338", ctr: "#5fb3a1", position: "#d4b483" },
+    light: { clicks: "#141413", impressions: "#8b5cf6", ctr: "#10b981", position: "#f59e0b" },
+    dark:  { clicks: "#fcfbfa", impressions: "#8b5cf6", ctr: "#10b981", position: "#f59e0b" },
   },
   forest: {
-    light: { clicks: "#114d32", impressions: "#7cb342", ctr: "#00897b", position: "#c58a1d" },
-    dark:  { clicks: "#3ccf86", impressions: "#b5e48c", ctr: "#4dd0e1", position: "#f2b84b" },
+    light: { clicks: "#114d32", impressions: "#8b5cf6", ctr: "#0ea5e9", position: "#f59e0b" },
+    dark:  { clicks: "#3ccf86", impressions: "#8b5cf6", ctr: "#0ea5e9", position: "#f59e0b" },
   },
   neon: {
-    light: { clicks: "#4d8a0c", impressions: "#7c3aed", ctr: "#0891b2", position: "#db2777" },
-    dark:  { clicks: "#a3e635", impressions: "#c084fc", ctr: "#22d3ee", position: "#f472b6" },
+    light: { clicks: "#4d8a0c", impressions: "#8b5cf6", ctr: "#0ea5e9", position: "#f59e0b" },
+    dark:  { clicks: "#a3e635", impressions: "#8b5cf6", ctr: "#0ea5e9", position: "#f59e0b" },
   },
   terminal: {
-    light: { clicks: "#0b7f43", impressions: "#a66f00", ctr: "#0a6fa8", position: "#b0306a" },
-    dark:  { clicks: "#35f08a", impressions: "#f0c23b", ctr: "#5ec8ff", position: "#ff6b9a" },
+    light: { clicks: "#0b7f43", impressions: "#8b5cf6", ctr: "#0ea5e9", position: "#f59e0b" },
+    dark:  { clicks: "#35f08a", impressions: "#8b5cf6", ctr: "#0ea5e9", position: "#f59e0b" },
   },
   aurora: {
-    light: { clicks: "#0277b6", impressions: "#6d28d9", ctr: "#0d9488", position: "#db2777" },
-    dark:  { clicks: "#7dd3fc", impressions: "#a78bfa", ctr: "#5eead4", position: "#f9a8d4" },
+    light: { clicks: "#0277b6", impressions: "#8b5cf6", ctr: "#10b981", position: "#f59e0b" },
+    dark:  { clicks: "#7dd3fc", impressions: "#8b5cf6", ctr: "#34d399", position: "#f59e0b" },
   },
 };
 

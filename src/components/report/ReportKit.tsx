@@ -6,11 +6,11 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/lib/i18n/LanguageProvider";
 
-export const chipBtn = (active: boolean, color = "#3B82F6"): React.CSSProperties => ({
+export const chipBtn = (active: boolean, color = "var(--color-accent-blue)"): React.CSSProperties => ({
   display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 11px", borderRadius: 999,
   fontSize: 12, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
   border: `1px solid ${active ? color : "var(--color-border)"}`,
-  background: active ? `${color}1a` : "transparent",
+  background: active ? `color-mix(in srgb, ${color} 10%, transparent)` : "transparent",
   color: active ? color : "var(--color-text-secondary)",
 });
 

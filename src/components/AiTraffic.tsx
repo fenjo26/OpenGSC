@@ -199,7 +199,7 @@ export default function AiTraffic({ siteDbId, domain, period: periodProp, onPeri
                 <YAxis yAxisId="i" orientation="right" tick={{ fontSize: 10, fill: "var(--color-text-tertiary)" }} allowDecimals={false} />
                 <Tooltip contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: 8, fontSize: 12 }} />
                 <Area yAxisId="c" type="monotone" dataKey="clicks" name={t("aitClicks")} stroke="#A855F7" fill="rgba(168,85,247,0.18)" strokeWidth={2} connectNulls={false} isAnimationActive={false} />
-                <Line yAxisId="i" type="monotone" dataKey="impressions" name={t("aitImpressions")} stroke="#3B82F6" dot={false} strokeWidth={1.5} connectNulls={false} isAnimationActive={false} />
+                <Line yAxisId="i" type="monotone" dataKey="impressions" name={t("aitImpressions")} stroke="var(--metric-impressions)" dot={false} strokeWidth={1.5} connectNulls={false} isAnimationActive={false} />
               </ComposedChart>
             </ResponsiveContainer>
           </div>

@@ -34,7 +34,7 @@ export default function SuggestionsCard({ suggestions, onLinked }: { suggestions
   };
 
   return (
-    <div id="chains-suggestions" className="card" style={{ padding: "16px", borderColor: "rgba(59,130,246,0.35)" }}>
+    <div id="chains-suggestions" className="card" style={{ padding: "16px", borderColor: "color-mix(in srgb, var(--color-accent-blue) 35%, transparent)" }}>
       <div style={{ fontSize: "14px", fontWeight: 700, marginBottom: 4 }}>{t("chainSuggestions")}</div>
       <div style={{ fontSize: "12px", color: "var(--color-text-secondary)", marginBottom: 10, lineHeight: 1.45 }}>{t("chainsSuggestionsHint")}</div>
       {rows.map(s => {

@@ -199,11 +199,11 @@ function PresetDynamics({ preset, t, language }: {
                 {/* Rank axes are reversed everywhere in this app: rank 1 sits at the top. */}
                 <XAxis dataKey="label" axisLine={false} tickLine={false} tick={{ fontSize: 10, fill: "var(--color-text-secondary)" }} />
                 <YAxis yAxisId="pos" reversed domain={[1, "dataMax"]} allowDecimals={false} axisLine={false} tickLine={false}
-                  tick={{ fontSize: 10, fill: "#3B82F6" }} width={28} />
+                  tick={{ fontSize: 10, fill: "var(--metric-position)" }} width={28} />
                 <YAxis yAxisId="pack" orientation="right" domain={[0, 100]} axisLine={false} tickLine={false}
                   tick={{ fontSize: 10, fill: "#8B5CF6" }} width={34} tickFormatter={(v: number) => `${v}%`} />
                 <Tooltip contentStyle={{ background: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: "8px", fontSize: "12px" }} />
-                <Line yAxisId="pos" name={t("gridAvgPosition")} type="monotone" dataKey="avg" stroke="#3B82F6"
+                <Line yAxisId="pos" name={t("gridAvgPosition")} type="monotone" dataKey="avg" stroke="var(--metric-position)"
                   strokeWidth={2} dot={{ r: 2 }} connectNulls isAnimationActive={false} />
                 <Line yAxisId="pack" name={t("gridInPack")} type="monotone" dataKey="pack" stroke="#8B5CF6"
                   strokeWidth={1.5} dot={{ r: 2 }} connectNulls isAnimationActive={false} />

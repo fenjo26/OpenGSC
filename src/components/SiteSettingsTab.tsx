@@ -119,7 +119,7 @@ function BrandedSection({ siteDbId, domain }: { siteDbId: string; domain: string
     <div style={{ background: "var(--color-card)", borderRadius: "12px", border: "1px solid var(--color-border)", padding: "24px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ color: "#3B82F6" }}>
+          <div style={{ color: "var(--color-accent-blue)" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="12" cy="12" r="9"/><path d="M9 9h1.5a1.5 1.5 0 0 1 0 3H9v3m3-6h1.5"/>
             </svg>
@@ -149,10 +149,10 @@ function BrandedSection({ siteDbId, domain }: { siteDbId: string; domain: string
             <div key={kw} style={{
               display: "flex", alignItems: "center", gap: "6px",
               padding: "4px 10px", borderRadius: "20px",
-              background: "rgba(59,130,246,0.1)", border: "1px solid rgba(59,130,246,0.2)",
+              background: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 20%, transparent)",
             }}>
-              <span style={{ fontSize: "13px", fontWeight: 600, color: "#3B82F6" }}>{kw}</span>
-              <button onClick={() => remove(kw)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", color: "#3B82F6", opacity: 0.6 }}>
+              <span style={{ fontSize: "13px", fontWeight: 600, color: "var(--color-accent-blue)" }}>{kw}</span>
+              <button onClick={() => remove(kw)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "flex", alignItems: "center", color: "var(--color-accent-blue)", opacity: 0.6 }}>
                 <X size={12} />
               </button>
             </div>
@@ -271,7 +271,7 @@ function ClustersSection({ siteDbId }: { siteDbId: string }) {
     <div style={{ background: "var(--color-card)", borderRadius: "12px", border: "1px solid var(--color-border)", padding: "24px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ color: "#3B82F6" }}>
+          <div style={{ color: "var(--color-accent-blue)" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/>
               <polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/>
@@ -436,7 +436,7 @@ function GroupsSection({ siteDbId }: { siteDbId: string }) {
     <div style={{ background: "var(--color-card)", borderRadius: "12px", border: "1px solid var(--color-border)", padding: "24px" }}>
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: "16px" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ color: "#3B82F6" }}>
+          <div style={{ color: "var(--color-accent-blue)" }}>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <rect x="8" y="8" width="8" height="8" rx="1"/>
               <rect x="3" y="3" width="5" height="5" rx="1"/>
@@ -596,7 +596,7 @@ function SharedLinkSection({ siteDbId, domain }: { siteDbId: string; domain: str
   return (
     <div style={{ background: "var(--color-card)", borderRadius: "12px", border: "1px solid var(--color-border)", padding: "24px" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "16px" }}>
-        <div style={{ color: "#3B82F6" }}>
+        <div style={{ color: "var(--color-accent-blue)" }}>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
             <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
             <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
@@ -625,7 +625,7 @@ function SharedLinkSection({ siteDbId, domain }: { siteDbId: string; domain: str
               padding: "10px 14px", borderRadius: "8px",
               background: "var(--color-bg)", border: "1px solid var(--color-border)",
             }}>
-              <span style={{ flex: 1, fontSize: "12px", fontFamily: "monospace", color: "#3B82F6", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <span style={{ flex: 1, fontSize: "12px", fontFamily: "monospace", color: "var(--color-accent-blue)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {shareUrl}
               </span>
               <button onClick={copy} style={{ display: "flex", alignItems: "center", gap: "4px", padding: "4px 10px", borderRadius: "6px", border: "1px solid var(--color-border)", background: copied ? "rgba(16,185,129,0.1)" : "transparent", color: copied ? "#10B981" : "var(--color-text-secondary)", fontSize: "12px", cursor: "pointer", flexShrink: 0 }}>
@@ -692,7 +692,7 @@ export default function SiteSettingsTab({ domain, siteDbId }: { domain: string; 
         borderRadius: "12px", border: "1px solid rgba(167,139,250,0.2)", padding: "28px 32px",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "12px" }}>
-          <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "rgba(59,130,246,0.1)", display: "flex", alignItems: "center", justifyContent: "center", color: "#3B82F6" }}>
+          <div style={{ width: "32px", height: "32px", borderRadius: "8px", background: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--color-accent-blue)" }}>
             <Settings size={18} />
           </div>
           <h2 style={{ fontSize: "18px", fontWeight: 700, color: "var(--color-text-primary)", margin: 0 }}>

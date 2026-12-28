@@ -210,7 +210,7 @@ export default function BackupSettingsCard() {
   return (
     <div className="card">
       <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "4px" }}>
-        <DatabaseBackup size={17} color="#3B82F6" />
+        <DatabaseBackup size={17} color="var(--color-accent-blue)" />
         <div>
           <div style={{ ...label, fontSize: "15px" }}>{t("backupTitle")}</div>
           <div style={hint}>{t("backupSub")}</div>
@@ -283,7 +283,7 @@ export default function BackupSettingsCard() {
           <div style={{ borderTop: "1px solid var(--color-border)", paddingTop: "10px", marginTop: "12px" }}>
             <label style={{ display: "flex", alignItems: "center", gap: "8px", ...label }}>
               <input type="checkbox" checked={sftpOn} onChange={e => setSftpOn(e.target.checked)} />
-              <CloudUpload size={14} color="#3B82F6" /> {t("backupSftpTitle")}
+              <CloudUpload size={14} color="var(--color-accent-blue)" /> {t("backupSftpTitle")}
             </label>
             {sftpOn && (
               <div style={{ marginTop: "8px" }}>

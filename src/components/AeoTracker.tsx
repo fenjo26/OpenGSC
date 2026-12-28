@@ -40,7 +40,7 @@ const GREEN = "#10B981";
 const AMBER = "#F59E0B";
 const RED = "#EF4444";
 const VIOLET = "#8B5CF6";
-const BLUE = "#60A5FA";
+const BLUE = "var(--color-accent-blue)";
 
 // ai_overview's label is a locale key, so call sites pass the translated string in.
 function engineLabel(e: Engine, tAiOverview: string): string {

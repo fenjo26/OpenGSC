@@ -103,9 +103,9 @@ export default function SitePicker({ sites, selected, onChange, labels }: {
 
   const chip = (active: boolean): React.CSSProperties => ({
     padding: "3px 9px", borderRadius: 999, fontSize: 11.5, fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
-    border: `1px solid ${active ? "#3B82F6" : "var(--color-border)"}`,
-    background: active ? "rgba(59,130,246,0.12)" : "transparent",
-    color: active ? "#3B82F6" : "var(--color-text-secondary)",
+    border: `1px solid ${active ? "var(--color-accent-blue)" : "var(--color-border)"}`,
+    background: active ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent",
+    color: active ? "var(--color-accent-blue)" : "var(--color-text-secondary)",
   });
   const count = (n: number, color: string, title: string) => n > 0 && (
     <span title={title} style={{ display: "inline-flex", alignItems: "center", gap: 3, color, fontWeight: 600 }}>
@@ -118,9 +118,9 @@ export default function SitePicker({ sites, selected, onChange, labels }: {
       <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
         style={{
           display: "inline-flex", alignItems: "center", gap: 6, padding: "5px 10px", borderRadius: 7, maxWidth: 280,
-          border: `1px solid ${selected?.length ? "#3B82F6" : "var(--color-border)"}`,
-          background: selected?.length ? "rgba(59,130,246,0.1)" : "var(--color-card)",
-          color: selected?.length ? "#3B82F6" : "var(--color-text-primary)", fontSize: 12, fontWeight: 600, cursor: "pointer",
+          border: `1px solid ${selected?.length ? "var(--color-accent-blue)" : "var(--color-border)"}`,
+          background: selected?.length ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "var(--color-card)",
+          color: selected?.length ? "var(--color-accent-blue)" : "var(--color-text-primary)", fontSize: 12, fontWeight: 600, cursor: "pointer",
         }}>
         <Globe size={13} style={{ flexShrink: 0 }} />
         <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
@@ -168,7 +168,7 @@ export default function SitePicker({ sites, selected, onChange, labels }: {
                 <label key={s.siteId} style={{
                   display: "grid", gridTemplateColumns: "18px minmax(0,1fr) auto", alignItems: "center", gap: 8,
                   padding: "7px 12px", cursor: "pointer", fontSize: 12.5,
-                  background: on ? "rgba(59,130,246,0.08)" : "transparent", borderBottom: "1px solid var(--color-border)",
+                  background: on ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "transparent", borderBottom: "1px solid var(--color-border)",
                 }}>
                   <input type="checkbox" checked={on} onChange={() => toggle(s.siteId)} />
                   <span style={{ minWidth: 0 }}>
@@ -203,7 +203,7 @@ export default function SitePicker({ sites, selected, onChange, labels }: {
             </button>
             <span style={{ flex: 1 }} />
             <button type="button" onClick={() => setOpen(false)}
-              style={{ padding: "5px 12px", borderRadius: 7, border: "none", background: "#3B82F6", color: "#fff", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
+              style={{ padding: "5px 12px", borderRadius: 7, border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 12, fontWeight: 600, cursor: "pointer" }}>
               {t("cdmSitesDone")}
             </button>
           </div>
@@ -224,7 +224,7 @@ export function SelectedSiteChips({ sites, selected, onChange }: {
   return (
     <div style={{ display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center", marginBottom: 10 }}>
       {selected.slice(0, SHOW).map(id => (
-        <span key={id} style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 4px 3px 9px", borderRadius: 999, fontSize: 11.5, fontWeight: 600, border: "1px solid rgba(59,130,246,0.4)", background: "rgba(59,130,246,0.1)", color: "#3B82F6" }}>
+        <span key={id} style={{ display: "inline-flex", alignItems: "center", gap: 4, padding: "3px 4px 3px 9px", borderRadius: 999, fontSize: 11.5, fontWeight: 600, border: "1px solid color-mix(in srgb, var(--color-accent-blue) 40%, transparent)", background: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)", color: "var(--color-accent-blue)" }}>
           {names.get(id) ?? id}
           <button type="button" aria-label={t("cdmSitesClear")} onClick={() => { const n = selected.filter(x => x !== id); onChange(n.length ? n : null); }}
             style={{ display: "inline-flex", border: "none", background: "transparent", color: "inherit", cursor: "pointer", padding: 1 }}>

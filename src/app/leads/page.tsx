@@ -24,7 +24,7 @@ const pill: React.CSSProperties = {
   border: "1px solid var(--color-border)", background: "transparent", color: "var(--color-text-secondary)",
 };
 const activePill: React.CSSProperties = {
-  ...pill, background: "rgba(59,130,246,0.15)", color: "#3B82F6", borderColor: "rgba(59,130,246,0.35)",
+  ...pill, background: "color-mix(in srgb, var(--color-accent-blue) 15%, transparent)", color: "var(--color-accent-blue)", borderColor: "color-mix(in srgb, var(--color-accent-blue) 35%, transparent)",
 };
 const smallBtn: React.CSSProperties = {
   display: "inline-flex", alignItems: "center", gap: 6, padding: "7px 12px", borderRadius: 8,

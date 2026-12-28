@@ -107,7 +107,7 @@ function EngineHowTo({ color, steps, note, docHref, linkHref, linkLabel }: { col
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   return (
-    <div style={{ border: `1px solid ${color}30`, background: `${color}0d`, borderRadius: "10px", overflow: "hidden" }}>
+    <div style={{ border: `1px solid color-mix(in srgb, ${color} 19%, transparent)`, background: `color-mix(in srgb, ${color} 5%, transparent)`, borderRadius: "10px", overflow: "hidden" }}>
       <button onClick={() => setOpen(o => !o)} style={{ width: "100%", display: "flex", alignItems: "center", gap: "8px", padding: "10px 14px", background: "transparent", border: "none", cursor: "pointer", color: "var(--color-text-primary)", fontSize: "13px", fontWeight: 600 }}>
         <span style={{ color }}>💡</span> {t("seHowToTitle")}
         <span style={{ flex: 1 }} />
@@ -404,8 +404,8 @@ function AccountsSection({ user, accounts, loadingAccounts, removing, onAdd, onR
               onMouseOver={e => e.currentTarget.style.background = "rgba(16,185,129,0.2)"} onMouseOut={e => e.currentTarget.style.background = "rgba(16,185,129,0.12)"}
             ><Globe size={13} /> {t("syncNow")}</button>
 
-            <button onClick={onAdd} style={{ display: "flex", alignItems: "center", gap: "5px", padding: "7px 14px", borderRadius: "8px", fontSize: "12px", fontWeight: 600, background: "rgba(59,130,246,0.12)", color: "#3B82F6", border: "1px solid rgba(59,130,246,0.25)", cursor: "pointer" }}
-              onMouseOver={e => e.currentTarget.style.background = "rgba(59,130,246,0.2)"} onMouseOut={e => e.currentTarget.style.background = "rgba(59,130,246,0.12)"}
+            <button onClick={onAdd} style={{ display: "flex", alignItems: "center", gap: "5px", padding: "7px 14px", borderRadius: "8px", fontSize: "12px", fontWeight: 600, background: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)", color: "var(--color-accent-blue)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 25%, transparent)", cursor: "pointer" }}
+              onMouseOver={e => e.currentTarget.style.background = "color-mix(in srgb, var(--color-accent-blue) 20%, transparent)"} onMouseOut={e => e.currentTarget.style.background = "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)"}
             ><Plus size={13} /> {t("addAccount")}</button>
           </div>
         </div>
@@ -816,7 +816,7 @@ http_headers = { "Authorization" = "Bearer ${shownToken}" }`,
               </div>
             );
           })}
-          <div style={{ fontSize: "12.5px", color: "var(--color-text-secondary)", marginTop: "14px", lineHeight: 1.6, padding: "12px 14px", borderRadius: "8px", background: "rgba(59,130,246,0.05)", border: "1px solid rgba(59,130,246,0.12)", display: "flex", flexDirection: "column", gap: "6px" }}>
+          <div style={{ fontSize: "12.5px", color: "var(--color-text-secondary)", marginTop: "14px", lineHeight: 1.6, padding: "12px 14px", borderRadius: "8px", background: "color-mix(in srgb, var(--color-accent-blue) 5%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 12%, transparent)", display: "flex", flexDirection: "column", gap: "6px" }}>
             <span>
               💡 <b>{t("mcpSkillsTitle") || "AI Agent Skills:"}</b> {t("mcpSkillsNote")}
             </span>
@@ -1460,15 +1460,15 @@ function AIProviderCard({ provider }: { provider: typeof AI_PROVIDERS[number] })
     <div style={{
       padding: "16px",
       borderRadius: "10px",
-      border: `1px solid ${isConfigured ? `${provider.color}40` : "var(--color-border)"}`,
-      background: isConfigured ? `${provider.color}08` : "rgba(255,255,255,0.02)",
+      border: `1px solid ${isConfigured ? `color-mix(in srgb, ${provider.color} 25%, transparent)` : "var(--color-border)"}`,
+      background: isConfigured ? `color-mix(in srgb, ${provider.color} 3%, transparent)` : "rgba(255,255,255,0.02)",
       transition: "all 0.2s",
     }}>
       {/* Header */}
       <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
         <div style={{
           width: "30px", height: "30px", borderRadius: "8px",
-          background: `${provider.color}20`, border: `1px solid ${provider.color}40`,
+          background: `color-mix(in srgb, ${provider.color} 13%, transparent)`, border: `1px solid color-mix(in srgb, ${provider.color} 25%, transparent)`,
           display: "flex", alignItems: "center", justifyContent: "center",
           fontSize: "13px", fontWeight: 700, color: provider.color, flexShrink: 0,
         }}>
@@ -1480,7 +1480,7 @@ function AIProviderCard({ provider }: { provider: typeof AI_PROVIDERS[number] })
         </div>
         {active && (
           <span title="Every AI task runs on this provider unless a per-task override says otherwise"
-            style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: provider.color, background: `${provider.color}1f`, border: `1px solid ${provider.color}55`, borderRadius: "999px", padding: "2px 7px", flexShrink: 0 }}>
+            style={{ fontSize: "10px", fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: provider.color, background: `color-mix(in srgb, ${provider.color} 12%, transparent)`, border: `1px solid color-mix(in srgb, ${provider.color} 33%, transparent)`, borderRadius: "999px", padding: "2px 7px", flexShrink: 0 }}>
             Default
           </span>
         )}
@@ -1531,7 +1531,7 @@ function AIProviderCard({ provider }: { provider: typeof AI_PROVIDERS[number] })
           disabled={provider.id !== "ollama" && !key.trim()}
           style={{
             padding: "8px 14px", borderRadius: "8px", border: "none",
-            background: saved ? "rgba(16,185,129,0.2)" : key.trim() ? `${provider.color}25` : "rgba(255,255,255,0.06)",
+            background: saved ? "rgba(16,185,129,0.2)" : key.trim() ? `color-mix(in srgb, ${provider.color} 15%, transparent)` : "rgba(255,255,255,0.06)",
             color: saved ? "#10B981" : key.trim() ? provider.color : "var(--color-text-secondary)",
             fontSize: "12px", fontWeight: 600, cursor: key.trim() ? "pointer" : "not-allowed",
             flexShrink: 0, transition: "all 0.15s", display: "flex", alignItems: "center", gap: "4px",
@@ -1674,7 +1674,7 @@ function AIConfigSection() {
       <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
         {AI_PROVIDERS.map(p => <AIProviderCard key={p.id} provider={p} />)}
       </div>
-      <div style={{ marginTop: "14px", padding: "11px 14px", borderRadius: "8px", background: "rgba(59,130,246,0.06)", border: "1px solid rgba(59,130,246,0.18)", fontSize: "12px", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>
+      <div style={{ marginTop: "14px", padding: "11px 14px", borderRadius: "8px", background: "color-mix(in srgb, var(--color-accent-blue) 6%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 18%, transparent)", fontSize: "12px", color: "var(--color-text-secondary)", lineHeight: 1.6 }}>
         💡 {t("aiKeysHint")}
       </div>
     </SectionCard>
@@ -1862,7 +1862,7 @@ function IndexApiSection({ part }: { part: "indexing" | "xmlriver" }) {
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "16px" }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <div style={{ width: 32, height: 32, borderRadius: "8px", background: "linear-gradient(135deg,rgba(139,92,246,0.25),rgba(59,130,246,0.25))", border: "1px solid rgba(139,92,246,0.35)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: 800, color: "#a78bfa" }}>NI</div>
+              <div style={{ width: 32, height: 32, borderRadius: "8px", background: "linear-gradient(135deg,rgba(139,92,246,0.25),color-mix(in srgb, var(--color-accent-blue) 25%, transparent))", border: "1px solid rgba(139,92,246,0.35)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", fontWeight: 800, color: "#a78bfa" }}>NI</div>
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: "7px" }}>
                   <span style={{ fontSize: "15px", fontWeight: 700, color: "var(--color-text-primary)" }}>NeuralIndexer</span>
@@ -1939,12 +1939,12 @@ function IndexApiSection({ part }: { part: "indexing" | "xmlriver" }) {
         <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", marginBottom: "16px" }}>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-              <div style={{ width: 28, height: 28, borderRadius: "6px", background: "rgba(59,130,246,0.15)", border: "1px solid rgba(59,130,246,0.3)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 800, color: "#3B82F6" }}>XR</div>
+              <div style={{ width: 28, height: 28, borderRadius: "6px", background: "color-mix(in srgb, var(--color-accent-blue) 15%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 30%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "11px", fontWeight: 800, color: "var(--color-accent-blue)" }}>XR</div>
               <span style={{ fontSize: "15px", fontWeight: 700, color: "var(--color-text-primary)" }}>XML River API</span>
             </div>
             <p style={{ fontSize: "12px", color: "var(--color-text-secondary)", marginTop: "6px", maxWidth: "480px", lineHeight: 1.5 }}>
               {t("xrDesc")}{" "}
-              <a href="https://xmlriver.com" target="_blank" rel="noopener noreferrer" style={{ color: "#3B82F6" }}>xmlriver.com</a>
+              <a href="https://xmlriver.com" target="_blank" rel="noopener noreferrer" style={{ color: "var(--color-accent-blue)" }}>xmlriver.com</a>
             </p>
           </div>
           <span style={{ fontSize: "12px", fontWeight: 600, color: statusColor(xrStatus) }}>
@@ -2109,9 +2109,9 @@ function HealthKeyCard({ provider }: { provider: typeof HEALTH_PROVIDERS[number]
   const handleClear = () => { setKey(""); localStorage.removeItem(provider.storageKey); };
 
   return (
-    <div style={{ padding: "16px", borderRadius: "10px", border: `1px solid ${isConfigured ? `${provider.color}40` : "var(--color-border)"}`, background: isConfigured ? `${provider.color}08` : "rgba(255,255,255,0.02)", transition: "all 0.2s" }}>
+    <div style={{ padding: "16px", borderRadius: "10px", border: `1px solid ${isConfigured ? `color-mix(in srgb, ${provider.color} 25%, transparent)` : "var(--color-border)"}`, background: isConfigured ? `color-mix(in srgb, ${provider.color} 3%, transparent)` : "rgba(255,255,255,0.02)", transition: "all 0.2s" }}>
       <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
-        <div style={{ width: "30px", height: "30px", borderRadius: "8px", background: `${provider.color}20`, border: `1px solid ${provider.color}40`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "10px", fontWeight: 700, color: provider.color, flexShrink: 0 }}>
+        <div style={{ width: "30px", height: "30px", borderRadius: "8px", background: `color-mix(in srgb, ${provider.color} 13%, transparent)`, border: `1px solid color-mix(in srgb, ${provider.color} 25%, transparent)`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "10px", fontWeight: 700, color: provider.color, flexShrink: 0 }}>
           {provider.logo}
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
@@ -2144,7 +2144,7 @@ function HealthKeyCard({ provider }: { provider: typeof HEALTH_PROVIDERS[number]
             <X size={13} />
           </button>
         )}
-        <button onClick={handleSave} disabled={!key.trim()} style={{ padding: "8px 14px", borderRadius: "8px", border: "none", background: saved ? "rgba(16,185,129,0.2)" : key.trim() ? `${provider.color}25` : "rgba(255,255,255,0.06)", color: saved ? "#10B981" : key.trim() ? provider.color : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 600, cursor: key.trim() ? "pointer" : "not-allowed", flexShrink: 0, transition: "all 0.15s", display: "flex", alignItems: "center", gap: "4px" }}>
+        <button onClick={handleSave} disabled={!key.trim()} style={{ padding: "8px 14px", borderRadius: "8px", border: "none", background: saved ? "rgba(16,185,129,0.2)" : key.trim() ? `color-mix(in srgb, ${provider.color} 15%, transparent)` : "rgba(255,255,255,0.06)", color: saved ? "#10B981" : key.trim() ? provider.color : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 600, cursor: key.trim() ? "pointer" : "not-allowed", flexShrink: 0, transition: "all 0.15s", display: "flex", alignItems: "center", gap: "4px" }}>
           {saved ? <><CheckCircle size={12} /> {t("apiKeySaved") || "✓ Saved"}</> : (t("apiKeySave") || "Save")}
         </button>
       </div>

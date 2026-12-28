@@ -59,8 +59,8 @@ function InfoBlock() {
     }}>
       <div>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "14px" }}>
-          <div style={{ width: "28px", height: "28px", borderRadius: "6px", background: "rgba(59,130,246,0.12)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div style={{ width: "28px", height: "28px", borderRadius: "6px", background: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-blue)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           </div>
           <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--color-text-primary)" }}>{t("cdmHowItWorks")}</span>
         </div>
@@ -68,7 +68,7 @@ function InfoBlock() {
         <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
           {[t("kcHowItWorks2"), t("kcHowItWorks3"), t("kcHowItWorks4")].map((text, i) => (
             <li key={i} style={{ display: "flex", gap: "8px", fontSize: "13px", color: "var(--color-text-secondary)", lineHeight: "1.5" }}>
-              <span style={{ color: "#3B82F6", fontWeight: 700, flexShrink: 0 }}>•</span>{text}
+              <span style={{ color: "var(--color-accent-blue)", fontWeight: 700, flexShrink: 0 }}>•</span>{text}
             </li>
           ))}
         </ul>
@@ -235,7 +235,7 @@ function CannibalizationTable({ siteDbId, sites, onSelectSites }: {
         <div style={{ display: "flex", gap: "4px", flexWrap: "wrap" }}>
           {(["all", "true", "possible"] as const).map(v => (
             <button key={v} type="button" onClick={() => { setFilterSeverity(v); setPage(0); }}
-              style={chipBtn(filterSeverity === v, v === "true" ? "#EF4444" : v === "possible" ? "#F59E0B" : "#3B82F6")}>
+              style={chipBtn(filterSeverity === v, v === "true" ? "#EF4444" : v === "possible" ? "#F59E0B" : "var(--color-accent-blue)")}>
               {label[v]} <span style={{ opacity: 0.75 }}>{counts[v].toLocaleString()}</span>
             </button>
           ))}
@@ -308,7 +308,7 @@ function CannibalizationTable({ siteDbId, sites, onSelectSites }: {
                     style={{
                       display: "grid", gridTemplateColumns: COLS, gap: 8,
                       padding: "12px 14px", cursor: "pointer",
-                      background: isOpen ? "rgba(59,130,246,0.04)" : "var(--color-card)",
+                      background: isOpen ? "color-mix(in srgb, var(--color-accent-blue) 4%, transparent)" : "var(--color-card)",
                       alignItems: "center", fontVariantNumeric: "tabular-nums",
                     }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "10px", minWidth: 0 }}>
@@ -403,7 +403,7 @@ export default function KeywordCannibalization({ siteDbId }: { siteDbId: string;
   return (
     <div style={{ border: "1px solid var(--color-border)", borderRadius: "12px", overflow: "hidden", marginTop: "20px", background: "var(--color-card)" }}>
       <div style={{ display: "flex", gap: "4px", padding: "10px 14px 0", borderBottom: "1px solid var(--color-border)", overflowX: "auto" }}>
-        {(["exact", "related"] as const).map(value => <button key={value} type="button" onClick={() => setMode(value)} style={{ padding: "8px 13px", border: "none", borderBottom: mode === value ? "2px solid #3B82F6" : "2px solid transparent", background: "transparent", color: mode === value ? "var(--color-text-primary)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: mode === value ? 700 : 500, cursor: "pointer", whiteSpace: "nowrap" }}>{t(value === "exact" ? "kcModeExact" : "kcModeRelated")}</button>)}
+        {(["exact", "related"] as const).map(value => <button key={value} type="button" onClick={() => setMode(value)} style={{ padding: "8px 13px", border: "none", borderBottom: mode === value ? "2px solid var(--color-accent-blue)" : "2px solid transparent", background: "transparent", color: mode === value ? "var(--color-text-primary)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: mode === value ? 700 : 500, cursor: "pointer", whiteSpace: "nowrap" }}>{t(value === "exact" ? "kcModeExact" : "kcModeRelated")}</button>)}
       </div>
       {mode === "exact"
         ? <><InfoBlock /><CannibalizationTable siteDbId={siteDbId} sites={isPortfolio ? sites : null} onSelectSites={isPortfolio ? setSites : undefined} /></>

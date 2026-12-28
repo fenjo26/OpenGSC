@@ -171,7 +171,7 @@ export default function SiteChainModal({ siteId, onClose, onChanged }: { siteId:
 
         {/* Detector suggestions */}
         {(data?.suggestions ?? []).length > 0 && (
-          <div style={{ marginTop: "12px", padding: "10px 12px", borderRadius: "8px", border: "1px solid rgba(59,130,246,0.3)", background: "rgba(59,130,246,0.06)" }}>
+          <div style={{ marginTop: "12px", padding: "10px 12px", borderRadius: "8px", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 30%, transparent)", background: "color-mix(in srgb, var(--color-accent-blue) 6%, transparent)" }}>
             <div style={{ fontSize: "12px", fontWeight: 600, marginBottom: "6px" }}>{t("chainSuggestions")}</div>
             {data!.suggestions!.map(s => (
               <div key={`${s.fromSiteId}-${s.toSiteId}`} style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "12px", padding: "3px 0" }}>
@@ -214,7 +214,7 @@ export default function SiteChainModal({ siteId, onClose, onChanged }: { siteId:
               </label>
               <input value={note} onChange={e => setNote(e.target.value)} placeholder={t("chainNotePlaceholder")} style={{ ...field, flex: "1 1 160px" }} />
               <button disabled={!other || saving} onClick={submit}
-                style={{ padding: "7px 14px", borderRadius: "8px", border: "none", background: other ? "#3B82F6" : "#9ca3af", color: "#fff", fontSize: "13px", fontWeight: 600, cursor: other && !saving ? "pointer" : "not-allowed" }}>
+                style={{ padding: "7px 14px", borderRadius: "8px", border: "none", background: other ? "var(--color-accent-blue)" : "#9ca3af", color: "var(--color-on-accent)", fontSize: "13px", fontWeight: 600, cursor: other && !saving ? "pointer" : "not-allowed" }}>
                 {t("annSave")}
               </button>
             </div>

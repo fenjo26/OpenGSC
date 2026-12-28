@@ -175,7 +175,7 @@ export default function ReportBrandingCard() {
           <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 14 }}>
             <button
               type="button" onClick={() => void save()} disabled={saving}
-              style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid transparent", background: "#2563eb", color: "#fff", fontSize: 13, fontWeight: 600, cursor: saving ? "wait" : "pointer", opacity: saving ? 0.6 : 1 }}
+              style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid transparent", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 13, fontWeight: 600, cursor: saving ? "wait" : "pointer", opacity: saving ? 0.6 : 1 }}
             >
               {t("seoSave") || "Save"}
             </button>

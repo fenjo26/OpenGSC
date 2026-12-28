@@ -88,7 +88,7 @@ export default function BacklinkImportDialog({
         <div style={{ display: "flex", gap: "6px" }}>
           {([["paste", "bluiImportPaste"], ["csv", "bluiImportCsv"]] as const).map(([m, key]) => (
             <button key={m} onClick={() => setMode(m)}
-              style={{ padding: "5px 12px", borderRadius: "8px", border: `1px solid ${mode === m ? "#3B82F6" : "var(--color-border)"}`, background: mode === m ? "rgba(59,130,246,0.12)" : "transparent", color: mode === m ? "#60a5fa" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
+              style={{ padding: "5px 12px", borderRadius: "8px", border: `1px solid ${mode === m ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: mode === m ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent", color: mode === m ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
               {t(key)}
             </button>
           ))}
@@ -144,7 +144,7 @@ export default function BacklinkImportDialog({
 
         <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
           <button onClick={submit} disabled={submitting || preview.rows.length === 0}
-            style={{ padding: "8px 20px", borderRadius: "8px", border: "none", background: "#3B82F6", color: "#fff", fontSize: "12px", fontWeight: 700, cursor: submitting ? "not-allowed" : "pointer", opacity: preview.rows.length === 0 ? 0.5 : 1 }}>
+            style={{ padding: "8px 20px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "12px", fontWeight: 700, cursor: submitting ? "not-allowed" : "pointer", opacity: preview.rows.length === 0 ? 0.5 : 1 }}>
             {t("bluiImportSubmit")}
           </button>
         </div>

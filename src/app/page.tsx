@@ -144,9 +144,9 @@ function brandedRatio(url: string): number {
 // ─── Filter chip ──────────────────────────────────────────────────────────────
 function FilterChip({ label, onRemove }: { label: string; onRemove: () => void }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: "5px", padding: "3px 10px 3px 12px", borderRadius: "20px", background: "rgba(59,130,246,0.12)", border: "1px solid rgba(59,130,246,0.3)", fontSize: "12px", color: "#3B82F6", whiteSpace: "nowrap" }}>
+    <div style={{ display: "flex", alignItems: "center", gap: "5px", padding: "3px 10px 3px 12px", borderRadius: "20px", background: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 30%, transparent)", fontSize: "12px", color: "var(--color-accent-blue)", whiteSpace: "nowrap" }}>
       {label}
-      <button onClick={onRemove} style={{ background: "none", border: "none", cursor: "pointer", color: "#60a5fa", padding: "0 0 0 2px", lineHeight: 1, fontSize: "14px", display: "flex", alignItems: "center" }}>×</button>
+      <button onClick={onRemove} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-accent-blue)", padding: "0 0 0 2px", lineHeight: 1, fontSize: "14px", display: "flex", alignItems: "center" }}>×</button>
     </div>
   );
 }
@@ -477,7 +477,7 @@ function CardBtn({ children, tooltip, onClick, active, activeColor }: {
         style={{
           display: "flex", alignItems: "center", justifyContent: "center",
           width: "28px", height: "28px", borderRadius: "7px", border: "none",
-          background: active ? `${activeColor ?? "var(--color-accent-blue)"}22` : "transparent",
+          background: active ? `color-mix(in srgb, ${activeColor ?? "var(--color-accent-blue)"} 13%, transparent)` : "transparent",
           color: active ? (activeColor ?? "var(--color-accent-blue)") : "var(--color-text-secondary)",
           cursor: "pointer", transition: "background 0.15s, color 0.15s", flexShrink: 0,
         }}
@@ -562,8 +562,8 @@ function Dropdown({ trigger, children, align = "left", width }: { trigger: React
 // Style helpers
 const mi = (active = false): React.CSSProperties => ({
   display: "flex", alignItems: "center", gap: "10px", padding: "9px 14px", fontSize: "13px", cursor: "pointer", width: "100%",
-  background: active ? "rgba(59,130,246,0.12)" : "transparent",
-  color: active ? "#3B82F6" : "var(--color-text-primary)", transition: "background 0.1s",
+  background: active ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent",
+  color: active ? "var(--color-accent-blue)" : "var(--color-text-primary)", transition: "background 0.1s",
 });
 const ms = (label: string) => (
   <div style={{ padding: "10px 14px 4px", fontSize: "11px", fontWeight: 600, color: "var(--color-text-secondary)", textTransform: "uppercase", letterSpacing: "0.06em" }}>{label}</div>
@@ -1424,7 +1424,7 @@ function PortfolioPageContent() {
       <button style={tbBtn(activeFilterCount > 0)}>
         <SlidersHorizontal size={13} /> {t("filter")}
         {activeFilterCount > 0 && (
-          <span style={{ background: "#3B82F6", color: "#fff", borderRadius: "10px", padding: "0 6px", fontSize: "11px", fontWeight: 700, marginLeft: "2px" }}>
+          <span style={{ background: "var(--color-accent-blue)", color: "var(--color-on-accent)", borderRadius: "10px", padding: "0 6px", fontSize: "11px", fontWeight: 700, marginLeft: "2px" }}>
             {activeFilterCount}
           </span>
         )}
@@ -1459,7 +1459,7 @@ function PortfolioPageContent() {
       {filterDimension === "device" && (
         <div style={{ padding: "4px 14px 10px", display: "flex", gap: "6px", flexWrap: "wrap" }}>
           {deviceOptions.map(({ v, l }) => (
-            <button key={v} onClick={() => setFilterText(v === "all" ? "" : v)} style={{ padding: "4px 10px", borderRadius: "20px", fontSize: "12px", fontWeight: 500, cursor: "pointer", border: `1px solid ${filterText === (v === "all" ? "" : v) ? "#3B82F6" : "var(--color-border)"}`, background: filterText === (v === "all" ? "" : v) ? "rgba(59,130,246,0.1)" : "transparent", color: filterText === (v === "all" ? "" : v) ? "#3B82F6" : "var(--color-text-secondary)" }}>
+            <button key={v} onClick={() => setFilterText(v === "all" ? "" : v)} style={{ padding: "4px 10px", borderRadius: "20px", fontSize: "12px", fontWeight: 500, cursor: "pointer", border: `1px solid ${filterText === (v === "all" ? "" : v) ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: filterText === (v === "all" ? "" : v) ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent", color: filterText === (v === "all" ? "" : v) ? "var(--color-accent-blue)" : "var(--color-text-secondary)" }}>
               {l}
             </button>
           ))}
@@ -1471,7 +1471,7 @@ function PortfolioPageContent() {
         {(["all", "branded", "nonbranded"] as BrandedFilter[]).map(v => {
           const lbl = v === "all" ? t("all") : v === "branded" ? `✦ ${t("branded")}` : `◎ ${t("nonBranded")}`;
           return (
-            <button key={v} onClick={() => setBranded(v)} style={{ padding: "4px 10px", borderRadius: "20px", fontSize: "12px", fontWeight: 500, cursor: "pointer", border: `1px solid ${branded === v ? "#3B82F6" : "var(--color-border)"}`, background: branded === v ? "rgba(59,130,246,0.1)" : "transparent", color: branded === v ? "#3B82F6" : "var(--color-text-secondary)" }}>
+            <button key={v} onClick={() => setBranded(v)} style={{ padding: "4px 10px", borderRadius: "20px", fontSize: "12px", fontWeight: 500, cursor: "pointer", border: `1px solid ${branded === v ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: branded === v ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent", color: branded === v ? "var(--color-accent-blue)" : "var(--color-text-secondary)" }}>
               {lbl}
             </button>
           );
@@ -1554,7 +1554,7 @@ function PortfolioPageContent() {
         }
         if (!counts.down && !counts.degraded && !counts.up) return null; // nothing watched yet
         const pills: { v: UptimeFilter; l: string; n?: number; color: string }[] = [
-          { v: "all", l: t("uptimeFilterAll"), color: "#3B82F6" },
+          { v: "all", l: t("uptimeFilterAll"), color: "var(--color-accent-blue)" },
           { v: "issues", l: t("uptimeFilterIssues"), n: counts.down + counts.degraded, color: "#ff9f0a" },
           { v: "down", l: t("uptimeStatus_down"), n: counts.down, color: "#ff453a" },
           { v: "up", l: t("uptimeStatus_up"), n: counts.up, color: "#34c759" },
@@ -1618,7 +1618,7 @@ function PortfolioPageContent() {
             {l: t("compYoy"),        v:"yoy"},
             {l: t("compPrevMonth"),  v:"prev_month"},
           ] as {l:string;v:Comparison}[]).map(({l,v}) => (
-            <button key={v} style={{...mi(comparison===v),fontWeight:comparison===v?600:400,color:comparison===v?"#3B82F6":"var(--color-text-secondary)"}} onClick={()=>setComparison(v)}>{l}</button>
+            <button key={v} style={{...mi(comparison===v),fontWeight:comparison===v?600:400,color:comparison===v?"var(--color-accent-blue)":"var(--color-text-secondary)"}} onClick={()=>setComparison(v)}>{l}</button>
           ))}
           {md}{ms(t("comparisonSettings"))}
           {([
@@ -1627,7 +1627,7 @@ function PortfolioPageContent() {
             {l: t("showChangePct"), val:showPct,   set:setShowPct},
           ]).map(({l,val,set}) => (
             <button key={l} style={{...mi(),opacity:cmpOff?0.4:1,cursor:cmpOff?"default":"pointer"}} onClick={()=>{ if (!cmpOff) set(!val); }}>
-              <div style={{width:"16px",height:"16px",borderRadius:"4px",flexShrink:0,border:`2px solid ${val?"#3B82F6":"var(--color-border)"}`,background:val?"#3B82F6":"transparent",display:"flex",alignItems:"center",justifyContent:"center"}}>
+              <div style={{width:"16px",height:"16px",borderRadius:"4px",flexShrink:0,border:`2px solid ${val?"var(--color-accent-blue)":"var(--color-border)"}`,background:val?"var(--color-accent-blue)":"transparent",display:"flex",alignItems:"center",justifyContent:"center"}}>
                 {val && <Check size={10} color="#fff" />}
               </div>
               {l}
@@ -1674,8 +1674,8 @@ function PortfolioPageContent() {
           ))}
           {md}
           {/* Custom range — applies the moment both dates are picked; highlighted while live */}
-          <div style={{padding:"8px 16px 10px",display:"flex",flexDirection:"column",gap:"6px",background:customActive?"rgba(59,130,246,0.07)":"transparent"}}>
-            <div style={{fontSize:"11px",fontWeight:600,color:customActive?"#3B82F6":"var(--color-text-secondary)"}}>{t("custom")}</div>
+          <div style={{padding:"8px 16px 10px",display:"flex",flexDirection:"column",gap:"6px",background:customActive?"color-mix(in srgb, var(--color-accent-blue) 7%, transparent)":"transparent"}}>
+            <div style={{fontSize:"11px",fontWeight:600,color:customActive?"var(--color-accent-blue)":"var(--color-text-secondary)"}}>{t("custom")}</div>
             <div style={{display:"flex",alignItems:"center",gap:"6px"}} onClick={e=>e.stopPropagation()}>
               <input type="date" value={rangeStart} max={rangeEnd || undefined}
                 onChange={e=>applyCustomRange(e.target.value, rangeEnd)} style={customDateInput}/>
@@ -2095,7 +2095,7 @@ function PortfolioPageContent() {
       {engine === "google" ? (accounts.length > 0 && (
         <div style={{marginBottom:"10px",padding:"10px 14px",borderRadius:"12px",background:"var(--color-card)",border:"1px solid var(--color-border)",display:"flex",alignItems:"center",gap:"8px",flexWrap:"wrap"}}>
           <span style={{fontSize:"11px",fontWeight:700,color:"var(--color-text-secondary)",textTransform:"uppercase",letterSpacing:"0.06em",whiteSpace:"nowrap",marginRight:"2px"}}>{t("googleAccountsLabel")}</span>
-          <div style={{display:"flex",alignItems:"center",gap:"6px",padding:"4px 12px",borderRadius:"20px",fontSize:"12px",fontWeight:600,cursor:"default",border:"1px solid rgba(59,130,246,0.4)",background:"rgba(59,130,246,0.12)",color:"#3B82F6",whiteSpace:"nowrap"}}>
+          <div style={{display:"flex",alignItems:"center",gap:"6px",padding:"4px 12px",borderRadius:"20px",fontSize:"12px",fontWeight:600,cursor:"default",border:"1px solid color-mix(in srgb, var(--color-accent-blue) 40%, transparent)",background:"color-mix(in srgb, var(--color-accent-blue) 12%, transparent)",color:"var(--color-accent-blue)",whiteSpace:"nowrap"}}>
             {t("allSitesSection")} (<span style={{filter:blur?"blur(5px)":"none",transition:"filter 0.25s"}}>{sites.length}</span>)
           </div>
           {uptimeDownCount > 0 && (
@@ -2112,7 +2112,7 @@ function PortfolioPageContent() {
               <span style={{color:"var(--color-text-secondary)",maxWidth:"200px",overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap",filter:blur?"blur(5px)":"none",transition:"filter 0.25s"}}>{acc.email}</span>
             </div>
           ))}
-          <a href="/settings" style={{display:"flex",alignItems:"center",gap:"4px",padding:"4px 10px",borderRadius:"20px",fontSize:"12px",fontWeight:500,color:"#3B82F6",border:"1px solid rgba(59,130,246,0.25)",background:"transparent",textDecoration:"none",whiteSpace:"nowrap",cursor:"pointer"}}>
+          <a href="/settings" style={{display:"flex",alignItems:"center",gap:"4px",padding:"4px 10px",borderRadius:"20px",fontSize:"12px",fontWeight:500,color:"var(--color-accent-blue)",border:"1px solid color-mix(in srgb, var(--color-accent-blue) 25%, transparent)",background:"transparent",textDecoration:"none",whiteSpace:"nowrap",cursor:"pointer"}}>
             {t("addGoogleAccount")}
           </a>
         </div>
@@ -2185,8 +2185,8 @@ function PortfolioPageContent() {
             display: "flex", alignItems: "center", gap: "6px",
             padding: "6px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 500,
             border: "1px solid var(--color-border)",
-            background: syncStatus === "done" ? "rgba(16,185,129,0.08)" : syncStatus === "syncing" ? "rgba(59,130,246,0.08)" : (syncStatus === "reauth" || syncStatus === "error") ? "rgba(239,68,68,0.08)" : "var(--color-card)",
-            color: syncStatus === "done" ? "#10B981" : syncStatus === "syncing" ? "#60a5fa" : (syncStatus === "reauth" || syncStatus === "error") ? "#EF4444" : "var(--color-text-secondary)",
+            background: syncStatus === "done" ? "rgba(16,185,129,0.08)" : syncStatus === "syncing" ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : (syncStatus === "reauth" || syncStatus === "error") ? "rgba(239,68,68,0.08)" : "var(--color-card)",
+            color: syncStatus === "done" ? "#10B981" : syncStatus === "syncing" ? "var(--color-accent-blue)" : (syncStatus === "reauth" || syncStatus === "error") ? "#EF4444" : "var(--color-text-secondary)",
             cursor: syncStatus === "syncing" ? "not-allowed" : "pointer",
             whiteSpace: "nowrap", transition: "all 0.2s",
           }}
@@ -2469,7 +2469,7 @@ export default function PortfolioPage() {
   return (
     <Suspense fallback={
       <div style={{ padding: "40px", textAlign: "center", color: "var(--color-text-secondary)" }}>
-        <div style={{ width: "24px", height: "24px", border: "2px solid var(--color-border)", borderTopColor: "#3B82F6", borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto 10px" }} />
+        <div style={{ width: "24px", height: "24px", border: "2px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)", borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto 10px" }} />
         <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
         Loading page content...
       </div>

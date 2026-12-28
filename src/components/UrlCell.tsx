@@ -38,7 +38,7 @@ export function isHttpUrl(u: string): boolean {
   return /^https?:\/\//i.test(u);
 }
 
-export default function UrlCell({ label, href, fontSize = 13, color = "#3B82F6" }: {
+export default function UrlCell({ label, href, fontSize = 13, color = "var(--color-accent-blue)" }: {
   label: string; href: string; fontSize?: number; color?: string;
 }) {
   const { t } = useLanguage();

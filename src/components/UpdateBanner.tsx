@@ -91,7 +91,7 @@ export default function UpdateBanner() {
     <>
       {/* Top bar */}
       {!dismissed && (
-        <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 16px", background: "linear-gradient(90deg, rgba(59,130,246,0.14), rgba(139,92,246,0.14))", borderBottom: "1px solid rgba(59,130,246,0.3)", fontSize: "13px", color: "var(--color-text-primary)", flexWrap: "wrap" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 16px", background: "linear-gradient(90deg, color-mix(in srgb, var(--color-accent-blue) 14%, transparent), rgba(139,92,246,0.14))", borderBottom: "1px solid color-mix(in srgb, var(--color-accent-blue) 30%, transparent)", fontSize: "13px", color: "var(--color-text-primary)", flexWrap: "wrap" }}>
           <Download size={15} style={{ color: "var(--color-accent-blue)", flexShrink: 0 }} />
           <span style={{ fontWeight: 600 }}>{t("updateAvailable")}</span>
           {info.behind ? <span style={{ fontSize: "12px", color: "var(--color-text-secondary)" }}>({info.behind} {t("updateCommitsBehind")})</span> : null}

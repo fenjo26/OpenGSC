@@ -20,9 +20,9 @@ interface DecayData {
 
 // ─── Color helpers ─────────────────────────────────────────────────────────────
 function heatColor(val: number, max: number, threshold: number): string {
-  if (max === 0 || val === 0) return "rgba(59,130,246,0.04)";
+  if (max === 0 || val === 0) return "color-mix(in srgb, var(--color-accent-blue) 4%, transparent)";
   const ratio = Math.min(1, val / max);
-  if (ratio < threshold / 100) return "rgba(59,130,246,0.06)";
+  if (ratio < threshold / 100) return "color-mix(in srgb, var(--color-accent-blue) 6%, transparent)";
   const alpha = 0.12 + ratio * 0.82;
   const r = Math.round(59  + (20  - 59)  * ratio);
   const g = Math.round(130 + (70  - 130) * ratio);
@@ -46,15 +46,15 @@ function HowItWorks() {
     }}>
       <div>
         <div style={{ display: "flex", alignItems: "center", gap: "8px", marginBottom: "12px" }}>
-          <div style={{ width: "28px", height: "28px", borderRadius: "6px", background: "rgba(59,130,246,0.12)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <div style={{ width: "28px", height: "28px", borderRadius: "6px", background: "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-blue)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           </div>
           <span style={{ fontSize: "14px", fontWeight: 700, color: "var(--color-text-primary)" }}>{t("cdmHowItWorks")}</span>
         </div>
         <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
           {[t("cdmHowItWorks1"), t("cdmHowItWorks2"), t("cdmHowItWorks3")].map((text, i) => (
             <li key={i} style={{ display: "flex", gap: "10px", fontSize: "13px", color: "var(--color-text-secondary)", lineHeight: "1.55" }}>
-              <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "rgba(59,130,246,0.1)", color: "#3B82F6", fontSize: "11px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "1px" }}>{i + 1}</span>
+              <span style={{ width: "18px", height: "18px", borderRadius: "50%", background: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)", color: "var(--color-accent-blue)", fontSize: "11px", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, marginTop: "1px" }}>{i + 1}</span>
               {text}
             </li>
           ))}
@@ -157,9 +157,9 @@ function Heatmap({
             <button key={m} onClick={() => setMetric(m)} style={{
               display: "flex", alignItems: "center", gap: "6px",
               padding: "6px 13px", borderRadius: "8px", fontSize: "13px", fontWeight: 500,
-              cursor: "pointer", border: `1px solid ${metric === m ? "#3B82F6" : "var(--color-border)"}`,
-              background: metric === m ? "rgba(59,130,246,0.1)" : "var(--color-card)",
-              color: metric === m ? "#3B82F6" : "var(--color-text-secondary)", transition: "all 0.15s",
+              cursor: "pointer", border: `1px solid ${metric === m ? "var(--color-accent-blue)" : "var(--color-border)"}`,
+              background: metric === m ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "var(--color-card)",
+              color: metric === m ? "var(--color-accent-blue)" : "var(--color-text-secondary)", transition: "all 0.15s",
             }}>
               {m === "clicks"
                 ? <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
@@ -187,13 +187,13 @@ function Heatmap({
           <span style={{ fontSize: "13px", color: "var(--color-text-secondary)", fontWeight: 500 }}>{t("cdmThreshold")}</span>
           <input type="range" min={0} max={90} step={5} value={threshold}
             onChange={e => setThreshold(Number(e.target.value))}
-            style={{ width: "120px", accentColor: "#3B82F6", cursor: "pointer" }} />
-          <span style={{ fontSize: "12px", color: "#3B82F6", fontWeight: 700, minWidth: "30px" }}>{threshold}%</span>
+            style={{ width: "120px", accentColor: "var(--color-accent-blue)", cursor: "pointer" }} />
+          <span style={{ fontSize: "12px", color: "var(--color-accent-blue)", fontWeight: 700, minWidth: "30px" }}>{threshold}%</span>
         </div>
 
         {loading && (
           <div style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "var(--color-text-secondary)" }}>
-            <div style={{ width: "14px", height: "14px", border: "2px solid var(--color-border)", borderTopColor: "#3B82F6", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+            <div style={{ width: "14px", height: "14px", border: "2px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
             Loading…
             <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
           </div>
@@ -251,7 +251,7 @@ function Heatmap({
                   </td>
                 ))}
                 <td style={{ padding: "1px 1px 1px 8px" }}>
-                  <div style={{ ...cellStyle(allVals.reduce((a, b) => a + b, 0)), width: "52px", minWidth: "52px", background: "rgba(59,130,246,0.15)", fontWeight: 700 }}>
+                  <div style={{ ...cellStyle(allVals.reduce((a, b) => a + b, 0)), width: "52px", minWidth: "52px", background: "color-mix(in srgb, var(--color-accent-blue) 15%, transparent)", fontWeight: 700 }}>
                     {fmt(allVals.reduce((a, b) => a + b, 0))}
                   </div>
                 </td>
@@ -313,7 +313,7 @@ function PositionDecayScatter({ siteDbId }: { siteDbId: string }) {
   if (loading) {
     return (
       <div style={{ padding: "40px", textAlign: "center", color: "var(--color-text-secondary)" }}>
-        <div style={{ width: "24px", height: "24px", border: "2px solid var(--color-border)", borderTopColor: "#3B82F6", borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto 10px" }} />
+        <div style={{ width: "24px", height: "24px", border: "2px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)", borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto 10px" }} />
         Loading scatter plot...
       </div>
     );
@@ -447,9 +447,9 @@ export default function ContentDecayMap({ domain, siteDbId, initialPeriod, onPer
         {(isPortfolio ? (["heatmap"] as const) : (["heatmap", "scatter"] as const)).map(v => (
           <button key={v} onClick={() => setView(v)} style={{
             padding: "6px 16px", borderRadius: "8px", fontSize: "13px", fontWeight: 600,
-            cursor: "pointer", border: `1px solid ${view === v ? "#3B82F6" : "var(--color-border)"}`,
-            background: view === v ? "rgba(59,130,246,0.1)" : "transparent",
-            color: view === v ? "#3B82F6" : "var(--color-text-secondary)", transition: "all 0.15s"
+            cursor: "pointer", border: `1px solid ${view === v ? "var(--color-accent-blue)" : "var(--color-border)"}`,
+            background: view === v ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent",
+            color: view === v ? "var(--color-accent-blue)" : "var(--color-text-secondary)", transition: "all 0.15s"
           }}>
             {v === "heatmap" ? (t("cdmViewHeatmap") || "Heatmap View") : (t("cdmViewScatter") || "Decay Scatter Plot")}
           </button>

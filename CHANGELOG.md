@@ -3,6 +3,18 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [1.21.3] — 2026-12-28
+
+**Database:** no schema changes.
+
+### Fixed
+
+- **Themes now reach the whole interface:** buttons, tabs, filters, links and spinners that were hard-coded blue follow the theme accent, and labels on accent buttons stay readable on the light accents. Colours that mean a status or a category, and client report branding, are unchanged. With the default OpenGSC theme these elements now use its own accent blue.
+
+### Changed
+
+- **Chart colours in every theme follow Orbitra:** clicks take the theme accent, and the other metrics come from one set of purple, sky blue, green and amber, so no theme draws a pink line any more. Colours you picked yourself and the colour-blind palette are unchanged.
+
 ## [1.21.2] — 2026-12-28
 
 **Database:** no schema changes.

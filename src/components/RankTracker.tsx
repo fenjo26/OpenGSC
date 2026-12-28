@@ -191,7 +191,7 @@ function HistoryChart({ keywordId }: { keywordId: string }) {
               name === t("lrPackHistory") ? [value === PACK_OUT ? t("lrPackNotIn") : `#${value}`, name] : [value, name]}
           />
           <Legend wrapperStyle={{ fontSize: "11px" }} />
-          <Line yAxisId="org" name={t("rankSerp")} type="monotone" dataKey="serp" stroke="#3B82F6" strokeWidth={2} dot={{ r: 2 }} connectNulls />
+          <Line yAxisId="org" name={t("rankSerp")} type="monotone" dataKey="serp" stroke="var(--color-accent-blue)" strokeWidth={2} dot={{ r: 2 }} connectNulls />
           <Line yAxisId="org" name={t("rankGsc")} type="monotone" dataKey="gsc" stroke="#F59E0B" strokeWidth={1.5} strokeDasharray="4 3" dot={false} connectNulls />
           {hasPackData && (
             <Line yAxisId="pack" name={t("lrPackHistory")} type="stepAfter" dataKey="packChart" stroke="#8B5CF6" strokeWidth={1.5} dot={{ r: 2 }} connectNulls={false} />
@@ -453,7 +453,7 @@ export default function RankTracker({ siteDbId }: { siteDbId: string; domain?: s
 
   const primaryBtn: React.CSSProperties = {
     display: "flex", alignItems: "center", gap: "6px", padding: "8px 14px", borderRadius: "8px",
-    border: "1.5px solid rgba(59,130,246,0.5)", background: "rgba(59,130,246,0.08)", color: "#3B82F6",
+    border: "1.5px solid color-mix(in srgb, var(--color-accent-blue) 50%, transparent)", background: "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)", color: "var(--color-accent-blue)",
     fontSize: "12px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap",
   };
   const ghostBtn: React.CSSProperties = {
@@ -478,7 +478,7 @@ export default function RankTracker({ siteDbId }: { siteDbId: string; domain?: s
       <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
         <div>
           <h2 style={{ fontSize: "18px", fontWeight: 700, color: "var(--color-text-primary)", margin: "0 0 4px", display: "flex", alignItems: "center", gap: "8px" }}>
-            <MapPin size={17} color="#3B82F6" /> {t("rankTitle")}
+            <MapPin size={17} color="var(--color-accent-blue)" /> {t("rankTitle")}
           </h2>
           <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", margin: 0 }}>{t("rankSubtitle")}</p>
         </div>
@@ -505,7 +505,7 @@ export default function RankTracker({ siteDbId }: { siteDbId: string; domain?: s
                     const active = id ? rankOverride === id : rankOverride === "";
                     return (
                       <button key={id || "inherit"} type="button" onClick={() => pickRankProvider(id)}
-                        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "7px 9px", borderRadius: "7px", border: "none", background: active ? "rgba(59,130,246,0.1)" : "transparent", color: active ? "#3B82F6" : "var(--color-text-primary)", fontSize: "12px", fontWeight: active ? 700 : 500, cursor: "pointer", textAlign: "left" }}>
+                        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "7px 9px", borderRadius: "7px", border: "none", background: active ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent", color: active ? "var(--color-accent-blue)" : "var(--color-text-primary)", fontSize: "12px", fontWeight: active ? 700 : 500, cursor: "pointer", textAlign: "left" }}>
                         <span>{name}</span>
                         {active && <Check size={12} />}
                       </button>
@@ -516,14 +516,14 @@ export default function RankTracker({ siteDbId }: { siteDbId: string; domain?: s
                     const active = id ? fallbackProvider === id : !fallbackProvider;
                     return (
                       <button key={id || "none"} type="button" onClick={() => pickRankFallback(id)}
-                        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "7px 9px", borderRadius: "7px", border: "none", background: active ? "rgba(59,130,246,0.1)" : "transparent", color: active ? "#3B82F6" : "var(--color-text-primary)", fontSize: "12px", fontWeight: active ? 700 : 500, cursor: "pointer", textAlign: "left" }}>
+                        style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "7px 9px", borderRadius: "7px", border: "none", background: active ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent", color: active ? "var(--color-accent-blue)" : "var(--color-text-primary)", fontSize: "12px", fontWeight: active ? 700 : 500, cursor: "pointer", textAlign: "left" }}>
                         <span>{name}</span>
                         {active && <Check size={12} />}
                       </button>
                     );
                   })}
                   <a href="/settings?tab=serp" onClick={() => setMenuOpen(false)}
-                    style={{ display: "block", marginTop: "8px", fontSize: "11px", color: "#3B82F6", textDecoration: "none" }}>
+                    style={{ display: "block", marginTop: "8px", fontSize: "11px", color: "var(--color-accent-blue)", textDecoration: "none" }}>
                     {t("rankProviderMenuSettings")}
                   </a>
                 </div>
@@ -645,8 +645,8 @@ export default function RankTracker({ siteDbId }: { siteDbId: string; domain?: s
         <div style={{ padding: "40px", textAlign: "center", color: "var(--color-text-secondary)", fontSize: "13px" }}>Loading…</div>
       ) : rows.length === 0 ? (
         <div style={{ padding: "56px 24px", textAlign: "center", border: "1px dashed var(--color-border)", borderRadius: "12px", background: "var(--color-card)" }}>
-          <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "rgba(59,130,246,0.1)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>
-            <MapPin size={22} color="#3B82F6" />
+          <div style={{ width: "44px", height: "44px", borderRadius: "12px", background: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 14px" }}>
+            <MapPin size={22} color="var(--color-accent-blue)" />
           </div>
           <div style={{ fontSize: "15px", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "6px" }}>{t("rankNoKeywords")}</div>
           <div style={{ fontSize: "13px", color: "var(--color-text-secondary)", maxWidth: "440px", margin: "0 auto", lineHeight: 1.55 }}>{t("rankNoKeywordsDesc")}</div>
@@ -675,7 +675,7 @@ export default function RankTracker({ siteDbId }: { siteDbId: string; domain?: s
                 <Fragment key={r.id}>
                   <tr
                     onClick={() => setExpanded(e => e === r.id ? null : r.id)}
-                    style={{ borderBottom: "1px solid var(--color-border)", background: expanded === r.id ? "rgba(59,130,246,0.04)" : i % 2 === 1 ? "rgba(128,128,128,0.03)" : "transparent", cursor: "pointer" }}>
+                    style={{ borderBottom: "1px solid var(--color-border)", background: expanded === r.id ? "color-mix(in srgb, var(--color-accent-blue) 4%, transparent)" : i % 2 === 1 ? "rgba(128,128,128,0.03)" : "transparent", cursor: "pointer" }}>
                     <td style={{ padding: "10px 12px", maxWidth: "280px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                         <span style={{ color: "var(--color-text-secondary)", display: "flex", flexShrink: 0 }}>
@@ -760,7 +760,7 @@ export default function RankTracker({ siteDbId }: { siteDbId: string; domain?: s
                     <td style={{ padding: "10px 12px", maxWidth: "180px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {r.url ? (
                         <a href={r.url} target="_blank" rel="noreferrer" title={r.url} onClick={e => e.stopPropagation()}
-                          style={{ color: "#3B82F6", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px", ...blurStyle }}>
+                          style={{ color: "var(--color-accent-blue)", textDecoration: "none", display: "inline-flex", alignItems: "center", gap: "4px", ...blurStyle }}>
                           {pathOf(r.url)} <ExternalLink size={10} style={{ opacity: 0.5 }} />
                         </a>
                       ) : <span style={{ color: "var(--color-text-secondary)" }}>—</span>}
@@ -782,7 +782,7 @@ export default function RankTracker({ siteDbId }: { siteDbId: string; domain?: s
                   </tr>
                   {expanded === r.id && (
                     <tr>
-                      <td colSpan={11} style={{ padding: 0, borderBottom: "1px solid var(--color-border)", background: "rgba(59,130,246,0.02)" }}>
+                      <td colSpan={11} style={{ padding: 0, borderBottom: "1px solid var(--color-border)", background: "color-mix(in srgb, var(--color-accent-blue) 2%, transparent)" }}>
                         <HistoryChart keywordId={r.id} />
                       </td>
                     </tr>

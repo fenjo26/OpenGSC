@@ -146,9 +146,9 @@ export default function ReportEditor({
                 key={tpl} type="button" onClick={() => onTemplate(tpl)} aria-pressed={draft.template === tpl}
                 style={{
                   padding: "5px 12px", borderRadius: 16, fontSize: 12, fontWeight: 600, cursor: "pointer",
-                  background: draft.template === tpl ? "rgba(59,130,246,0.15)" : "transparent",
-                  color: draft.template === tpl ? "#3B82F6" : "var(--color-text-secondary)",
-                  border: `1px solid ${draft.template === tpl ? "rgba(59,130,246,0.35)" : "var(--color-border)"}`,
+                  background: draft.template === tpl ? "color-mix(in srgb, var(--color-accent-blue) 15%, transparent)" : "transparent",
+                  color: draft.template === tpl ? "var(--color-accent-blue)" : "var(--color-text-secondary)",
+                  border: `1px solid ${draft.template === tpl ? "color-mix(in srgb, var(--color-accent-blue) 35%, transparent)" : "var(--color-border)"}`,
                 }}
               >
                 {t(`repTemplate_${tpl}` as never) || tpl}
@@ -195,9 +195,9 @@ export default function ReportEditor({
                     aria-label={wd}
                     style={{
                       width: 34, height: 30, borderRadius: 7, fontSize: 11, fontWeight: 600, cursor: "pointer",
-                      background: draft.sendDay === i + 1 ? "rgba(59,130,246,0.15)" : "transparent",
-                      color: draft.sendDay === i + 1 ? "#3B82F6" : "var(--color-text-secondary)",
-                      border: `1px solid ${draft.sendDay === i + 1 ? "rgba(59,130,246,0.35)" : "var(--color-border)"}`,
+                      background: draft.sendDay === i + 1 ? "color-mix(in srgb, var(--color-accent-blue) 15%, transparent)" : "transparent",
+                      color: draft.sendDay === i + 1 ? "var(--color-accent-blue)" : "var(--color-text-secondary)",
+                      border: `1px solid ${draft.sendDay === i + 1 ? "color-mix(in srgb, var(--color-accent-blue) 35%, transparent)" : "var(--color-border)"}`,
                     }}
                   >
                     {wd}
@@ -236,7 +236,7 @@ export default function ReportEditor({
           </button>
           <button
             type="button" onClick={() => onSave(draft)} disabled={saving || !draft.title.trim() || !draft.siteId}
-            className="btn" style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid transparent", background: "#2563eb", color: "#fff", fontSize: 13, fontWeight: 600, cursor: saving ? "wait" : "pointer", opacity: saving || !draft.title.trim() || !draft.siteId ? 0.6 : 1 }}
+            className="btn" style={{ padding: "8px 16px", borderRadius: 8, border: "1px solid transparent", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: 13, fontWeight: 600, cursor: saving ? "wait" : "pointer", opacity: saving || !draft.title.trim() || !draft.siteId ? 0.6 : 1 }}
           >
             {saving ? "…" : t("seoSave") || "Save"}
           </button>

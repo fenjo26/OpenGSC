@@ -409,7 +409,7 @@ export default function AuditsPage() {
       </div>
 
       {notice && (
-        <div style={{ marginBottom: "12px", padding: "9px 12px", borderRadius: "8px", fontSize: "12px", background: "rgba(59,130,246,0.1)", color: "var(--color-text-primary)", display: "flex", alignItems: "center", gap: "8px" }}>
+        <div style={{ marginBottom: "12px", padding: "9px 12px", borderRadius: "8px", fontSize: "12px", background: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)", color: "var(--color-text-primary)", display: "flex", alignItems: "center", gap: "8px" }}>
           <span style={{ flex: 1 }}>{notice}</span>
           <button onClick={() => setNotice("")} style={{ background: "none", border: "none", cursor: "pointer", color: "var(--color-text-tertiary)", display: "inline-flex" }}><X size={13} /></button>
         </div>

@@ -416,7 +416,7 @@ export default function LandingPage() {
                     border: `1.5px solid ${on ? "var(--color-accent-blue)" : "var(--color-border)"}`,
                     background: on ? "var(--color-accent-blue)" : "transparent",
                     display: "flex", alignItems: "center", justifyContent: "center",
-                  }}>{on && <Check size={12} color="#fff" />}</div>
+                  }}>{on && <Check size={12} color="var(--color-on-accent)" />}</div>
                   <span style={{ fontSize: "12px", color: "var(--color-text-tertiary)", width: "22px", flexShrink: 0 }}>#{s.position}</span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontSize: "13px", color: "var(--color-text-primary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.title}</div>

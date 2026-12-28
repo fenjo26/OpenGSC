@@ -42,7 +42,7 @@ function InfoBlocks() {
       <div style={{ background: "var(--color-card)", borderRadius: "8px", border: "1px solid var(--color-border)", padding: "20px" }}>
         <h3 style={{ fontSize: "15px", fontWeight: 700, color: "var(--color-text-primary)", margin: "0 0 14px" }}>{t("cdmHowItWorks")}</h3>
         <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", lineHeight: "1.6", margin: "0 0 12px" }}>
-          <span style={{ color: "#3B82F6" }}>{t("ctrHowItWorks1")}</span>{t("ctrHowItWorks2")}
+          <span style={{ color: "var(--color-accent-blue)" }}>{t("ctrHowItWorks1")}</span>{t("ctrHowItWorks2")}
         </p>
         <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", lineHeight: "1.6", margin: "0 0 12px" }}>
           {t("ctrHowItWorks3")}
@@ -75,7 +75,7 @@ function InfoBlocks() {
               <div key={pos} style={{ display: "flex", alignItems: "center", gap: "10px", height: "16px" }}>
                 <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--color-text-secondary)", width: "16px", textAlign: "right" }}>#{pos}</span>
                 <div style={{ flex: 1, height: "100%", background: "rgba(147,197,253,0.15)", borderRadius: "3px", display: "flex", overflow: "hidden" }}>
-                  <div style={{ width: `${widthPct}%`, height: "100%", background: "#3B82F6", borderRadius: "3px" }} />
+                  <div style={{ width: `${widthPct}%`, height: "100%", background: "var(--color-accent-blue)", borderRadius: "3px" }} />
                 </div>
                 <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--color-text-primary)", width: "40px", textAlign: "right" }}>{ctr}%</span>
               </div>
@@ -189,7 +189,7 @@ function CtrTable({ siteDbId }: { siteDbId: string }) {
         <div style={{ textAlign: "center", padding: "60px 0" }}>
           <div style={{
             width: "32px", height: "32px", borderRadius: "50%",
-            border: "3px solid var(--color-border)", borderTopColor: "#3B82F6",
+            border: "3px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)",
             animation: "spin 0.7s linear infinite", margin: "0 auto 12px",
           }} />
           <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
@@ -253,11 +253,11 @@ function CtrTable({ siteDbId }: { siteDbId: string }) {
                       href={item.fullUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      style={{ color: "#3B82F6", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, textDecoration: "none" }}
+                      style={{ color: "var(--color-accent-blue)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, textDecoration: "none" }}
                     >
                       {item.page}
                     </a>
-                    <ExternalLink size={12} style={{ flexShrink: 0, opacity: 0.5, color: "#3B82F6" }} />
+                    <ExternalLink size={12} style={{ flexShrink: 0, opacity: 0.5, color: "var(--color-accent-blue)" }} />
                   </div>
                   <div style={{ textAlign: "right", fontWeight: 600, color: "var(--color-text-primary)" }}>
                     {fmtK(item.impressions)}
@@ -290,9 +290,9 @@ const SortBtn = ({ label, active, onSelect }: { label: string; active: boolean; 
     onClick={onSelect}
     style={{
       padding: "4px 10px", borderRadius: "6px", fontSize: "12px", fontWeight: 600,
-      border: `1px solid ${active ? "#3B82F6" : "var(--color-border)"}`,
-      background: active ? "rgba(59,130,246,0.1)" : "transparent",
-      color: active ? "#3B82F6" : "var(--color-text-secondary)",
+      border: `1px solid ${active ? "var(--color-accent-blue)" : "var(--color-border)"}`,
+      background: active ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent",
+      color: active ? "var(--color-accent-blue)" : "var(--color-text-secondary)",
       cursor: "pointer", transition: "all 0.15s",
     }}
   >{label}</button>

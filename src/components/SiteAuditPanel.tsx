@@ -926,7 +926,7 @@ export default function SiteAuditPanel({ siteDbId }: { siteDbId: string }) {
                 style={{
                   display: "inline-flex", alignItems: "center", gap: "6px", padding: "7px 12px", borderRadius: "8px", fontSize: "12px", fontWeight: 600, cursor: "pointer",
                   border: `1px solid ${issueFilter === code ? "var(--color-accent-blue)" : "var(--color-border)"}`,
-                  background: issueFilter === code ? "rgba(59,130,246,0.12)" : "var(--color-card)",
+                  background: issueFilter === code ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "var(--color-card)",
                   color: SEVERE.has(code) ? "#ff375f" : INFO.has(code) ? "#60a5fa" : "var(--color-text-primary)",
                 }}>
                 {t((ISSUE_LABEL_KEYS[code] ?? code) as Parameters<typeof t>[0])} <span style={{ opacity: 0.7 }}>{count}</span>
@@ -1021,7 +1021,7 @@ export default function SiteAuditPanel({ siteDbId }: { siteDbId: string }) {
           <div style={{ fontSize: "13px", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "10px" }}>{t("auditHistory")}</div>
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             {audits.map(a => (
-              <div key={a.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 10px", borderRadius: "8px", background: current?.audit?.id === a.id ? "rgba(59,130,246,0.08)" : "transparent", cursor: a.status === "completed" ? "pointer" : "default" }}
+              <div key={a.id} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 10px", borderRadius: "8px", background: current?.audit?.id === a.id ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "transparent", cursor: a.status === "completed" ? "pointer" : "default" }}
                 onClick={() => a.status === "completed" && (setIssueFilter(""), openAudit(a.id))}>
                 <span style={{ fontSize: "12px", color: "var(--color-text-secondary)", minWidth: "140px" }}>{new Date(a.startedAt).toLocaleString()}</span>
                 <span style={{ fontSize: "11px", fontWeight: 700, color: a.status === "completed" ? "#34c759" : a.status === "running" ? "#ff9f0a" : a.status === "queued" ? "var(--color-text-secondary)" : "#ff375f" }}>

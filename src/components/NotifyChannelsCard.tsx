@@ -64,9 +64,9 @@ export function EventPicker({ events, onToggle }: { events: NotifyEvent[]; onTog
           <button key={ev} type="button" onClick={() => onToggle(ev)} aria-pressed={active}
             style={{
               padding: "4px 11px", borderRadius: "20px", fontSize: "12px", fontWeight: 600, cursor: "pointer",
-              background: active ? "rgba(59,130,246,0.15)" : "transparent",
-              color: active ? "#3B82F6" : "var(--color-text-secondary)",
-              border: `1px solid ${active ? "rgba(59,130,246,0.35)" : "var(--color-border)"}`,
+              background: active ? "color-mix(in srgb, var(--color-accent-blue) 15%, transparent)" : "transparent",
+              color: active ? "var(--color-accent-blue)" : "var(--color-text-secondary)",
+              border: `1px solid ${active ? "color-mix(in srgb, var(--color-accent-blue) 35%, transparent)" : "var(--color-border)"}`,
             }}>
             {labelFor[ev]}
           </button>

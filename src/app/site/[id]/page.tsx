@@ -321,7 +321,7 @@ function Pagination({ page, total, pageSize, onChange }: { page: number; total: 
           }
           return (
             <button key={p} onClick={() => onChange(p)}
-              style={{ padding: "4px 8px", borderRadius: "6px", border: `1px solid ${p === page ? "#3B82F6" : "var(--color-border)"}`, background: p === page ? "rgba(59,130,246,0.12)" : "var(--color-card)", color: p === page ? "#3B82F6" : "var(--color-text-primary)", cursor: "pointer", fontWeight: p === page ? 600 : 400, minWidth: "28px" }}>
+              style={{ padding: "4px 8px", borderRadius: "6px", border: `1px solid ${p === page ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: p === page ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "var(--color-card)", color: p === page ? "var(--color-accent-blue)" : "var(--color-text-primary)", cursor: "pointer", fontWeight: p === page ? 600 : 400, minWidth: "28px" }}>
               {p}
             </button>
           );
@@ -439,7 +439,7 @@ function DataTable({ title, rows, blur = false, csvFilename, onTrack, tracked, c
                   ) : (
                     <button onClick={() => onTrack(r.label)} title={t("rankTrack")}
                       style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "18px", height: "18px", marginRight: "6px", borderRadius: "4px", border: "1px solid var(--color-border)", background: "none", color: "var(--color-text-secondary)", cursor: "pointer", fontSize: "12px", lineHeight: 1, verticalAlign: "middle", padding: 0 }}
-                      onMouseEnter={e => { e.currentTarget.style.color = "#3B82F6"; e.currentTarget.style.borderColor = "#3B82F6"; }}
+                      onMouseEnter={e => { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.borderColor = "var(--color-accent-blue)"; }}
                       onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-secondary)"; e.currentTarget.style.borderColor = "var(--color-border)"; }}>
                       +
                     </button>
@@ -452,9 +452,9 @@ function DataTable({ title, rows, blur = false, csvFilename, onTrack, tracked, c
                   <a href={r.label} target="_blank" rel="noreferrer" title={r.label}
                     onClick={e => e.stopPropagation()}
                     style={{ color: "var(--color-text-primary)", textDecoration: "none", display: "block", maxWidth: "220px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", cursor: "pointer" }}
-                    onMouseEnter={e => { e.currentTarget.style.color = "#3B82F6"; e.currentTarget.style.textDecoration = "underline"; }}
+                    onMouseEnter={e => { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.textDecoration = "underline"; }}
                     onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-primary)"; e.currentTarget.style.textDecoration = "none"; }}
-                    onFocus={e => { e.currentTarget.style.color = "#3B82F6"; e.currentTarget.style.outline = "1px solid #3B82F6"; e.currentTarget.style.outlineOffset = "2px"; }}
+                    onFocus={e => { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.outline = "1px solid var(--color-accent-blue)"; e.currentTarget.style.outlineOffset = "2px"; }}
                     onBlur={e => { e.currentTarget.style.color = "var(--color-text-primary)"; e.currentTarget.style.outline = "none"; }}>
                     <span style={blur ? { filter: "blur(5px)", userSelect: "none", transition: "filter 0.25s", display: "inline-block" } : { transition: "filter 0.25s" }}>
                       {r.label}
@@ -631,7 +631,7 @@ function Placeholder({ icon, title, desc, onClick }: { icon: React.ReactNode; ti
       <div style={{ color: "var(--color-text-secondary)" }}>{icon}</div>
       <p style={{ fontWeight: 600, color: "var(--color-text-primary)", fontSize: "14px" }}>{title}</p>
       <p style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>
-        <span style={{ color: "#3B82F6", cursor: onClick ? "pointer" : "default" }} onClick={onClick}>{desc}</span>
+        <span style={{ color: "var(--color-accent-blue)", cursor: onClick ? "pointer" : "default" }} onClick={onClick}>{desc}</span>
       </p>
     </div>
   );
@@ -673,7 +673,7 @@ function ClusterTable({ title, data, blur = false }: { title: string; data: Clus
       onClick={() => setSortBy(key)}
       style={{ padding: '6px 8px', fontSize: '11px', fontWeight: 600, color: sortBy === key ? 'var(--color-text-primary)' : 'var(--color-text-secondary)', cursor: 'pointer', whiteSpace: 'nowrap', textAlign: 'right', userSelect: 'none' }}
     >
-      <span style={{ color: sortBy === key ? '#3B82F6' : undefined }}>{label}</span>
+      <span style={{ color: sortBy === key ? 'var(--color-accent-blue)' : undefined }}>{label}</span>
     </th>
   );
 
@@ -746,14 +746,14 @@ function SetupCard({ item, onToggle, onRename, onDelete, onPatternChange, ruleTy
   return (
     <div style={{ border: '1px solid var(--color-border)', borderRadius: '10px', padding: '12px 14px', background: item.selected ? 'var(--color-bg)' : 'transparent', opacity: item.selected ? 1 : 0.55, transition: 'opacity 0.15s' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-        <input type="checkbox" checked={item.selected} onChange={onToggle} style={{ accentColor: '#3B82F6', width: '15px', height: '15px', flexShrink: 0 }} />
+        <input type="checkbox" checked={item.selected} onChange={onToggle} style={{ accentColor: 'var(--color-accent-blue)', width: '15px', height: '15px', flexShrink: 0 }} />
         {editName ? (
           <input
             autoFocus value={nameVal}
             onChange={e => setNameVal(e.target.value)}
             onBlur={() => { onRename(nameVal || item.name); setEditName(false); }}
             onKeyDown={e => { if (e.key === 'Enter') { onRename(nameVal || item.name); setEditName(false); } if (e.key === 'Escape') setEditName(false); }}
-            style={{ flex: 1, fontSize: '13px', fontWeight: 600, border: '1px solid #3B82F6', borderRadius: '6px', padding: '2px 8px', background: 'var(--color-card)', color: 'var(--color-text-primary)', outline: 'none' }}
+            style={{ flex: 1, fontSize: '13px', fontWeight: 600, border: '1px solid var(--color-accent-blue)', borderRadius: '6px', padding: '2px 8px', background: 'var(--color-card)', color: 'var(--color-text-primary)', outline: 'none' }}
           />
         ) : (
           <span
@@ -854,7 +854,7 @@ function BrandedChart({ siteDbId, period, customDays, keywords }: { siteDbId: st
       {/* Tabs */}
       <div style={{ display: 'flex', gap: 4, marginBottom: 12 }}>
         {(['Trend', 'Comparison'] as const).map(tb => (
-          <button key={tb} onClick={() => setTab(tb)} style={{ padding: '4px 12px', borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: 'pointer', border: `1px solid ${tab === tb ? '#3B82F6' : 'var(--color-border)'}`, background: tab === tb ? 'rgba(59,130,246,0.1)' : 'transparent', color: tab === tb ? '#3B82F6' : 'var(--color-text-secondary)' }}>{tb === 'Trend' ? t('brandTrend') : t('brandComparison')}</button>
+          <button key={tb} onClick={() => setTab(tb)} style={{ padding: '4px 12px', borderRadius: 6, fontSize: 12, fontWeight: 500, cursor: 'pointer', border: `1px solid ${tab === tb ? 'var(--color-accent-blue)' : 'var(--color-border)'}`, background: tab === tb ? 'color-mix(in srgb, var(--color-accent-blue) 10%, transparent)' : 'transparent', color: tab === tb ? 'var(--color-accent-blue)' : 'var(--color-text-secondary)' }}>{tb === 'Trend' ? t('brandTrend') : t('brandComparison')}</button>
         ))}
       </div>
 
@@ -978,13 +978,13 @@ function BrandedKeywordsModal({ siteDbId, domain, initial, onClose, onSaved }: {
             placeholder={t('setEnterKw')}
             style={{ flex: 1, padding: '9px 14px', borderRadius: '8px', border: '1px solid var(--color-border)', background: 'var(--color-bg)', color: 'var(--color-text-primary)', fontSize: '13px' }}
           />
-          <button onClick={() => addKeyword(input)} style={{ padding: '9px 16px', borderRadius: '8px', background: 'rgba(59,130,246,0.1)', border: '1px solid rgba(59,130,246,0.25)', color: '#3B82F6', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>{t('setAdd')}</button>
+          <button onClick={() => addKeyword(input)} style={{ padding: '9px 16px', borderRadius: '8px', background: 'color-mix(in srgb, var(--color-accent-blue) 10%, transparent)', border: '1px solid color-mix(in srgb, var(--color-accent-blue) 25%, transparent)', color: 'var(--color-accent-blue)', cursor: 'pointer', fontSize: '13px', fontWeight: 600 }}>{t('setAdd')}</button>
         </div>
 
         {/* Save */}
         <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
           <button onClick={onClose} style={{ padding: '10px 20px', borderRadius: '10px', background: 'transparent', border: '1px solid var(--color-border)', color: 'var(--color-text-secondary)', cursor: 'pointer', fontSize: '13px' }}>{t('cancel')}</button>
-          <button onClick={save} disabled={saving || keywords.length === 0} style={{ padding: '10px 24px', borderRadius: '10px', background: '#3B82F6', border: 'none', color: '#fff', cursor: saving ? 'wait' : 'pointer', fontSize: '13px', fontWeight: 600 }}>
+          <button onClick={save} disabled={saving || keywords.length === 0} style={{ padding: '10px 24px', borderRadius: '10px', background: 'var(--color-accent-blue)', border: 'none', color: 'var(--color-on-accent)', cursor: saving ? 'wait' : 'pointer', fontSize: '13px', fontWeight: 600 }}>
             {saving ? t('btnSaving') : t('setSave')}
           </button>
         </div>
@@ -1076,7 +1076,7 @@ function SetupModal({ domain, siteDbId, onClose, onApplied }: {
   const updGroup   = (i: number, fn: (x: SetupItem) => SetupItem) => setGroups(p => p.map((x, j) => j === i ? fn(x) : x));
 
   const overlay: React.CSSProperties = { position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center' };
-  const modal: React.CSSProperties   = { background: 'var(--color-card)', borderRadius: '16px', width: '740px', maxWidth: '95vw', maxHeight: '88vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 60px rgba(0,0,0,0.35)', border: '1.5px solid rgba(59,130,246,0.35)' };
+  const modal: React.CSSProperties   = { background: 'var(--color-card)', borderRadius: '16px', width: '740px', maxWidth: '95vw', maxHeight: '88vh', display: 'flex', flexDirection: 'column', boxShadow: '0 24px 60px rgba(0,0,0,0.35)', border: '1.5px solid color-mix(in srgb, var(--color-accent-blue) 35%, transparent)' };
 
   const stepTitle = ['', t("selectSite"), t("generating"), t("topicClusters"), t("contentGroups")][step];
   const totalSelected = (step === 3 ? clusters : groups).filter(x => x.selected).length;
@@ -1087,7 +1087,7 @@ function SetupModal({ domain, siteDbId, onClose, onApplied }: {
         {/* Header */}
         <div style={{ padding: '18px 24px 14px', borderBottom: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexShrink: 0 }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <Sparkles size={17} color="#3B82F6" />
+            <Sparkles size={17} color="var(--color-accent-blue)" />
             <span style={{ fontSize: '15px', fontWeight: 700 }}>{t("oneClickSetup")}</span>
             <span style={{ fontSize: '12px', color: 'var(--color-text-secondary)', fontWeight: 400 }}>— {stepTitle}</span>
           </div>
@@ -1108,7 +1108,7 @@ function SetupModal({ domain, siteDbId, onClose, onApplied }: {
                 {t("setupDesc")}
               </p>
               <div style={{ border: '1px solid var(--color-border)', borderRadius: '10px', padding: '13px 16px', display: 'flex', alignItems: 'center', gap: '10px', background: 'var(--color-bg)', marginBottom: '16px' }}>
-                <input type="checkbox" defaultChecked readOnly style={{ accentColor: '#3B82F6', width: '16px', height: '16px', flexShrink: 0 }} />
+                <input type="checkbox" defaultChecked readOnly style={{ accentColor: 'var(--color-accent-blue)', width: '16px', height: '16px', flexShrink: 0 }} />
                 <Globe size={14} color="var(--color-text-secondary)" />
                 <span style={{ fontSize: '13px', fontWeight: 500 }}>{domain}</span>
               </div>
@@ -1147,8 +1147,8 @@ function SetupModal({ domain, siteDbId, onClose, onApplied }: {
                           <div key={p.id} style={{
                             display: 'flex', alignItems: 'center', gap: '5px',
                             padding: '4px 10px', borderRadius: '20px', fontSize: '11px', fontWeight: 600,
-                            background: ok ? `${p.color}18` : 'rgba(255,255,255,0.05)',
-                            border: `1px solid ${ok ? `${p.color}40` : 'rgba(255,255,255,0.1)'}`,
+                            background: ok ? `color-mix(in srgb, ${p.color} 9%, transparent)` : 'rgba(255,255,255,0.05)',
+                            border: `1px solid ${ok ? `color-mix(in srgb, ${p.color} 25%, transparent)` : 'rgba(255,255,255,0.1)'}`,
                             color: ok ? p.color : 'var(--color-text-secondary)',
                           }}>
                             <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: ok ? p.color : 'rgba(255,255,255,0.2)', flexShrink: 0 }} />
@@ -1207,7 +1207,7 @@ function SetupModal({ domain, siteDbId, onClose, onApplied }: {
           {/* Step 2 */}
           {step === 2 && (
             <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 0', gap: '16px' }}>
-              <div style={{ width: '40px', height: '40px', border: '3px solid var(--color-border)', borderTopColor: '#3B82F6', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+              <div style={{ width: '40px', height: '40px', border: '3px solid var(--color-border)', borderTopColor: 'var(--color-accent-blue)', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
               <p style={{ color: 'var(--color-text-secondary)', fontSize: '14px' }}>{t("generating")}</p>
               <style>{`@keyframes spin{to{transform:rotate(360deg)}}`}</style>
             </div>
@@ -1287,7 +1287,7 @@ function SetupModal({ domain, siteDbId, onClose, onApplied }: {
             </button>
           ) : (
             <button onClick={apply} disabled={saving}
-              style={{ padding: '7px 20px', borderRadius: '8px', border: 'none', background: '#3B82F6', color: '#fff', fontSize: '13px', fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer' }}>
+              style={{ padding: '7px 20px', borderRadius: '8px', border: 'none', background: 'var(--color-accent-blue)', color: 'var(--color-on-accent)', fontSize: '13px', fontWeight: 600, cursor: saving ? 'not-allowed' : 'pointer' }}>
               {saving ? t("btnSaving") : t("btnApplySetup")}
             </button>
           )}
@@ -1407,7 +1407,7 @@ function PeriodDropdown({ period, onChange, rangeStart, rangeEnd, onRangeChange 
                 const active = period === key;
                 return (
                   <button key={key} onClick={() => { onChange(key); setOpen(false); }}
-                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "9px 14px", fontSize: "13px", width: "100%", background: active ? "rgba(59,130,246,0.12)" : "transparent", color: active ? "#3B82F6" : "var(--color-text-primary)", border: "none", cursor: "pointer", fontWeight: active ? 600 : 400 }}
+                    style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "9px 14px", fontSize: "13px", width: "100%", background: active ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent", color: active ? "var(--color-accent-blue)" : "var(--color-text-primary)", border: "none", cursor: "pointer", fontWeight: active ? 600 : 400 }}
                     onMouseOver={e => { if (!active) e.currentTarget.style.background = "rgba(255,255,255,0.04)"; }}
                     onMouseOut={e => { if (!active) e.currentTarget.style.background = "transparent"; }}
                   >
@@ -1420,8 +1420,8 @@ function PeriodDropdown({ period, onChange, rangeStart, rangeEnd, onRangeChange 
           ))}
           <div style={{ height: "1px", background: "var(--color-border)", margin: "4px 0" }} />
           {/* Custom range — applies the moment both dates are picked and ordered */}
-          <div style={{ padding: "8px 14px 10px", display: "flex", flexDirection: "column", gap: "6px", background: customActive ? "rgba(59,130,246,0.07)" : "transparent" }}>
-            <div style={{ fontSize: "11px", fontWeight: 600, color: customActive ? "#3B82F6" : "var(--color-text-secondary)" }}>{t("custom")}</div>
+          <div style={{ padding: "8px 14px 10px", display: "flex", flexDirection: "column", gap: "6px", background: customActive ? "color-mix(in srgb, var(--color-accent-blue) 7%, transparent)" : "transparent" }}>
+            <div style={{ fontSize: "11px", fontWeight: 600, color: customActive ? "var(--color-accent-blue)" : "var(--color-text-secondary)" }}>{t("custom")}</div>
             <div style={{ display: "flex", alignItems: "center", gap: "6px" }} onClick={e => e.stopPropagation()}>
               <input type="date" value={rangeStart} max={rangeEnd || undefined}
                 onChange={e => onRangeChange(e.target.value, rangeEnd)} style={siteDateInput}/>
@@ -1473,7 +1473,7 @@ function AioTooltip({ active, payload, label }: {
 function GoogleUpdatesToggle({ on, onToggle }: { on: boolean; onToggle: () => void }) {
   return (
     <button onClick={onToggle} title="Google algorithm updates on chart"
-      style={{ display: "flex", alignItems: "center", gap: "6px", padding: "6px 10px", borderRadius: "8px", border: `1px solid ${on ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: on ? "rgba(59,130,246,0.08)" : "var(--color-card)", color: on ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: "pointer" }}>
+      style={{ display: "flex", alignItems: "center", gap: "6px", padding: "6px 10px", borderRadius: "8px", border: `1px solid ${on ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: on ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "var(--color-card)", color: on ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: "pointer" }}>
       <GoogleIcon size={13} />
     </button>
   );
@@ -1556,7 +1556,7 @@ function ShareLinkButton({ siteDbId, domain, onOpenSettings }: { siteDbId: strin
   return (
     <div ref={ref} style={{ position: "relative" }}>
       <button onClick={() => setOpen(o => !o)} title={t("setSharedLink")}
-        style={{ display: "flex", alignItems: "center", padding: "6px 10px", borderRadius: "8px", border: `1px solid ${open ? "#3B82F6" : "var(--color-border)"}`, background: open ? "rgba(59,130,246,0.1)" : "var(--color-card)", color: open ? "#3B82F6" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: "pointer" }}>
+        style={{ display: "flex", alignItems: "center", padding: "6px 10px", borderRadius: "8px", border: `1px solid ${open ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: open ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "var(--color-card)", color: open ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: "pointer" }}>
         <Link2 size={13} />
       </button>
       {open && (
@@ -1576,7 +1576,7 @@ function ShareLinkButton({ siteDbId, domain, onOpenSettings }: { siteDbId: strin
               {enabled && (
                 <>
                   <div style={{ display: "flex", alignItems: "center", gap: "6px", padding: "6px 9px", borderRadius: "8px", background: "var(--color-bg)", border: "1px solid var(--color-border)" }}>
-                    <span style={{ flex: 1, fontSize: "11px", fontFamily: "monospace", color: "#3B82F6", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{shareUrl}</span>
+                    <span style={{ flex: 1, fontSize: "11px", fontFamily: "monospace", color: "var(--color-accent-blue)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{shareUrl}</span>
                     <button onClick={() => copy(shareUrl, "url")} style={chipStyle(copied === "url")}>
                       {copied === "url" ? t("setCopied") : t("setCopy")}
                     </button>
@@ -1603,7 +1603,7 @@ function ShareLinkButton({ siteDbId, domain, onOpenSettings }: { siteDbId: strin
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginTop: "10px" }}>
             <span style={{ fontSize: "10px", color: "var(--color-text-secondary)", lineHeight: 1.4 }}>{t("setSharedLinkNote")}</span>
             <button onClick={() => { setOpen(false); onOpenSettings(); }}
-              style={{ flexShrink: 0, padding: "4px 8px", borderRadius: "6px", border: "none", background: "transparent", color: "#3B82F6", fontSize: "11px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>
+              style={{ flexShrink: 0, padding: "4px 8px", borderRadius: "6px", border: "none", background: "transparent", color: "var(--color-accent-blue)", fontSize: "11px", fontWeight: 600, cursor: "pointer", whiteSpace: "nowrap" }}>
               {t("tabSettings")} →
             </button>
           </div>
@@ -1652,10 +1652,10 @@ function FilterDd({ positionFilter, onPositionFilter, filterDimension, filterTex
   return (
     <div ref={ref} style={{ position: "relative" }}>
       <button onClick={() => setOpen(o => !o)}
-        style={{ display: "flex", alignItems: "center", gap: "6px", padding: "6px 12px", borderRadius: "8px", border: `1px solid ${isActive ? "#3B82F6" : "var(--color-border)"}`, background: isActive ? "rgba(59,130,246,0.1)" : open ? "rgba(255,255,255,0.07)" : "var(--color-card)", color: isActive ? "#3B82F6" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: "pointer" }}>
+        style={{ display: "flex", alignItems: "center", gap: "6px", padding: "6px 12px", borderRadius: "8px", border: `1px solid ${isActive ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: isActive ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : open ? "rgba(255,255,255,0.07)" : "var(--color-card)", color: isActive ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: "pointer" }}>
         <SlidersHorizontal size={13} />
         Filter
-        {isActive && <span style={{ fontSize: "10px", background: "#3B82F6", color: "#fff", borderRadius: "10px", padding: "1px 6px", fontWeight: 700 }}>{activeCount}</span>}
+        {isActive && <span style={{ fontSize: "10px", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", borderRadius: "10px", padding: "1px 6px", fontWeight: 700 }}>{activeCount}</span>}
       </button>
       {open && (
         <div style={{ position: "absolute", top: "calc(100% + 6px)", left: 0, background: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: "12px", boxShadow: "0 8px 32px rgba(0,0,0,0.5)", zIndex: 300, minWidth: "260px", overflow: "hidden" }}>
@@ -1663,7 +1663,7 @@ function FilterDd({ positionFilter, onPositionFilter, filterDimension, filterTex
           {dims.map(({ icon, v, label, disabled }) => (
             <button key={label} disabled={disabled}
               onClick={() => { if (disabled) return; const same = filterDimension === v; onDimension(same ? null : v); onFilterText(""); }}
-              style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", fontSize: "13px", cursor: disabled ? "default" : "pointer", width: "100%", background: filterDimension === v && !disabled ? "rgba(59,130,246,0.1)" : "transparent", color: disabled ? "var(--color-text-secondary)" : filterDimension === v ? "#3B82F6" : "var(--color-text-primary)", border: "none", opacity: disabled ? 0.4 : 1 }}
+              style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", fontSize: "13px", cursor: disabled ? "default" : "pointer", width: "100%", background: filterDimension === v && !disabled ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent", color: disabled ? "var(--color-text-secondary)" : filterDimension === v ? "var(--color-accent-blue)" : "var(--color-text-primary)", border: "none", opacity: disabled ? 0.4 : 1 }}
               onMouseOver={e => { if (!disabled && filterDimension !== v) e.currentTarget.style.background = "rgba(255,255,255,0.05)"; }}
               onMouseOut={e => { if (filterDimension !== v) e.currentTarget.style.background = "transparent"; }}>
               {icon} {t(label as never)}
@@ -1687,7 +1687,7 @@ function FilterDd({ positionFilter, onPositionFilter, filterDimension, filterTex
             <div style={{ padding: "4px 14px 12px", display: "flex", gap: "6px", flexWrap: "wrap" }}>
               {["all", "MOBILE", "DESKTOP", "TABLET"].map(v => (
                 <button key={v} onClick={() => { onFilterText(v === "all" ? "" : v); onApply?.(); }}
-                  style={{ padding: "4px 10px", borderRadius: "20px", fontSize: "12px", fontWeight: 500, cursor: "pointer", border: `1px solid ${filterText === (v === "all" ? "" : v) ? "#3B82F6" : "var(--color-border)"}`, background: filterText === (v === "all" ? "" : v) ? "rgba(59,130,246,0.1)" : "transparent", color: filterText === (v === "all" ? "" : v) ? "#3B82F6" : "var(--color-text-secondary)" }}>
+                  style={{ padding: "4px 10px", borderRadius: "20px", fontSize: "12px", fontWeight: 500, cursor: "pointer", border: `1px solid ${filterText === (v === "all" ? "" : v) ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: filterText === (v === "all" ? "" : v) ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent", color: filterText === (v === "all" ? "" : v) ? "var(--color-accent-blue)" : "var(--color-text-secondary)" }}>
                   {v === "all" ? "All" : v[0] + v.slice(1).toLowerCase()}
                 </button>
               ))}
@@ -1715,7 +1715,7 @@ function FilterDd({ positionFilter, onPositionFilter, filterDimension, filterTex
             { v: "longtail", label: "presetLongTail", hint: "presetLongTailHint" },
           ].map(({ v, label, hint }) => (
             <button key={v} onClick={() => { onPreset(preset === v ? null : v); onDimension(null); onFilterText(""); }}
-              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "9px 14px", fontSize: "13px", fontWeight: preset === v ? 700 : 600, cursor: "pointer", background: preset === v ? "rgba(59,130,246,0.1)" : "transparent", color: preset === v ? "#3B82F6" : "var(--color-text-primary)", border: "none" }}
+              style={{ display: "flex", alignItems: "center", justifyContent: "space-between", width: "100%", padding: "9px 14px", fontSize: "13px", fontWeight: preset === v ? 700 : 600, cursor: "pointer", background: preset === v ? "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)" : "transparent", color: preset === v ? "var(--color-accent-blue)" : "var(--color-text-primary)", border: "none" }}
               onMouseOver={e => { if (preset !== v) e.currentTarget.style.background = "rgba(255,255,255,0.05)"; }}
               onMouseOut={e => { if (preset !== v) e.currentTarget.style.background = "transparent"; }}>
               <span>{t(label as never)}</span>
@@ -1808,7 +1808,7 @@ function GA4SetupSteps({ errors }: { errors?: string[] }) {
   const { t } = useLanguage();
   const [showDetails, setShowDetails] = useState(false);
 
-  const linkStyle: React.CSSProperties = { color: "#3B82F6", fontWeight: 600, textDecoration: "none" };
+  const linkStyle: React.CSSProperties = { color: "var(--color-accent-blue)", fontWeight: 600, textDecoration: "none" };
   const stepTitle: React.CSSProperties = { fontSize: "13px", fontWeight: 700, color: "var(--color-text-primary)", marginBottom: "3px" };
   const stepDesc: React.CSSProperties = { fontSize: "12.5px", color: "var(--color-text-secondary)", lineHeight: 1.6 };
 
@@ -1999,7 +1999,7 @@ function GA4Tab({ domain, period, setPeriod, periodOptions, customDays }: {
           {periodOptions.map(p => {
             const lbl = t((PERIOD_OPTIONS.find(o => o.key === p)?.label ?? p) as never);
             return (
-              <button key={p} onClick={() => setPeriod(p)} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 14px", fontSize: "13px", cursor: "pointer", width: "100%", background: period === p ? "rgba(59,130,246,0.12)" : "transparent", color: period === p ? "#3B82F6" : "var(--color-text-primary)", border: "none" }}>
+              <button key={p} onClick={() => setPeriod(p)} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 14px", fontSize: "13px", cursor: "pointer", width: "100%", background: period === p ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent", color: period === p ? "var(--color-accent-blue)" : "var(--color-text-primary)", border: "none" }}>
                 {lbl} {period === p && <Check size={12} style={{ marginLeft: "auto" }} />}
               </button>
             );
@@ -2048,7 +2048,7 @@ function GA4Tab({ domain, period, setPeriod, periodOptions, customDays }: {
             <button
               onClick={linkProperty}
               disabled={!selectedProp || linking}
-              style={{ width: "100%", padding: "10px 20px", borderRadius: "10px", border: "none", background: selectedProp && !linking ? "#3B82F6" : "var(--color-border)", color: selectedProp && !linking ? "#fff" : "var(--color-text-secondary)", fontSize: "14px", fontWeight: 600, cursor: selectedProp && !linking ? "pointer" : "not-allowed", transition: "all 0.15s", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
+              style={{ width: "100%", padding: "10px 20px", borderRadius: "10px", border: "none", background: selectedProp && !linking ? "var(--color-accent-blue)" : "var(--color-border)", color: selectedProp && !linking ? "var(--color-on-accent)" : "var(--color-text-secondary)", fontSize: "14px", fontWeight: 600, cursor: selectedProp && !linking ? "pointer" : "not-allowed", transition: "all 0.15s", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}
             >
               <Link2 size={15} /> {linking ? t("ga4Linking") : t("ga4LinkBtn")}
             </button>
@@ -2176,10 +2176,10 @@ function GA4Tab({ domain, period, setPeriod, periodOptions, customDays }: {
           {/* Breakdown tables */}
           {bd && (
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "14px" }}>
-              <GA4Table title={t("ga4TopPages")} caption={t("ga4CapViews")} rows={bd.topPages} color="#3B82F6" />
+              <GA4Table title={t("ga4TopPages")} caption={t("ga4CapViews")} rows={bd.topPages} color="var(--color-accent-blue)" />
               <GA4Table title={t("ga4Channels")} caption={t("ga4CapSessions")} rows={bd.channels} color="#8B5CF6" />
               <GA4Table title={t("ga4Sources")} caption={t("ga4CapSessions")} rows={bd.sources} color="#10B981" />
-              <GA4Table title={t("ga4Countries")} caption={t("ga4CapUsers")} rows={bd.countries} color="#3B82F6" />
+              <GA4Table title={t("ga4Countries")} caption={t("ga4CapUsers")} rows={bd.countries} color="var(--color-accent-blue)" />
               <GA4Table title={t("ga4Devices")} caption={t("ga4CapSessions")} rows={bd.devices} color="#F59E0B" />
               <GA4Table title={t("ga4Events")} caption={t("ga4CapEvents")} rows={bd.events} color="#8B5CF6" />
             </div>
@@ -2569,7 +2569,7 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
         <h2 style={{ fontSize: "17px", fontWeight: 700, color: "var(--color-text-primary)" }}>{t("backlinksTitle")}</h2>
         <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
           <button onClick={() => setImportOpen(true)}
-            style={{ padding: "7px 13px", borderRadius: "8px", border: "none", background: "#3B82F6", color: "#fff", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
+            style={{ padding: "7px 13px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}>
             {t("bluiImport")}
           </button>
           <BacklinkSyncButton siteDbId={siteDbId} onFinished={() => { void load(); }} />
@@ -2590,11 +2590,11 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
 
       {/* ── Placement verification progress (background run) ── */}
       {verify && (
-        <div style={{ background: "var(--color-card)", border: "1px solid rgba(59,130,246,0.3)", borderRadius: "10px", padding: "10px 14px", display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ width: 16, height: 16, border: "2px solid var(--color-border)", borderTopColor: "#3B82F6", borderRadius: "50%", animation: "spin 0.8s linear infinite", flexShrink: 0 }} />
-          <span style={{ fontSize: "12px", fontWeight: 600, color: "#60a5fa", whiteSpace: "nowrap" }}>{t("blchkRunning")}</span>
+        <div style={{ background: "var(--color-card)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 30%, transparent)", borderRadius: "10px", padding: "10px 14px", display: "flex", alignItems: "center", gap: "12px" }}>
+          <div style={{ width: 16, height: 16, border: "2px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)", borderRadius: "50%", animation: "spin 0.8s linear infinite", flexShrink: 0 }} />
+          <span style={{ fontSize: "12px", fontWeight: 600, color: "var(--color-accent-blue)", whiteSpace: "nowrap" }}>{t("blchkRunning")}</span>
           <div style={{ flex: 1, height: 6, borderRadius: 3, background: "var(--color-border)", overflow: "hidden" }}>
-            <div style={{ width: `${Math.min(100, verify.progress)}%`, height: "100%", background: "#3B82F6", transition: "width 0.5s" }} />
+            <div style={{ width: `${Math.min(100, verify.progress)}%`, height: "100%", background: "var(--color-accent-blue)", transition: "width 0.5s" }} />
           </div>
           <span style={{ fontSize: "12px", color: "var(--color-text-secondary)", whiteSpace: "nowrap" }}>{verify.progress}% · {verify.rowsSeen}</span>
         </div>
@@ -2689,7 +2689,7 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
       {/* ── Loading ── */}
       {loading && (
         <div style={{ display: "flex", justifyContent: "center", padding: "30px 0" }}>
-          <div style={{ width: 22, height: 22, border: "2px solid var(--color-border)", borderTopColor: "#3B82F6", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+          <div style={{ width: 22, height: 22, border: "2px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
         </div>
       )}
 
@@ -2699,7 +2699,7 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
           <Link2 size={36} color="var(--color-text-secondary)" style={{ opacity: 0.25 }} />
           <p style={{ fontSize: "13px", color: "var(--color-text-secondary)", maxWidth: "420px", lineHeight: 1.6 }}>{t("bluiEmpty")}</p>
           <button onClick={() => setImportOpen(true)}
-            style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "#3B82F6", color: "#fff", fontSize: "12px", fontWeight: 700, cursor: "pointer" }}>
+            style={{ padding: "8px 18px", borderRadius: "8px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "12px", fontWeight: 700, cursor: "pointer" }}>
             {t("bluiImport")}
           </button>
           <BacklinkSyncButton siteDbId={siteDbId} onFinished={() => { void load(); }} />
@@ -2709,11 +2709,11 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
       {/* ── Bulk actions: by selection when rows are picked, by the live filter otherwise ── */}
       {!loading && total > 0 && (
         <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-          <span style={{ fontSize: "12px", color: selected.size > 0 ? "#60a5fa" : "var(--color-text-secondary)", fontWeight: 600 }}>
+          <span style={{ fontSize: "12px", color: selected.size > 0 ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontWeight: 600 }}>
             {selected.size > 0 ? `${selected.size} ${t("backlinksSelected")}` : `${stats?.total ?? 0} ${t("backlinksTotal").toLowerCase()}`}
           </span>
           <button onClick={handleVerify} disabled={!!verify}
-            style={{ padding: "5px 12px", borderRadius: "6px", border: "1px solid rgba(59,130,246,0.35)", background: "transparent", color: "#60a5fa", fontSize: "11px", fontWeight: 600, cursor: verify ? "not-allowed" : "pointer", opacity: verify ? 0.5 : 1 }}>
+            style={{ padding: "5px 12px", borderRadius: "6px", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 35%, transparent)", background: "transparent", color: "var(--color-accent-blue)", fontSize: "11px", fontWeight: 600, cursor: verify ? "not-allowed" : "pointer", opacity: verify ? 0.5 : 1 }}>
             {verify ? t("blchkRunning") : t("bluiBulkVerify")}
           </button>
           {selected.size > 0 && (
@@ -2744,7 +2744,7 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
                 <tr style={{ borderBottom: "1px solid var(--color-border)", background: "rgba(255,255,255,0.02)" }}>
                   <th style={{ padding: "9px 12px", width: 32 }}>
                     <input type="checkbox" checked={rows.length > 0 && rows.every(r => selected.has(r.id))} onChange={toggleAll}
-                      style={{ cursor: "pointer", width: 13, height: 13, accentColor: "#3B82F6" }} />
+                      style={{ cursor: "pointer", width: 13, height: 13, accentColor: "var(--color-accent-blue)" }} />
                   </th>
                   <th style={{ width: 34 }} />
                   {[t("bluiColDonor"), t("bluiColTarget"), t("bluiColPlacement"), t("bluiColAnchor"), t("bluiColRel"), t("bluiColDr"), t("bluiColPage"), t("backlinksColXr"), t("bluiColSource")].map(h => (
@@ -2762,10 +2762,10 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
                   const targetPath = link.urlTo.replace(/^https?:\/\/[^/]+/, "") || "/";
                   const rels = relParts(link);
                   return (
-                    <tr key={link.id} style={{ borderBottom: "1px solid var(--color-border)", background: isSelected ? "rgba(59,130,246,0.05)" : i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.012)" }}>
+                    <tr key={link.id} style={{ borderBottom: "1px solid var(--color-border)", background: isSelected ? "color-mix(in srgb, var(--color-accent-blue) 5%, transparent)" : i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.012)" }}>
                       <td style={{ padding: "8px 12px" }}>
                         <input type="checkbox" checked={isSelected} onChange={() => toggleSel(link.id)}
-                          style={{ cursor: "pointer", width: 13, height: 13, accentColor: "#3B82F6" }} />
+                          style={{ cursor: "pointer", width: 13, height: 13, accentColor: "var(--color-accent-blue)" }} />
                       </td>
                       {/* ⭐ favourite — DB-backed, not localStorage */}
                       <td style={{ padding: "8px 6px" }}>
@@ -2778,7 +2778,7 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
                       <td style={{ padding: "8px 12px", maxWidth: 240, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         <div style={{ fontWeight: 600, fontSize: "11px", color: "var(--color-text-secondary)", marginBottom: "1px" }}>{donorHost}</div>
                         <a href={link.urlFrom} target="_blank" rel="noreferrer" title={link.urlFrom}
-                          style={{ color: "#60a5fa", textDecoration: "none", fontSize: "11px" }}
+                          style={{ color: "var(--color-accent-blue)", textDecoration: "none", fontSize: "11px" }}
                           onMouseOver={e => (e.currentTarget.style.textDecoration = "underline")}
                           onMouseOut={e => (e.currentTarget.style.textDecoration = "none")}>{donorPath || "/"}</a>
                       </td>
@@ -2828,7 +2828,7 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
                       {/* rel */}
                       <td style={{ padding: "8px 12px", whiteSpace: "nowrap" }}>
                         {rels.length > 0 ? rels.map(b => (
-                          <span key={b.label} title={link.checkRel || undefined} style={{ display: "inline-block", fontSize: "9px", fontWeight: 700, color: b.color, border: `1px solid ${b.color}55`, borderRadius: "4px", padding: "0 4px", marginRight: "3px" }}>{b.label}</span>
+                          <span key={b.label} title={link.checkRel || undefined} style={{ display: "inline-block", fontSize: "9px", fontWeight: 700, color: b.color, border: `1px solid color-mix(in srgb, ${b.color} 33%, transparent)`, borderRadius: "4px", padding: "0 4px", marginRight: "3px" }}>{b.label}</span>
                         )) : <span style={{ color: "#4ADE80", fontSize: "10px", fontWeight: 600 }}>dofollow</span>}
                       </td>
                       {/* DR */}
@@ -2859,7 +2859,7 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
                       <td style={{ padding: "8px 12px", whiteSpace: "nowrap" }}>
                         {link.sources.length > 0 ? link.sources.map(src => (
                           <span key={src} style={{ display: "inline-block", fontSize: "9px", fontWeight: 700, borderRadius: "4px", padding: "0 5px", marginRight: "3px",
-                            ...(src === "api" ? { color: "#60a5fa", border: "1px solid rgba(96,165,250,0.4)" } : src === "csv" ? { color: "#a78bfa", border: "1px solid rgba(167,139,250,0.4)" } : { color: "var(--color-text-secondary)", border: "1px solid var(--color-border)" }) }}>
+                            ...(src === "api" ? { color: "var(--color-accent-blue)", border: "1px solid rgba(96,165,250,0.4)" } : src === "csv" ? { color: "#a78bfa", border: "1px solid rgba(167,139,250,0.4)" } : { color: "var(--color-text-secondary)", border: "1px solid var(--color-border)" }) }}>
                             {src === "api" ? tp("bluiSourceApi") : src === "csv" ? t("bluiSourceCsv") : t("bluiSourceManual")}
                           </span>
                         )) : <span style={{ color: "rgba(255,255,255,0.2)", fontSize: "11px" }}>—</span>}
@@ -2913,7 +2913,7 @@ function BacklinksTab({ siteDbId }: { siteDbId: string }) {
           <div style={{ borderTop: "1px solid var(--color-border)" }}>
             {opsLoading ? (
               <div style={{ padding: "20px", textAlign: "center" }}>
-                <div style={{ width: 18, height: 18, border: "2px solid var(--color-border)", borderTopColor: "#3B82F6", borderRadius: "50%", animation: "spin 0.8s linear infinite", display: "inline-block" }} />
+                <div style={{ width: 18, height: 18, border: "2px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)", borderRadius: "50%", animation: "spin 0.8s linear infinite", display: "inline-block" }} />
               </div>
             ) : ops.length === 0 ? (
               <div style={{ padding: "16px", textAlign: "center", fontSize: "12px", color: "var(--color-text-secondary)" }}>{t("backlinksOpsEmpty")}</div>
@@ -3565,7 +3565,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
               ))}
             </select>
             <button onClick={runSync} disabled={syncing}
-              style={{ padding: "6px 16px", borderRadius: "8px", border: "none", background: syncing ? "rgba(59,130,246,0.3)" : "#3B82F6", color: "#fff", fontSize: "12px", fontWeight: 600, cursor: syncing ? "not-allowed" : "pointer" }}>
+              style={{ padding: "6px 16px", borderRadius: "8px", border: "none", background: syncing ? "color-mix(in srgb, var(--color-accent-blue) 30%, transparent)" : "var(--color-accent-blue)", color: "#fff", fontSize: "12px", fontWeight: 600, cursor: syncing ? "not-allowed" : "pointer" }}>
               {syncing ? t("idxSyncing") : t("idxSyncPages")}
             </button>
           </div>
@@ -3592,7 +3592,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
               [t("idxSuspiciousLastmod"), counters.suspiciousLastmod ?? 0, "lastmod_suspicious", "#FB7185"],
             ].map(([label, value, filter, color]) => (
               <button key={String(filter)} onClick={() => { setStatusFilter(String(filter)); setPage(1); loadUrls(1, String(filter), search); }}
-                style={{ padding: "4px 8px", borderRadius: 999, border: `1px solid ${color}45`, background: `${color}10`, color: String(color), fontSize: "10px", cursor: "pointer" }}>
+                style={{ padding: "4px 8px", borderRadius: 999, border: `1px solid color-mix(in srgb, ${color} 27%, transparent)`, background: `color-mix(in srgb, ${color} 6%, transparent)`, color: String(color), fontSize: "10px", cursor: "pointer" }}>
                 {String(label)} · {String(value)}
               </button>
             ))}
@@ -3638,7 +3638,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
         <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
           {COUNTER_CHIPS.map(({ label, value, color, filter }) => (
             <button key={label} onClick={() => { setStatusFilter(filter); setPage(1); loadUrls(1, filter, search); }}
-              style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "10px 18px", borderRadius: "10px", border: `1px solid ${statusFilter === filter && filter !== "all" ? color + "55" : "var(--color-border)"}`, background: statusFilter === filter && filter !== "all" ? `${color}10` : "var(--color-card)", cursor: "pointer", minWidth: "80px", gap: "2px" }}>
+              style={{ display: "flex", flexDirection: "column", alignItems: "center", padding: "10px 18px", borderRadius: "10px", border: `1px solid ${statusFilter === filter && filter !== "all" ? `color-mix(in srgb, ${color} 33%, transparent)` : "var(--color-border)"}`, background: statusFilter === filter && filter !== "all" ? `color-mix(in srgb, ${color} 6%, transparent)` : "var(--color-card)", cursor: "pointer", minWidth: "80px", gap: "2px" }}>
               <span style={{ fontSize: "22px", fontWeight: 700, color }}>{value}</span>
               <span style={{ fontSize: "10px", color: "var(--color-text-secondary)", textTransform: "uppercase", letterSpacing: "0.05em" }}>{label}</span>
             </button>
@@ -3678,7 +3678,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
 
           {/* Google API check button */}
           <button onClick={runGoogleCheck} disabled={checking}
-            style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "8px", border: "1px solid rgba(66,133,244,0.35)", background: "rgba(66,133,244,0.08)", color: "#60a5fa", fontSize: "12px", fontWeight: 600, cursor: checking ? "not-allowed" : "pointer", opacity: checking ? 0.6 : 1 }}>
+            style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 12px", borderRadius: "8px", border: "1px solid rgba(66,133,244,0.35)", background: "rgba(66,133,244,0.08)", color: "var(--color-accent-blue)", fontSize: "12px", fontWeight: 600, cursor: checking ? "not-allowed" : "pointer", opacity: checking ? 0.6 : 1 }}>
             <GoogleIcon size={13} />
             {checking ? t("idxChecking") : selected.size > 0 ? `Google API (${selected.size})` : t("idxGoogleApiCheck")}
           </button>
@@ -3775,7 +3775,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
           )}
           {hasNeural && (
             <div style={{ padding: "10px 14px", borderBottom: hasXmlRiver || hasTwoIndex ? "1px solid var(--color-border)" : "none", display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-              <div style={{ width: 22, height: 22, borderRadius: "5px", background: "linear-gradient(135deg,rgba(139,92,246,0.3),rgba(59,130,246,0.3))", border: "1px solid rgba(139,92,246,0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "9px", fontWeight: 800, color: "#a78bfa" }}>NI</div>
+              <div style={{ width: 22, height: 22, borderRadius: "5px", background: "linear-gradient(135deg,rgba(139,92,246,0.3),color-mix(in srgb, var(--color-accent-blue) 30%, transparent))", border: "1px solid rgba(139,92,246,0.4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "9px", fontWeight: 800, color: "#a78bfa" }}>NI</div>
               <span style={{ fontSize: "12px", fontWeight: 700, color: "#a78bfa" }}>NeuralIndexer</span>
               <span style={{ fontSize: "11px", color: "var(--color-text-secondary)" }}>
                 {selected.size > 0 ? `· ${selected.size} ${t("idxSelectedLower")}` : `· ${(counters.total ?? 0) - (counters.neuralSubmitted ?? 0)} ${t("idxNotSentYet")}`}
@@ -3832,7 +3832,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
       {/* ── Loading ── */}
       {loading && (
         <div style={{ display: "flex", justifyContent: "center", padding: "30px 0" }}>
-          <div style={{ width: 22, height: 22, border: "2px solid var(--color-border)", borderTopColor: "#3B82F6", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
+          <div style={{ width: 22, height: 22, border: "2px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)", borderRadius: "50%", animation: "spin 0.8s linear infinite" }} />
         </div>
       )}
 
@@ -3874,7 +3874,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
                       checked={urlRows.length > 0 && selected.size >= total && urlRows.every(r => selected.has(r.url))}
                       ref={el => { if (el) el.indeterminate = selected.size > 0 && !(selected.size >= total && urlRows.every(r => selected.has(r.url))); }}
                       onChange={toggleAll} disabled={selectingAll}
-                      style={{ cursor: "pointer", width: 13, height: 13, accentColor: "#3B82F6" }} />
+                      style={{ cursor: "pointer", width: 13, height: 13, accentColor: "var(--color-accent-blue)" }} />
                   </th>
                   {([
                     ["URL", "url"],
@@ -3903,14 +3903,14 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
                   const gColor = googleStatusColor(row.googleStatus);
                   const isSelected = selected.has(row.url);
                   return (
-                    <tr key={row.id} style={{ borderBottom: "1px solid var(--color-border)", background: isSelected ? "rgba(59,130,246,0.05)" : i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.012)", opacity: row.inventoryStatus === "missing" ? 0.72 : 1 }}>
+                    <tr key={row.id} style={{ borderBottom: "1px solid var(--color-border)", background: isSelected ? "color-mix(in srgb, var(--color-accent-blue) 5%, transparent)" : i % 2 === 0 ? "transparent" : "rgba(255,255,255,0.012)", opacity: row.inventoryStatus === "missing" ? 0.72 : 1 }}>
                       <td style={{ padding: "8px 12px" }}>
                         <input type="checkbox" checked={isSelected} onChange={() => toggleSelect(row.url)}
-                          style={{ cursor: "pointer", width: 13, height: 13, accentColor: "#3B82F6" }} />
+                          style={{ cursor: "pointer", width: 13, height: 13, accentColor: "var(--color-accent-blue)" }} />
                       </td>
                       <td style={{ padding: "8px 12px", maxWidth: 300, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                         <a href={row.url} target="_blank" rel="noreferrer" title={row.url}
-                          style={{ color: "#60a5fa", textDecoration: "none" }}
+                          style={{ color: "var(--color-accent-blue)", textDecoration: "none" }}
                           onMouseOver={e => (e.currentTarget.style.textDecoration = "underline")}
                           onMouseOut={e => (e.currentTarget.style.textDecoration = "none")}>{path}</a>
                       </td>
@@ -3992,7 +3992,7 @@ function IndexingTab({ siteDbId, domain }: { siteDbId: string; domain: string })
           <div style={{ borderTop: "1px solid var(--color-border)" }}>
             {opsLoading ? (
               <div style={{ padding: "20px", textAlign: "center" }}>
-                <div style={{ width: 18, height: 18, border: "2px solid var(--color-border)", borderTopColor: "#3B82F6", borderRadius: "50%", animation: "spin 0.8s linear infinite", display: "inline-block" }} />
+                <div style={{ width: 18, height: 18, border: "2px solid var(--color-border)", borderTopColor: "var(--color-accent-blue)", borderRadius: "50%", animation: "spin 0.8s linear infinite", display: "inline-block" }} />
               </div>
             ) : ops.length === 0 ? (
               <div style={{ padding: "20px", textAlign: "center", fontSize: "12px", color: "var(--color-text-secondary)" }}>{t("idxHistoryEmpty")}</div>
@@ -4220,7 +4220,7 @@ function NotesButton({ notes, onOpenTab }: { notes: { id: string; date: string; 
   return (
     <div ref={ref} style={{ position: "relative" }}>
       <button onClick={() => setOpen(v => !v)} title={t("notesBtnHint")}
-        style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 10px", borderRadius: "8px", border: `1px solid ${open ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: open ? "rgba(59,130,246,0.08)" : "var(--color-card)", color: has ? "var(--color-text-primary)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: "pointer" }}>
+        style={{ display: "flex", alignItems: "center", gap: "4px", padding: "6px 10px", borderRadius: "8px", border: `1px solid ${open ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: open ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "var(--color-card)", color: has ? "var(--color-text-primary)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: "pointer" }}>
         <StickyNote size={13} />
         {has && <span style={{ fontSize: "11px", fontVariantNumeric: "tabular-nums" }}>{sorted.length}</span>}
       </button>
@@ -4296,7 +4296,7 @@ function AnnotationsFilterDd({ onSetupBranded }: { onSetupBranded?: () => void }
         <div style={{ position: "absolute", top: "calc(100% + 6px)", left: 0, background: "var(--color-card)", border: "1px solid var(--color-border)", borderRadius: "12px", boxShadow: "0 8px 32px rgba(0,0,0,0.5)", zIndex: 200, minWidth: "240px", overflow: "hidden" }}>
           {/* Dimension filters */}
           {dims.map(({ icon, label, disabled }) => (
-            <button key={label} disabled={disabled} onClick={() => { if (!disabled) setActiveDim(label); }} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", fontSize: "13px", cursor: disabled ? "default" : "pointer", width: "100%", background: activeDim === label ? "rgba(59,130,246,0.12)" : "transparent", color: disabled ? "var(--color-text-secondary)" : activeDim === label ? "#3B82F6" : "var(--color-text-primary)", border: "none", opacity: disabled ? 0.45 : 1 }}>
+            <button key={label} disabled={disabled} onClick={() => { if (!disabled) setActiveDim(label); }} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "10px 14px", fontSize: "13px", cursor: disabled ? "default" : "pointer", width: "100%", background: activeDim === label ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent", color: disabled ? "var(--color-text-secondary)" : activeDim === label ? "var(--color-accent-blue)" : "var(--color-text-primary)", border: "none", opacity: disabled ? 0.45 : 1 }}>
               {icon} {t(label as never)}
               {activeDim === label && <Check size={12} style={{ marginLeft: "auto" }} />}
             </button>
@@ -4305,7 +4305,7 @@ function AnnotationsFilterDd({ onSetupBranded }: { onSetupBranded?: () => void }
           {divider}
           {sec(t("sectionBrandedQueries"))}
           <div style={{ padding: "4px 14px 10px", fontSize: "12px", color: "var(--color-text-secondary)", lineHeight: 1.5 }}>
-            <span style={{ color: "#3B82F6", cursor: "pointer" }} onClick={onSetupBranded}>Define</span> branded keywords<br />to enable branded filters.
+            <span style={{ color: "var(--color-accent-blue)", cursor: "pointer" }} onClick={onSetupBranded}>Define</span> branded keywords<br />to enable branded filters.
           </div>
 
           {divider}
@@ -4441,7 +4441,7 @@ function AddNoteModal({ onClose, onSave, editNote }: {
           value={title}
           onChange={e => setTitle(e.target.value)}
           placeholder={t("noteTitlePlaceholder")}
-          style={{ width: "100%", padding: "10px 12px", borderRadius: "8px", border: `2px solid ${title ? "#3B82F6" : "#d1d5db"}`, fontSize: "14px", color: "#111", outline: "none", boxSizing: "border-box", marginBottom: "20px" }}
+          style={{ width: "100%", padding: "10px 12px", borderRadius: "8px", border: `2px solid ${title ? "var(--color-accent-blue)" : "#d1d5db"}`, fontSize: "14px", color: "#111", outline: "none", boxSizing: "border-box", marginBottom: "20px" }}
         />
 
         {/* Description */}
@@ -4472,8 +4472,8 @@ function AddNoteModal({ onClose, onSave, editNote }: {
             <div style={{ display: "flex", gap: "20px", marginBottom: scope === "specific" ? "12px" : "24px" }}>
               {([["all", "scopeAllPages"], ["specific", "scopeSpecificPages"]] as const).map(([v, l]) => (
                 <label key={v} onClick={() => setScope(v)} style={{ display: "flex", alignItems: "center", gap: "7px", cursor: "pointer", fontSize: "14px", color: "#374151" }}>
-                  <div style={{ width: "18px", height: "18px", borderRadius: "50%", border: `2px solid ${scope === v ? "#3B82F6" : "#d1d5db"}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
-                    {scope === v && <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "#3B82F6" }} />}
+                  <div style={{ width: "18px", height: "18px", borderRadius: "50%", border: `2px solid ${scope === v ? "var(--color-accent-blue)" : "#d1d5db"}`, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                    {scope === v && <div style={{ width: "8px", height: "8px", borderRadius: "50%", background: "var(--color-accent-blue)" }} />}
                   </div>
                   {t(l as never)}
                 </label>
@@ -4793,7 +4793,7 @@ function AnnotationsTab({ period, setPeriod, periodOptions, customDays, onSetupB
           </button>
         }>
           {(["all", ...EVENT_TYPES] as const).map(v => (
-            <button key={v} onClick={() => setTypeFilter(v)} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 14px", fontSize: "13px", cursor: "pointer", width: "100%", background: typeFilter === v ? "rgba(59,130,246,0.12)" : "transparent", color: "var(--color-text-primary)", border: "none", textAlign: "left" }}>
+            <button key={v} onClick={() => setTypeFilter(v)} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "8px 14px", fontSize: "13px", cursor: "pointer", width: "100%", background: typeFilter === v ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent", color: "var(--color-text-primary)", border: "none", textAlign: "left" }}>
               <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: v === "all" ? "transparent" : EVENT_COLORS[v] }} />
               {v === "all" ? t("annAllTypes") : t(`evt_${v}` as never)}
               {typeFilter === v && <Check size={12} style={{ marginLeft: "auto" }} />}
@@ -4829,7 +4829,7 @@ function AnnotationsTab({ period, setPeriod, periodOptions, customDays, onSetupB
           {periodOptions.map(p => {
             const lbl = t((PERIOD_OPTIONS.find(o => o.key === p)?.label ?? p) as never);
             return (
-              <button key={p} onClick={() => setPeriod(p)} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 14px", fontSize: "13px", cursor: "pointer", width: "100%", background: period === p ? "rgba(59,130,246,0.12)" : "transparent", color: period === p ? "#3B82F6" : "var(--color-text-primary)", border: "none" }}>
+              <button key={p} onClick={() => setPeriod(p)} style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 14px", fontSize: "13px", cursor: "pointer", width: "100%", background: period === p ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "transparent", color: period === p ? "var(--color-accent-blue)" : "var(--color-text-primary)", border: "none" }}>
                 {lbl} {period === p && <Check size={12} style={{ marginLeft: "auto" }} />}
               </button>
             );
@@ -5031,7 +5031,7 @@ function AnnotationsTab({ period, setPeriod, periodOptions, customDays, onSetupB
 
       {/* Add note FAB */}
       <div style={{ position: "fixed", bottom: "32px", right: "32px", zIndex: 50 }}>
-        <button onClick={() => setShowAddNote(true)} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "12px 20px", borderRadius: "12px", border: "none", background: "#3B82F6", color: "#fff", fontSize: "14px", fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 20px rgba(59,130,246,0.4)" }}>
+        <button onClick={() => setShowAddNote(true)} style={{ display: "flex", alignItems: "center", gap: "8px", padding: "12px 20px", borderRadius: "12px", border: "none", background: "var(--color-accent-blue)", color: "var(--color-on-accent)", fontSize: "14px", fontWeight: 700, cursor: "pointer", boxShadow: "0 4px 20px color-mix(in srgb, var(--color-accent-blue) 40%, transparent)" }}>
           {t("annAddNote")}
         </button>
       </div>
@@ -5056,12 +5056,12 @@ const OPTIMIZE_TOOLS = [
   {
     id: "kc",
     icon: (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3B82F6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--color-accent-blue)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/>
         <line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
       </svg>
     ),
-    iconBg: "rgba(59,130,246,0.1)",
+    iconBg: "color-mix(in srgb, var(--color-accent-blue) 10%, transparent)",
     titleKey: "optCannibalization",
     descKey: "optCannibalizationDesc",
   },
@@ -5115,7 +5115,7 @@ function OptimizeTab({ siteDbId }: { siteDbId: string }) {
               style={{
                 display: "flex", alignItems: "center", gap: "18px",
                 padding: "22px 20px",
-                border: `1px solid ${isActive ? "#3B82F6" : "var(--color-border)"}`,
+                border: `1px solid ${isActive ? "var(--color-accent-blue)" : "var(--color-border)"}`,
                 borderRadius: isActive
                   ? "12px 12px 0 0"
                   : i === 0
@@ -5128,7 +5128,7 @@ function OptimizeTab({ siteDbId }: { siteDbId: string }) {
                   : i < OPTIMIZE_TOOLS.length - 1
                     ? "1px solid var(--color-border)"
                     : "1px solid var(--color-border)",
-                background: isActive ? "rgba(59,130,246,0.07)" : "var(--color-card)",
+                background: isActive ? "color-mix(in srgb, var(--color-accent-blue) 7%, transparent)" : "var(--color-card)",
                 cursor: "pointer",
                 transition: "all 0.15s",
                 position: "relative",
@@ -5141,10 +5141,10 @@ function OptimizeTab({ siteDbId }: { siteDbId: string }) {
                 {icon}
               </div>
               <div style={{ flex: 1 }}>
-                <div style={{ fontSize: "17px", fontWeight: 700, color: isActive ? "#3B82F6" : "var(--color-text-primary)", marginBottom: "4px" }}>{title}</div>
+                <div style={{ fontSize: "17px", fontWeight: 700, color: isActive ? "var(--color-accent-blue)" : "var(--color-text-primary)", marginBottom: "4px" }}>{title}</div>
                 <div style={{ fontSize: "13px", color: "var(--color-text-secondary)" }}>{desc}</div>
               </div>
-              <div style={{ color: isActive ? "#3B82F6" : "var(--color-text-secondary)", opacity: isActive ? 1 : 0.4, flexShrink: 0, transform: isActive ? "rotate(90deg)" : "none", transition: "transform 0.2s" }}>
+              <div style={{ color: isActive ? "var(--color-accent-blue)" : "var(--color-text-secondary)", opacity: isActive ? 1 : 0.4, flexShrink: 0, transform: isActive ? "rotate(90deg)" : "none", transition: "transform 0.2s" }}>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="9 18 15 12 9 6"/>
                 </svg>
@@ -5154,7 +5154,7 @@ function OptimizeTab({ siteDbId }: { siteDbId: string }) {
             {/* Expanded panel */}
             {isActive && (
               <div style={{
-                border: "1px solid #3B82F6",
+                border: "1px solid var(--color-accent-blue)",
                 borderTop: "none",
                 borderRadius: "0 0 12px 12px",
                 overflow: "hidden",
@@ -5319,9 +5319,9 @@ function WlList({ items, positive, blur, onTrack, tracked, emptyKey, link }: {
             <a href={x.label} target="_blank" rel="noreferrer" title={x.label}
               onClick={e => e.stopPropagation()}
               style={{ flex: "0 1 40%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--color-text-primary)", textDecoration: "none", cursor: "pointer", ...(blur ? { filter: "blur(5px)", userSelect: "none" as const } : {}) }}
-              onMouseEnter={e => { e.currentTarget.style.color = "#3B82F6"; e.currentTarget.style.textDecoration = "underline"; }}
+              onMouseEnter={e => { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.textDecoration = "underline"; }}
               onMouseLeave={e => { e.currentTarget.style.color = "var(--color-text-primary)"; e.currentTarget.style.textDecoration = "none"; }}
-              onFocus={e => { e.currentTarget.style.color = "#3B82F6"; e.currentTarget.style.outline = "1px solid #3B82F6"; e.currentTarget.style.outlineOffset = "2px"; }}
+              onFocus={e => { e.currentTarget.style.color = "var(--color-accent-blue)"; e.currentTarget.style.outline = "1px solid var(--color-accent-blue)"; e.currentTarget.style.outlineOffset = "2px"; }}
               onBlur={e => { e.currentTarget.style.color = "var(--color-text-primary)"; e.currentTarget.style.outline = "none"; }}>
               {x.label}
             </a>
@@ -5363,7 +5363,7 @@ function WinnersLosers({ data, blur, onTrack, tracked }: {
         <div style={{ display: "flex", gap: "4px" }}>
           {(["queries", "pages"] as const).map(k => (
             <button key={k} onClick={() => setDim(k)}
-              style={{ padding: "4px 12px", borderRadius: "6px", fontSize: "12px", fontWeight: dim === k ? 600 : 400, cursor: "pointer", border: `1px solid ${dim === k ? "#3B82F6" : "var(--color-border)"}`, background: dim === k ? "rgba(59,130,246,0.12)" : "var(--color-card)", color: dim === k ? "#3B82F6" : "var(--color-text-secondary)" }}>
+              style={{ padding: "4px 12px", borderRadius: "6px", fontSize: "12px", fontWeight: dim === k ? 600 : 400, cursor: "pointer", border: `1px solid ${dim === k ? "var(--color-accent-blue)" : "var(--color-border)"}`, background: dim === k ? "color-mix(in srgb, var(--color-accent-blue) 12%, transparent)" : "var(--color-card)", color: dim === k ? "var(--color-accent-blue)" : "var(--color-text-secondary)" }}>
               {k === "queries" ? t("wlQueries") : t("wlPages")}
             </button>
           ))}
@@ -6220,7 +6220,7 @@ export default function SitePage({
               onClick={handleSync}
               disabled={syncing}
               title={syncedAt ? `Last synced: ${syncedAt.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} ${syncedAt.toLocaleDateString([], { month: 'short', day: 'numeric' })}` : 'Sync GSC data'}
-              style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 11px", borderRadius: "8px", border: "1px solid var(--color-border)", background: syncing ? "rgba(59,130,246,0.08)" : "var(--color-card)", color: syncing ? "#3B82F6" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: syncing ? "not-allowed" : "pointer", whiteSpace: "nowrap" }}
+              style={{ display: "flex", alignItems: "center", gap: "5px", padding: "6px 11px", borderRadius: "8px", border: "1px solid var(--color-border)", background: syncing ? "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)" : "var(--color-card)", color: syncing ? "var(--color-accent-blue)" : "var(--color-text-secondary)", fontSize: "12px", fontWeight: 500, cursor: syncing ? "not-allowed" : "pointer", whiteSpace: "nowrap" }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, animation: syncing ? "spin 1.2s linear infinite" : "none" }}>
                 <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
@@ -6325,7 +6325,7 @@ export default function SitePage({
             </span>
             <button
               onClick={() => setShowSetupModal(true)}
-              style={{ display: "flex", alignItems: "center", gap: "6px", padding: "7px 14px", borderRadius: "8px", border: "1.5px solid rgba(59,130,246,0.5)", background: "rgba(59,130,246,0.08)", color: "#3B82F6", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}
+              style={{ display: "flex", alignItems: "center", gap: "6px", padding: "7px 14px", borderRadius: "8px", border: "1.5px solid color-mix(in srgb, var(--color-accent-blue) 50%, transparent)", background: "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)", color: "var(--color-accent-blue)", fontSize: "12px", fontWeight: 600, cursor: "pointer" }}
             >
               <Sparkles size={13} />
               One Click Setup
@@ -6372,7 +6372,7 @@ export default function SitePage({
             actually changes when you use Filter (chart/metrics above never do). */}
         {(positionFilter || (filterDimension && filterText.trim()) || filterPreset) && (
           <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", color: "var(--color-text-secondary)" }}>
-            <SlidersHorizontal size={12} color="#3B82F6" />
+            <SlidersHorizontal size={12} color="var(--color-accent-blue)" />
             <span>
               Filter active — {[
                 positionFilter && `Top ${positionFilter}`,
@@ -6413,7 +6413,7 @@ export default function SitePage({
             <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "12px" }}>
               <h3 style={{ fontSize: "15px", fontWeight: 700, color: "var(--color-text-primary)" }}>{t("brandedVsNonBranded")}</h3>
               {brandedKeywords.length > 0 && (
-                <button onClick={() => setShowBrandedModal(true)} style={{ fontSize: "11px", color: "#3B82F6", background: "rgba(59,130,246,0.08)", border: "1px solid rgba(59,130,246,0.2)", borderRadius: "6px", cursor: "pointer", padding: "2px 8px" }}>✎ {t("brandEditKeys")}</button>
+                <button onClick={() => setShowBrandedModal(true)} style={{ fontSize: "11px", color: "var(--color-accent-blue)", background: "color-mix(in srgb, var(--color-accent-blue) 8%, transparent)", border: "1px solid color-mix(in srgb, var(--color-accent-blue) 20%, transparent)", borderRadius: "6px", cursor: "pointer", padding: "2px 8px" }}>✎ {t("brandEditKeys")}</button>
               )}
             </div>
             {brandedKeywords.length > 0 ? (
