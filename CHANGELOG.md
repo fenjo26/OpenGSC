@@ -3,6 +3,14 @@
 All notable changes to OpenGSC. Dates are release dates; the version shown in
 **Settings → System** comes from `package.json`.
 
+## [1.21.2] — 2026-12-28
+
+**Database:** no schema changes.
+
+### Changed
+
+- **The Orbitra theme no longer draws CTR in pink:** the CTR line, chip and column header are green, in both the light and the dark half. Metric colours you picked yourself in Settings → Preferences stay as they are, and other themes are unchanged.
+
 ## [1.21.1] — 2026-12-24
 
 **Database:** one new table, `GoogleConnectLink` (`npx prisma db push`; the updater and the Docker image do it for you). No new settings, no new Google permissions, and no new redirect URI to register.

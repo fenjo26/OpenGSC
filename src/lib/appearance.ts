@@ -102,8 +102,8 @@ type MetricSet = Record<MetricKey, string>;
  */
 export const SKIN_METRICS: Record<Exclude<Skin, "opengsc">, { light: MetricSet; dark: MetricSet }> = {
   orbitra: {
-    light: { clicks: "#f05a3e", impressions: "#8b5cf6", ctr: "#ec4899", position: "#0ea5e9" },
-    dark:  { clicks: "#f05a3e", impressions: "#a78bfa", ctr: "#f472b6", position: "#38bdf8" },
+    light: { clicks: "#f05a3e", impressions: "#8b5cf6", ctr: "#10b981", position: "#0ea5e9" },
+    dark:  { clicks: "#f05a3e", impressions: "#a78bfa", ctr: "#34d399", position: "#38bdf8" },
   },
   cobalt: {
     light: { clicks: "#0070d1", impressions: "#6e56cf", ctr: "#00a88f", position: "#f5a623" },

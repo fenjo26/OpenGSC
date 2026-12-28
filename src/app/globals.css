@@ -568,8 +568,8 @@ html:root[data-theme="light"][data-palette="cvd"] {
 }
 /* Skin metric colours — generated from SKIN_METRICS in src/lib/appearance.ts (a unit test
    keeps them in step). Clicks take the skin's accent, as in Orbitra. */
-[data-skin="orbitra"] { --metric-clicks: #f05a3e; --metric-impressions: #8b5cf6; --metric-ctr: #ec4899; --metric-position: #0ea5e9; }
-[data-theme="dark"][data-skin="orbitra"] { --metric-clicks: #f05a3e; --metric-impressions: #a78bfa; --metric-ctr: #f472b6; --metric-position: #38bdf8; }
+[data-skin="orbitra"] { --metric-clicks: #f05a3e; --metric-impressions: #8b5cf6; --metric-ctr: #10b981; --metric-position: #0ea5e9; }
+[data-theme="dark"][data-skin="orbitra"] { --metric-clicks: #f05a3e; --metric-impressions: #a78bfa; --metric-ctr: #34d399; --metric-position: #38bdf8; }
 [data-skin="cobalt"] { --metric-clicks: #0070d1; --metric-impressions: #6e56cf; --metric-ctr: #00a88f; --metric-position: #f5a623; }
 [data-theme="dark"][data-skin="cobalt"] { --metric-clicks: #53b1ff; --metric-impressions: #9f8cf0; --metric-ctr: #2fd4b4; --metric-position: #ffbe55; }
 [data-skin="indigo"] { --metric-clicks: #5865f2; --metric-impressions: #eb459e; --metric-ctr: #23a55a; --metric-position: #f0b232; }
