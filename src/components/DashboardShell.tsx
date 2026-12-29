@@ -70,7 +70,7 @@ function VersionInfo() {
 // data drives the compact logo wall here and the full /partners page.
 
 function FeedbackModal({ mode, onClose }: { mode: "feedback" | "thanks"; onClose: () => void }) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const router = useRouter();
   const [text, setText] = useState("");
   const [sent, setSent] = useState(false);
@@ -361,7 +361,7 @@ function FeedbackModal({ mode, onClose }: { mode: "feedback" | "thanks"; onClose
                   {SUPPORT_PARTNERS.map(p => (
                     <a
                       key={p.id}
-                      href={p.href}
+                      href={(language === "ru" && p.hrefRu) || p.href}
                       target="_blank"
                       rel={p.rel ?? "noopener noreferrer"}
                       title={p.promo ? `${p.name} — ${t(p.promo)}` : p.name}

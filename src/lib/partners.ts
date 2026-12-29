@@ -10,11 +10,13 @@ type PartnerEntry<Id extends string = string> = {
   id: Id;
   name: string;
   href: string;
+  /** The partner's Russian page, linked when the interface is in Russian. */
+  hrefRu?: string;
   logo: string;
   tileBg: string;
   imgStyle: CSSProperties;
   /** Translation key of a running promo badge; omit when the partner has none. */
-  promo?: "partnersPromoMarket369" | "partnersPromoZooproxy" | "partnersPromoLoopway" | "partnersPromoZikcards" | "partnersPromoPsbproxy" | "partnersPromoProxylane" | "partnersPromoXcloak" | "partnersPromoLyraproxy" | "partnersPromoDidglobal";
+  promo?: "partnersPromoMarket369" | "partnersPromoZooproxy" | "partnersPromoLoopway" | "partnersPromoZikcards" | "partnersPromoPsbproxy" | "partnersPromoProxylane" | "partnersPromoXcloak" | "partnersPromoLyraproxy" | "partnersPromoDidglobal" | "partnersPromoExstru";
   /** Per-partner link rel override. Default at the render sites is "noopener noreferrer";
    *  set this only when the partner marked OUR links the same way (mirrored treatment). */
   rel?: string;
@@ -284,6 +286,16 @@ const PARTNERS = [
     tileBg: "#0b0e16",
     imgStyle: { maxWidth: "76px", maxHeight: "38px" } as CSSProperties,
     promo: "partnersPromoDidglobal",
+  },
+  {
+    id: "Exstru",
+    name: "EXSTRU",
+    href: "https://exstru.com/?utm_source=opengsc&utm_medium=partner",
+    hrefRu: "https://exstru.com/ru/?utm_source=opengsc&utm_medium=partner",
+    logo: "/partners/exstru-logo.svg",
+    tileBg: "#0a0a0b",
+    imgStyle: { maxWidth: "76px", maxHeight: "38px" } as CSSProperties,
+    promo: "partnersPromoExstru",
   },
 ] as const satisfies readonly PartnerEntry[];
 

@@ -9,7 +9,7 @@ import { DONATION_LINKS, RECOMMENDED_PROGRAMS, SUPPORT_PARTNERS } from "@/lib/pa
 // descriptions and the running promo badges, plus the recommended affiliate programs and
 // the card/PayPal/GitHub Sponsors links. The USDT address stays in the modal.
 export default function PartnersPage() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   return (
     <div className="main-content">
@@ -127,7 +127,7 @@ export default function PartnersPage() {
         {SUPPORT_PARTNERS.map(p => (
           <a
             key={p.id}
-            href={p.href}
+            href={(language === "ru" && p.hrefRu) || p.href}
             target="_blank"
             rel={p.rel ?? "noopener noreferrer"}
             style={{
