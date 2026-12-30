@@ -297,6 +297,14 @@ const PARTNERS = [
     imgStyle: { maxWidth: "76px", maxHeight: "38px" } as CSSProperties,
     promo: "partnersPromoExstru",
   },
+  {
+    id: "Areslogin",
+    name: "AresLogin",
+    href: "https://areslogin.io/?utm_source=opengsc&utm_medium=partner_listing",
+    logo: "/partners/areslogin-logo.png",
+    tileBg: "#ffffff",
+    imgStyle: { maxWidth: "84px", maxHeight: "38px" } as CSSProperties,
+  },
 ] as const satisfies readonly PartnerEntry[];
 
 export type PartnerId = (typeof PARTNERS)[number]["id"];
